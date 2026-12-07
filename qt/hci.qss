@@ -1,0 +1,145 @@
+/* GENERATED FILE — do not edit by hand. Source: tokens/hci.tokens.json */
+/* Run: node scripts/generate-tokens.mjs */
+/* Apply via QApplication::setStyleSheet or QWidget::setStyleSheet. */
+
+/* Shared HCI design tokens for Qt and React. Dark, high-contrast, instrument-panel aesthetic. */
+
+* {
+  border-radius: 0px;
+}
+
+QWidget {
+  background-color: #000000;
+  color: #E6E9ED;
+  font-family: "Geist";
+  font-size: 14px;
+  selection-background-color: #FFB000;
+  selection-color: #000000;
+}
+
+QMainWindow, QDialog, QFrame#hciPanel {
+  background-color: #000000;
+}
+
+QFrame#hciSurface, QGroupBox, QToolBar, QStatusBar, QMenuBar, QDockWidget {
+  background-color: #000000;
+  border: 1px solid #3D4650;
+  border-radius: 0px;
+}
+
+QPushButton {
+  background-color: #000000;
+  color: #E6E9ED;
+  border: 1px solid #3D4650;
+  border-radius: 0px;
+  padding: 4px 12px;
+  min-height: 28px;
+}
+
+QPushButton:hover {
+  background-color: #000000;
+  border-color: #6B7785;
+}
+
+QPushButton:focus {
+  border: 2px solid #FFB000;
+}
+
+QPushButton#hciAccent, QPushButton[hciRole="accent"] {
+  background-color: #FFB000;
+  color: #000000;
+  border: 1px solid #FFB000;
+  font-weight: 600;
+}
+
+QPushButton#hciAccent:hover, QPushButton[hciRole="accent"]:hover {
+  background-color: #FF6A00;
+  border-color: #FF6A00;
+}
+
+QLineEdit, QPlainTextEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+  background-color: #000000;
+  color: #E6E9ED;
+  border: 1px solid #3D4650;
+  border-radius: 0px;
+  padding: 4px 8px;
+  selection-background-color: #FFB000;
+  selection-color: #000000;
+}
+
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus {
+  border: 2px solid #FFB000;
+}
+
+QLabel[hciRole="muted"] {
+  color: #7A8490;
+}
+
+QLabel[hciRole="label"] {
+  color: #B0B8C1;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+QMenu {
+  background-color: #000000;
+  border: 1px solid #3D4650;
+}
+
+QMenu::item:selected {
+  background-color: #3D2E00;
+  color: #FFB000;
+}
+
+QScrollBar:vertical, QScrollBar:horizontal {
+  background: #000000;
+  border: none;
+  width: 10px;
+  height: 10px;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #3D4650;
+  border-radius: 0px;
+  min-height: 24px;
+  min-width: 24px;
+}
+
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+  background: #6B7785;
+}
+
+QHeaderView::section {
+  background-color: #000000;
+  color: #B0B8C1;
+  border: 1px solid #2A3139;
+  padding: 4px 8px;
+}
+
+QTableView, QTreeView, QListView {
+  background-color: #000000;
+  alternate-background-color: #000000;
+  gridline-color: #2A3139;
+  border: 1px solid #3D4650;
+}
+
+QTableView::item:selected, QTreeView::item:selected, QListView::item:selected {
+  background-color: #3D2E00;
+  color: #FFB000;
+}
+
+QStatusBar {
+  background-color: #000000;
+  color: #B0B8C1;
+  border-top: 1px solid #3D4650;
+  font-size: 11px;
+}
+
+QToolTip {
+  background-color: #000000;
+  color: #E6E9ED;
+  border: 1px solid #6B7785;
+  border-radius: 0px;
+  padding: 4px 8px;
+}

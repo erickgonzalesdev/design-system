@@ -1,0 +1,14 @@
+{
+  "name": "@hci/css",
+  "version": "0.1.0",
+  "description": "HCI design system CSS custom properties",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "hci-tokens.css"
+  ],
+  "exports": {
+    ".": "./hci-tokens.css",
+    "./hci-tokens.css": "./hci-tokens.css"
+  }
+}
