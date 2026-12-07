@@ -1,0 +1,66 @@
+{
+  "name": "hci",
+  "version": "0.1.0",
+  "qPaletteRoles": {
+    "Window": "#070809",
+    "WindowText": "#E6E9ED",
+    "Base": "#0D0F11",
+    "AlternateBase": "#14171A",
+    "Text": "#E6E9ED",
+    "Button": "#1C2126",
+    "ButtonText": "#E6E9ED",
+    "BrightText": "#E6E9ED",
+    "Highlight": "#FFB000",
+    "HighlightedText": "#070809",
+    "Link": "#00B0FF",
+    "LinkVisited": "#E040FB",
+    "ToolTipBase": "#252B32",
+    "ToolTipText": "#E6E9ED",
+    "PlaceholderText": "#7A8490",
+    "Light": "#252B32",
+    "Midlight": "#1C2126",
+    "Dark": "#070809",
+    "Mid": "#3D4650",
+    "Shadow": "#000000"
+  },
+  "custom": {
+    "accent": {
+      "default": "#FFB000",
+      "strong": "#FF6A00",
+      "soft": "#3D2E00",
+      "on": "#070809"
+    },
+    "status": {
+      "success": "#00E676",
+      "warning": "#FFD600",
+      "error": "#FF1744",
+      "info": "#00B0FF"
+    },
+    "data": {
+      "1": "#00E676",
+      "2": "#00E5FF",
+      "3": "#FFB000",
+      "4": "#FF1744",
+      "5": "#E040FB",
+      "6": "#FFFFFF"
+    },
+    "border": {
+      "subtle": "#2A3139",
+      "default": "#3D4650",
+      "strong": "#6B7785",
+      "focus": "#FFB000"
+    },
+    "surface": {
+      "0": "#0D0F11",
+      "1": "#14171A",
+      "2": "#1C2126",
+      "3": "#252B32"
+    }
+  },
+  "fonts": {
+    "application": "Geist",
+    "mono": "Geist Mono",
+    "serif": "Instrument Serif"
+  },
+  "notes": "Map qPaletteRoles onto QPalette::ColorRole in C++. Load qt/hci.qss for widget chrome. Keep border-radius at 0."
+}

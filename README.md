@@ -1,37 +1,43 @@
 # HCI Design System
 
-This document serves as both the project README and the primary context file for design and implementation decisions.
+Shared visual language for the HCI suite — usable from both **Qt** (native C++) and **React** (web / Tauri).
 
-Shared visual language and interaction surface for the HCI suite. Designed to be implemented consistently in both **Qt** (native C++ stack) and **React** (web / Tauri stack).
+Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors, high information density.
+
+## Quick start
+
+```bash
+npm install
+npm run tokens    # regenerate CSS / TS / QSS from tokens/hci.tokens.json
+npm run demo      # http://localhost:5173
+```
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `tokens/hci.tokens.json` | **Source of truth** for color, type, space, and geometry |
+| `packages/css` | Generated CSS custom properties (`@hci/css`) |
+| `packages/react` | React tokens + thin primitives (`@hci/react`) |
+| `qt/` | Generated `hci.qss` + `hci.palette.json` for Qt |
+| `demo/` | Token gallery / language proof |
+| `CONTEXT.md` | Design rules for implementers |
+| `scripts/generate-tokens.mjs` | JSON → CSS / TS / QSS |
 
 ## Principles
 
-- **HCI-first.** Visual density and clarity support the dual interaction model (modal keyboard + high-density mouse chording).
-- **Brutalist / Swiss.** Sharp geometry, no decoration that does not carry information.
-- **Functionalist.** Form follows function. Minimal only where it does not remove essential capability.
-- **Information density.** Influenced by Tufte for data-heavy views. Prefer direct manipulation and visible state over hidden menus.
-- **Coherent across domains.** The same visual language must work for a DAW, video editor, photo editor, and future tools.
+- **HCI-first.** Density and clarity for modal keyboard + mouse chording.
+- **Brutalist / Swiss.** Sharp geometry; no decoration without information.
+- **Functionalist.** Form follows function.
+- **One language.** Same token roles across Qt and React.
 
 ## Constraints
 
-- No rounded corners.
-- No soft or pastel colors. Sharp geometry and saturated colors only.
-- Typography: **Geist** for sans-serif; **Instrument Serif** used sparingly for serif.
-- High contrast, readable at small sizes, suitable for dense instrument-like interfaces.
-
-## Influences
-
-Geist design system, Nerv-UI, Plasticity CAD website, fighter jet / mech cockpits, air traffic control, mission control, radar / sonar displays (PPI, A/B/C-scopes), NORAD / SAGE graphics, Apollo Mission Control, vintage medical displays, Solvespace, storage-tube displays.
-
-## Implementations
-
-This repository defines the shared design language. Concrete implementations live in:
-
-- **Qt** — stylesheets, QPalette, custom widgets, or QML components for the native C++ stack.
-- **React** — CSS variables, theme provider, or component library for the web / Tauri stack.
-
-See `CONTEXT.md` for design tokens, color roles, spacing, typography scale, and implementation notes for both targets.
+- No rounded corners (`radius: 0`).
+- No soft or pastel colors.
+- Typography: **Geist** (sans), **Geist Mono** (data), **Instrument Serif** (rare emphasis).
+- Dark theme only (for now).
 
 ## Status
 
-Early. Tokens and rules are defined at a high level so both stacks can begin implementing without waiting for a complete component library.
+v0.1 — concrete tokens, React CSS variables, Qt QSS/palette mapping, and a demo. Not a full component library.
