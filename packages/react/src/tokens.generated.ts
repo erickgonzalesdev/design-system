@@ -12,14 +12,14 @@ export const hciTokens = {
   },
   "color": {
     "background": {
-      "base": "#070809",
-      "elevated": "#0D0F11"
+      "base": "#000000",
+      "elevated": "#000000"
     },
     "surface": {
-      "0": "#0D0F11",
-      "1": "#14171A",
-      "2": "#1C2126",
-      "3": "#252B32"
+      "0": "#000000",
+      "1": "#000000",
+      "2": "#000000",
+      "3": "#000000"
     },
     "border": {
       "subtle": "#2A3139",
@@ -31,14 +31,14 @@ export const hciTokens = {
       "primary": "#E6E9ED",
       "secondary": "#B0B8C1",
       "muted": "#7A8490",
-      "inverse": "#070809",
+      "inverse": "#000000",
       "accent": "#FFB000"
     },
     "accent": {
       "default": "#FFB000",
       "strong": "#FF6A00",
       "soft": "#3D2E00",
-      "on": "#070809"
+      "on": "#000000"
     },
     "status": {
       "success": "#00E676",
@@ -140,12 +140,12 @@ export type HciTokens = typeof hciTokens;
 
 /** Flat CSS custom-property map for runtime use. */
 export const hciCssVars: Record<string, string> = {
-  "--hci-color-background-base": "#070809",
-  "--hci-color-background-elevated": "#0D0F11",
-  "--hci-color-surface-0": "#0D0F11",
-  "--hci-color-surface-1": "#14171A",
-  "--hci-color-surface-2": "#1C2126",
-  "--hci-color-surface-3": "#252B32",
+  "--hci-color-background-base": "#000000",
+  "--hci-color-background-elevated": "#000000",
+  "--hci-color-surface-0": "#000000",
+  "--hci-color-surface-1": "#000000",
+  "--hci-color-surface-2": "#000000",
+  "--hci-color-surface-3": "#000000",
   "--hci-color-border-subtle": "#2A3139",
   "--hci-color-border-default": "#3D4650",
   "--hci-color-border-strong": "#6B7785",
@@ -153,12 +153,12 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-foreground-primary": "#E6E9ED",
   "--hci-color-foreground-secondary": "#B0B8C1",
   "--hci-color-foreground-muted": "#7A8490",
-  "--hci-color-foreground-inverse": "#070809",
+  "--hci-color-foreground-inverse": "#000000",
   "--hci-color-foreground-accent": "#FFB000",
   "--hci-color-accent-default": "#FFB000",
   "--hci-color-accent-strong": "#FF6A00",
   "--hci-color-accent-soft": "#3D2E00",
-  "--hci-color-accent-on": "#070809",
+  "--hci-color-accent-on": "#000000",
   "--hci-color-status-success": "#00E676",
   "--hci-color-status-warning": "#FFD600",
   "--hci-color-status-error": "#FF1744",

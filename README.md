@@ -34,8 +34,9 @@ npm run demo      # http://localhost:5173
 ## Constraints
 
 - No rounded corners (`radius: 0`).
+- Pure black backgrounds only (`#000000`) — no gray fills, no gradient backgrounds.
 - No soft or pastel colors.
-- Typography: **Geist** (sans), **Geist Mono** (data), **Instrument Serif** (rare emphasis).
+- Typography: **Geist** (sans) and **Geist Mono** (data). **Instrument Serif** only if strictly necessary.
 - Dark theme only (for now).
 
 ## Status

@@ -6,10 +6,11 @@ Primary context file for AI and human implementers. Load this when working on UI
 
 1. No rounded corners. All geometry is sharp (`border-radius: 0`).
 2. No soft, pastel, or low-saturation colors. Use saturated, high-contrast colors.
-3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** (sparingly).
+3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** only when strictly necessary — default UI never uses it.
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.
 5. The same tokens and visual rules must be expressible in both Qt and React.
 6. **Edit `tokens/hci.tokens.json`, then run `npm run tokens`.** Do not hand-edit generated CSS/QSS/TS.
+7. Backgrounds are pure black (`#000000`) only. No gray fills. No gradient backgrounds. Separate regions with borders and signal color.
 
 ## Source of truth
 
@@ -23,27 +24,28 @@ Primary context file for AI and human implementers. Load this when working on UI
 
 ## Concrete palette (v0.1)
 
-Instrument / mission-control dark:
+Instrument / mission-control black:
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Background | `color.background.base` | `#070809` |
-| Surface | `color.surface.0`…`3` | `#0D0F11` → `#252B32` |
+| Background / Surface | `color.background.*`, `color.surface.*` | `#000000` (all levels) |
 | Border | `color.border.default` | `#3D4650` |
 | Foreground | `color.foreground.primary` | `#E6E9ED` |
 | Accent | `color.accent.default` | `#FFB000` (phosphor amber) |
 | Success / Warning / Error / Info | `color.status.*` | `#00E676` / `#FFD600` / `#FF1744` / `#00B0FF` |
 | Data | `color.data.1`…`6` | green, cyan, amber, red, magenta, white |
 
-Avoid gradients unless they carry quantitative information. Prefer solid fills and sharp edges.
+Surface levels exist for API parity across stacks but all resolve to black — hierarchy is borders and accent, never gray panels. **No gradient backgrounds.** Solid fills only.
 
 ## Typography
 
 | Role | Family | Use |
 | --- | --- | --- |
-| Primary | Geist | UI text, labels |
+| Primary | Geist | All UI text, labels, titles |
 | Mono | Geist Mono | Timestamps, meters, channel IDs (tabular nums) |
-| Secondary | Instrument Serif | Rare titles / emphasis only |
+| Serif | Instrument Serif | Almost never — only when a rare exception is explicitly required |
+
+Default every heading and control to Geist. Do not reach for serif for brand, section titles, or chrome.
 
 Scale (dense): `2xs` 10 → `4xl` 32. See `fontSize` in the token file.
 
@@ -97,6 +99,9 @@ import { HciProvider, Button, Panel, Label, hciTokens } from "@hci/react";
 - Full component library
 - Light theme
 - Rounded or soft aesthetic
+- Gray or elevated panel fills
+- Gradient backgrounds
+- Routine use of Instrument Serif
 - Animation that reduces clarity or density
 
 Update this file when tokens or implementation patterns change.

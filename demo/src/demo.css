@@ -10,29 +10,7 @@ body,
 
 body {
   font-family: var(--hci-font-sans);
-  background:
-    linear-gradient(180deg, rgba(255, 176, 0, 0.03) 0%, transparent 28%),
-    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(0, 229, 255, 0.05), transparent 55%),
-    var(--hci-color-background-base);
-}
-
-.hci-scan {
-  position: relative;
-}
-
-.hci-scan::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.015) 3px,
-    rgba(255, 255, 255, 0.015) 4px
-  );
-  z-index: 1;
+  background: var(--hci-color-background-base);
 }
 
 .demo-shell {
@@ -70,10 +48,11 @@ body {
 }
 
 .demo-brand-title {
-  font-family: var(--hci-font-serif);
+  font-family: var(--hci-font-sans);
   font-size: var(--hci-fontSize-2xl);
-  font-weight: 400;
+  font-weight: 600;
   line-height: var(--hci-lineHeight-tight);
+  letter-spacing: var(--hci-letterSpacing-tight);
   color: var(--hci-color-foreground-primary);
 }
 

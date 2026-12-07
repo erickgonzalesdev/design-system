@@ -51,7 +51,7 @@ const colorGroups: { id: string; title: string; entries: SwatchEntry[] }[] = [
 
 const typeRows = [
   { key: "4xl", sample: "Mission Control", style: { fontSize: "var(--hci-fontSize-4xl)", fontWeight: 600 } },
-  { key: "3xl / serif", sample: "Instrument readout", style: { fontSize: "var(--hci-fontSize-3xl)", fontFamily: "var(--hci-font-serif)" } },
+  { key: "3xl", sample: "Instrument readout", style: { fontSize: "var(--hci-fontSize-3xl)", fontWeight: 600 } },
   { key: "xl", sample: "Dense timeline header", style: { fontSize: "var(--hci-fontSize-xl)", fontWeight: 600 } },
   { key: "base", sample: "Primary UI copy for inspectors and panels.", style: { fontSize: "var(--hci-fontSize-base)" } },
   { key: "sm / mono", sample: "00:12:44.180  CH-A  -12.4 dB  LOCK", style: { fontSize: "var(--hci-fontSize-sm)", fontFamily: "var(--hci-font-mono)", fontVariantNumeric: "tabular-nums" } },
@@ -74,7 +74,7 @@ export function App() {
   const [captures, setCaptures] = useState(0);
 
   return (
-    <div className="demo-shell hci-scan">
+    <div className="demo-shell">
       <header className="demo-topbar">
         <div className="demo-brand">
           <span className="demo-brand-mark">HCI</span>
@@ -112,7 +112,8 @@ export function App() {
               <Label>Tokens / Color</Label>
               <h2>Instrument palette</h2>
               <p>
-                Near-black surfaces, sharp borders, phosphor amber accent, and a
+                Pure black surfaces only — hierarchy comes from borders and
+                signal color, not gray fills. Phosphor amber accent plus a
                 saturated data set for scopes, waveforms, and timelines.
               </p>
             </div>
@@ -141,10 +142,11 @@ export function App() {
           <section className="demo-section" id="type">
             <div className="demo-section-head">
               <Label>Tokens / Typography</Label>
-              <h2>Geist primary, Instrument Serif sparingly</h2>
+              <h2>Geist primary — serif almost never</h2>
               <p>
                 Dense scale tuned for instrument UIs. Mono carries timestamps,
-                meters, and channel IDs with tabular figures.
+                meters, and channel IDs. Instrument Serif exists in the token
+                file but should almost never appear in product UI.
               </p>
             </div>
             <div className="type-stack">
@@ -306,8 +308,16 @@ export function App() {
                 <p>border-radius is always 0. No pills, soft cards, or optical rounding.</p>
               </div>
               <div className="rule">
+                <h3>Pure black</h3>
+                <p>Backgrounds and surfaces are `#000000` only. No gray fills. No gradient backgrounds. Separate with borders.</p>
+              </div>
+              <div className="rule">
                 <h3>Saturated signal</h3>
-                <p>No pastels. Accent and status colors stay vivid on near-black surfaces.</p>
+                <p>No pastels. Accent and status colors stay vivid on pure black.</p>
+              </div>
+              <div className="rule">
+                <h3>Geist first</h3>
+                <p>UI is sans + mono. Instrument Serif is reserved for rare, explicit exceptions — never default chrome.</p>
               </div>
               <div className="rule">
                 <h3>Visible state</h3>

@@ -2,24 +2,24 @@
   "name": "hci",
   "version": "0.1.0",
   "qPaletteRoles": {
-    "Window": "#070809",
+    "Window": "#000000",
     "WindowText": "#E6E9ED",
-    "Base": "#0D0F11",
-    "AlternateBase": "#14171A",
+    "Base": "#000000",
+    "AlternateBase": "#000000",
     "Text": "#E6E9ED",
-    "Button": "#1C2126",
+    "Button": "#000000",
     "ButtonText": "#E6E9ED",
     "BrightText": "#E6E9ED",
     "Highlight": "#FFB000",
-    "HighlightedText": "#070809",
+    "HighlightedText": "#000000",
     "Link": "#00B0FF",
     "LinkVisited": "#E040FB",
-    "ToolTipBase": "#252B32",
+    "ToolTipBase": "#000000",
     "ToolTipText": "#E6E9ED",
     "PlaceholderText": "#7A8490",
-    "Light": "#252B32",
-    "Midlight": "#1C2126",
-    "Dark": "#070809",
+    "Light": "#000000",
+    "Midlight": "#000000",
+    "Dark": "#000000",
     "Mid": "#3D4650",
     "Shadow": "#000000"
   },
@@ -28,7 +28,7 @@
       "default": "#FFB000",
       "strong": "#FF6A00",
       "soft": "#3D2E00",
-      "on": "#070809"
+      "on": "#000000"
     },
     "status": {
       "success": "#00E676",
@@ -51,10 +51,10 @@
       "focus": "#FFB000"
     },
     "surface": {
-      "0": "#0D0F11",
-      "1": "#14171A",
-      "2": "#1C2126",
-      "3": "#252B32"
+      "0": "#000000",
+      "1": "#000000",
+      "2": "#000000",
+      "3": "#000000"
     }
   },
   "fonts": {
