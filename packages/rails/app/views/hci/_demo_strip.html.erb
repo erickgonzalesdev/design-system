@@ -1,0 +1,39 @@
+<%# Minimal Hotwire strip showing helpers + Stimulus mode/arm controllers. %>
+<section class="hci-panel" style="padding: var(--hci-spacing-5); display: grid; gap: var(--hci-spacing-5);">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <%= hci_label "Rails + Hotwire" %>
+    <%= hci_label "Demo strip", tone: :muted %>
+  </div>
+
+  <div
+    data-controller="hci--mode"
+    data-hci--mode-active-value="EDIT"
+    style="display: flex; align-items: center; gap: 0; border: 1px solid var(--hci-color-border-default);"
+  >
+    <% %w[EDIT TRANSPORT SCOPE].each do |mode| %>
+      <button
+        type="button"
+        class="hci-button hci-button--ghost hci-button--sm"
+        data-hci--mode-target="tab"
+        data-mode="<%= mode %>"
+        data-action="hci--mode#select"
+        role="tab"
+      ><%= mode %></button>
+    <% end %>
+    <span
+      class="hci-mono"
+      data-hci--mode-target="readout"
+      style="margin-left: auto; padding: 0 var(--hci-spacing-4); color: var(--hci-color-foreground-muted); font-size: var(--hci-fontSize-2xs);"
+    ></span>
+  </div>
+
+  <div
+    data-controller="hci--arm"
+    style="display: flex; flex-wrap: wrap; gap: var(--hci-spacing-3); align-items: center;"
+  >
+    <%= hci_button "Arm", size: :sm, data: { action: "hci--arm#toggle", "hci--arm-target": "arm" } %>
+    <%= hci_button "Capture", variant: :accent, size: :sm, data: { action: "hci--arm#capture", "hci--arm-target": "capture" } %>
+    <%= hci_label "Safe", tone: :muted, data: { "hci--arm-target": "status" } %>
+    <span class="hci-mono" data-hci--arm-target="frames" style="font-size: var(--hci-fontSize-2xs); color: var(--hci-color-foreground-muted);"></span>
+  </div>
+</section>

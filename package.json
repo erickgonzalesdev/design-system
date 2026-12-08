@@ -2,14 +2,14 @@
   "name": "hci-design-system",
   "private": true,
   "version": "0.1.0",
-  "description": "Shared HCI design language for Qt and React",
+  "description": "Shared HCI design language for Qt, React, Rails/Hotwire, and SvelteKit",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/generate-tokens.mjs",
     "demo": "npm run tokens && npm run --workspace @hci/demo dev",
     "demo:build": "npm run tokens && npm run --workspace @hci/demo build",
-    "build": "npm run tokens && npm run --workspace @hci/react build && npm run --workspace @hci/demo build",
-    "typecheck": "npm run tokens && npm run --workspace @hci/react typecheck && npm run --workspace @hci/demo typecheck"
+    "build": "npm run tokens && npm run --workspace @hci/react build && npm run --workspace @hci/svelte build && npm run --workspace @hci/demo build",
+    "typecheck": "npm run tokens && npm run --workspace @hci/react typecheck && npm run --workspace @hci/svelte typecheck && npm run --workspace @hci/demo typecheck"
   },
   "workspaces": [
     "packages/*",

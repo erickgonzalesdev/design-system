@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@hci/react": resolve(__dirname, "../packages/react/src/index.ts"),
-      "@hci/css": resolve(__dirname, "../packages/css/hci-tokens.css"),
+      "@hci/css": resolve(__dirname, "../packages/css/hci.css"),
     },
   },
   server: {

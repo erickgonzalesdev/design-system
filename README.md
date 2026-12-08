@@ -1,6 +1,6 @@
 # HCI Design System
 
-Shared visual language for the HCI suite — usable from both **Qt** (native C++) and **React** (web / Tauri).
+Shared visual language for the HCI suite — **Qt**, **React**, **Rails + Hotwire**, and **SvelteKit**.
 
 Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors, high information density.
 
@@ -8,7 +8,7 @@ Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors,
 
 ```bash
 npm install
-npm run tokens    # regenerate CSS / TS / QSS from tokens/hci.tokens.json
+npm run tokens    # regenerate CSS / TS / QSS / Rails assets from tokens/hci.tokens.json
 npm run demo      # http://localhost:5173
 ```
 
@@ -17,19 +17,28 @@ npm run demo      # http://localhost:5173
 | Path | Purpose |
 | --- | --- |
 | `tokens/hci.tokens.json` | **Source of truth** for color, type, space, and geometry |
-| `packages/css` | Generated CSS custom properties (`@hci/css`) |
+| `packages/css` | Tokens + shared `.hci-*` chrome (`@hci/css`) |
 | `packages/react` | React tokens + thin primitives (`@hci/react`) |
+| `packages/svelte` | Svelte 5 / SvelteKit primitives (`@hci/svelte`) |
+| `packages/rails` | Rails engine: helpers, ERB, Stimulus (`hci-design-system` gem) |
 | `qt/` | Generated `hci.qss` + `hci.palette.json` for Qt |
 | `demo/` | Token gallery / language proof |
 | `CONTEXT.md` | Design rules for implementers |
-| `scripts/generate-tokens.mjs` | JSON → CSS / TS / QSS |
+| `scripts/generate-tokens.mjs` | JSON → CSS / TS / Rails assets / QSS |
+
+## Stack guides
+
+- **React** — `packages/react` · `import { Button, Panel, Label } from "@hci/react"`
+- **SvelteKit** — [`packages/svelte/README.md`](packages/svelte/README.md)
+- **Rails + Hotwire** — [`packages/rails/README.md`](packages/rails/README.md)
+- **Qt** — [`qt/README.md`](qt/README.md)
 
 ## Principles
 
 - **HCI-first.** Density and clarity for modal keyboard + mouse chording.
 - **Brutalist / Swiss.** Sharp geometry; no decoration without information.
 - **Functionalist.** Form follows function.
-- **One language.** Same token roles across Qt and React.
+- **One language.** Same token roles across every stack.
 
 ## Constraints
 
@@ -41,4 +50,4 @@ npm run demo      # http://localhost:5173
 
 ## Status
 
-v0.1 — concrete tokens, React CSS variables, Qt QSS/palette mapping, and a demo. Not a full component library.
+v0.1 — concrete tokens plus thin primitives for React, Svelte, Rails/Hotwire, and Qt. Not a full component library.

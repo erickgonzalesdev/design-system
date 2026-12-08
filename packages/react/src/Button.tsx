@@ -56,20 +56,15 @@ export function Button({
   return (
     <button
       type={type}
-      className={["hci-button", `hci-button--${variant}`, className]
+      className={[
+        "hci-button",
+        `hci-button--${variant}`,
+        size === "md" ? "" : `hci-button--${size}`,
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "var(--hci-spacing-2)",
-        borderWidth: "var(--hci-borderWidth-hairline)",
-        borderStyle: "solid",
-        borderRadius: 0,
-        cursor: "pointer",
-        letterSpacing: "var(--hci-letterSpacing-wide)",
-        textTransform: "uppercase",
         ...sizeVars[size],
         ...variantStyle,
         ...style,

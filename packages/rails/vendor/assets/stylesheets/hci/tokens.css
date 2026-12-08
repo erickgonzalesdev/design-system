@@ -1,0 +1,133 @@
+/* GENERATED FILE — do not edit by hand. Source: tokens/hci.tokens.json */
+/* Run: node scripts/generate-tokens.mjs */
+
+:root {
+  /* Shared HCI design tokens for Qt, React, Rails/Hotwire, and SvelteKit. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds. */
+  --hci-radius: 0;
+  --hci-color-background-base: #000000;
+  --hci-color-background-elevated: #000000;
+  --hci-color-surface-0: #000000;
+  --hci-color-surface-1: #000000;
+  --hci-color-surface-2: #000000;
+  --hci-color-surface-3: #000000;
+  --hci-color-border-subtle: #2A3139;
+  --hci-color-border-default: #3D4650;
+  --hci-color-border-strong: #6B7785;
+  --hci-color-border-focus: #FFB000;
+  --hci-color-foreground-primary: #E6E9ED;
+  --hci-color-foreground-secondary: #B0B8C1;
+  --hci-color-foreground-muted: #7A8490;
+  --hci-color-foreground-inverse: #000000;
+  --hci-color-foreground-accent: #FFB000;
+  --hci-color-accent-default: #FFB000;
+  --hci-color-accent-strong: #FF6A00;
+  --hci-color-accent-soft: #3D2E00;
+  --hci-color-accent-on: #000000;
+  --hci-color-status-success: #00E676;
+  --hci-color-status-warning: #FFD600;
+  --hci-color-status-error: #FF1744;
+  --hci-color-status-info: #00B0FF;
+  --hci-color-data-1: #00E676;
+  --hci-color-data-2: #00E5FF;
+  --hci-color-data-3: #FFB000;
+  --hci-color-data-4: #FF1744;
+  --hci-color-data-5: #E040FB;
+  --hci-color-data-6: #FFFFFF;
+  --hci-font-sans: Geist, "Geist-Variable", ui-sans-serif, system-ui, sans-serif;
+  --hci-font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --hci-font-mono: "Geist Mono", "GeistMono-Variable", ui-monospace, monospace;
+  --hci-fontSize-2xs: 10px;
+  --hci-fontSize-xs: 11px;
+  --hci-fontSize-sm: 12px;
+  --hci-fontSize-md: 13px;
+  --hci-fontSize-base: 14px;
+  --hci-fontSize-lg: 16px;
+  --hci-fontSize-xl: 18px;
+  --hci-fontSize-2xl: 20px;
+  --hci-fontSize-3xl: 24px;
+  --hci-fontSize-4xl: 32px;
+  --hci-fontWeight-regular: 400;
+  --hci-fontWeight-medium: 500;
+  --hci-fontWeight-semibold: 600;
+  --hci-fontWeight-bold: 700;
+  --hci-lineHeight-tight: 1.15;
+  --hci-lineHeight-snug: 1.25;
+  --hci-lineHeight-normal: 1.4;
+  --hci-lineHeight-data: 1;
+  --hci-letterSpacing-tight: -0.02em;
+  --hci-letterSpacing-normal: 0;
+  --hci-letterSpacing-wide: 0.06em;
+  --hci-letterSpacing-label: 0.08em;
+  --hci-spacing-0: 0px;
+  --hci-spacing-1: 2px;
+  --hci-spacing-2: 4px;
+  --hci-spacing-3: 6px;
+  --hci-spacing-4: 8px;
+  --hci-spacing-5: 12px;
+  --hci-spacing-6: 16px;
+  --hci-spacing-7: 20px;
+  --hci-spacing-8: 24px;
+  --hci-spacing-9: 32px;
+  --hci-spacing-10: 40px;
+  --hci-spacing-11: 48px;
+  --hci-spacing-12: 64px;
+  --hci-size-control-xs: 20px;
+  --hci-size-control-sm: 24px;
+  --hci-size-control-md: 28px;
+  --hci-size-control-lg: 32px;
+  --hci-size-icon-sm: 12px;
+  --hci-size-icon-md: 16px;
+  --hci-size-icon-lg: 20px;
+  --hci-borderWidth-hairline: 1px;
+  --hci-borderWidth-thick: 2px;
+  --hci-radius-none: 0px;
+  --hci-zIndex-base: 0;
+  --hci-zIndex-panel: 10;
+  --hci-zIndex-dropdown: 20;
+  --hci-zIndex-overlay: 30;
+  --hci-zIndex-modal: 40;
+  --hci-zIndex-toast: 50;
+  --hci-opacity-disabled: 0.4;
+  --hci-opacity-muted: 0.7;
+  --hci-opacity-hover: 0.92;
+
+  /* Convenience aliases */
+  --hci-bg: var(--hci-color-background-base);
+  --hci-fg: var(--hci-color-foreground-primary);
+  --hci-accent: var(--hci-color-accent-default);
+  --hci-border: var(--hci-color-border-default);
+  --hci-font: var(--hci-font-sans);
+}
+
+*,
+*::before,
+*::after {
+  border-radius: var(--hci-radius-none) !important;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--hci-bg);
+  color: var(--hci-fg);
+  font-family: var(--hci-font-sans);
+  font-size: var(--hci-fontSize-base);
+  line-height: var(--hci-lineHeight-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: var(--hci-borderWidth-thick) solid var(--hci-color-border-focus);
+  outline-offset: 1px;
+}

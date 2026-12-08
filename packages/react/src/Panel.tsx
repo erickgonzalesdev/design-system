@@ -25,13 +25,11 @@ export function Panel({
 }: PanelProps) {
   return (
     <Tag
-      className={["hci-panel", className].filter(Boolean).join(" ")}
+      className={["hci-panel", bordered ? "" : "hci-panel--flush", className]
+        .filter(Boolean)
+        .join(" ")}
       style={{
         background: surfaces[level],
-        border: bordered
-          ? "var(--hci-borderWidth-hairline) solid var(--hci-color-border-default)"
-          : "none",
-        borderRadius: 0,
         ...style,
       }}
       {...rest}
