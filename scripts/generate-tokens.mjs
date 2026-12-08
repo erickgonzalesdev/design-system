@@ -127,6 +127,8 @@ const componentsCss = join(root, "packages/css/hci-components.css");
 for (const dir of [
   join(root, "packages/rails/vendor/assets/stylesheets/hci"),
   join(root, "packages/rails/app/assets/stylesheets/hci"),
+  join(root, "packages/laravel/resources/css"),
+  join(root, "packages/go/static"),
 ]) {
   mkdirSync(dir, { recursive: true });
   copyFileSync(cssOut, join(dir, "tokens.css"));
@@ -337,5 +339,7 @@ console.log(" - packages/css/hci-tokens.css");
 console.log(" - packages/react/src/tokens.generated.ts");
 console.log(" - packages/svelte/src/lib/tokens.generated.ts");
 console.log(" - packages/rails/vendor/assets/stylesheets/hci/{tokens,components}.css");
+console.log(" - packages/laravel/resources/css/{tokens,components}.css");
+console.log(" - packages/go/static/{tokens,components}.css");
 console.log(" - qt/hci.qss");
 console.log(" - qt/hci.palette.json");

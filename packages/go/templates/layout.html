@@ -1,0 +1,18 @@
+{{define "hci/layout"}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ .Title }}</title>
+    {{ .Styles }}
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+      html, body { margin: 0; background: #000; color: var(--hci-color-foreground-primary); font-family: var(--hci-font-sans); }
+    </style>
+  </head>
+  <body>
+    {{ .Body }}
+  </body>
+</html>
+{{end}}

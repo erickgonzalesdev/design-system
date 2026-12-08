@@ -1,6 +1,6 @@
 # HCI Design System
 
-Shared visual language for the HCI suite — **Qt**, **React**, **Rails + Hotwire**, and **SvelteKit**.
+Shared visual language for the HCI suite — **Qt**, **React**, **Rails + Hotwire**, **SvelteKit**, **Laravel + Livewire**, and **Go + HTMX / PocketBase**.
 
 Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors, high information density.
 
@@ -8,7 +8,7 @@ Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors,
 
 ```bash
 npm install
-npm run tokens    # regenerate CSS / TS / QSS / Rails assets from tokens/hci.tokens.json
+npm run tokens    # regenerate CSS / TS / QSS / framework assets from tokens/hci.tokens.json
 npm run demo      # http://localhost:5173
 ```
 
@@ -20,17 +20,21 @@ npm run demo      # http://localhost:5173
 | `packages/css` | Tokens + shared `.hci-*` chrome (`@hci/css`) |
 | `packages/react` | React tokens + thin primitives (`@hci/react`) |
 | `packages/svelte` | Svelte 5 / SvelteKit primitives (`@hci/svelte`) |
-| `packages/rails` | Rails engine: helpers, ERB, Stimulus (`hci-design-system` gem) |
+| `packages/rails` | Rails engine: helpers, ERB, Stimulus |
+| `packages/laravel` | Laravel package: Blade + Livewire |
+| `packages/go` | Go templates, HTMX handlers, PocketBase notes |
 | `qt/` | Generated `hci.qss` + `hci.palette.json` for Qt |
 | `demo/` | Token gallery / language proof |
 | `CONTEXT.md` | Design rules for implementers |
-| `scripts/generate-tokens.mjs` | JSON → CSS / TS / Rails assets / QSS |
+| `scripts/generate-tokens.mjs` | JSON → CSS / TS / framework assets / QSS |
 
 ## Stack guides
 
-- **React** — `packages/react` · `import { Button, Panel, Label } from "@hci/react"`
+- **React** — `packages/react`
 - **SvelteKit** — [`packages/svelte/README.md`](packages/svelte/README.md)
 - **Rails + Hotwire** — [`packages/rails/README.md`](packages/rails/README.md)
+- **Laravel + Livewire** — [`packages/laravel/README.md`](packages/laravel/README.md)
+- **Go + HTMX / PocketBase** — [`packages/go/README.md`](packages/go/README.md)
 - **Qt** — [`qt/README.md`](qt/README.md)
 
 ## Principles
@@ -50,4 +54,4 @@ npm run demo      # http://localhost:5173
 
 ## Status
 
-v0.1 — concrete tokens plus thin primitives for React, Svelte, Rails/Hotwire, and Qt. Not a full component library.
+v0.1 — concrete tokens plus thin primitives for the stacks above. Not a full component library.
