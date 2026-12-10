@@ -2,7 +2,7 @@
 /* Run: node scripts/generate-tokens.mjs */
 
 :root {
-  /* Shared HCI design tokens for Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, and Go/HTMX/PocketBase. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds. */
+  /* Shared HCI design tokens for Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, Go/HTMX/PocketBase, Rust/HTMX, and Laravel bridges. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds. */
   --hci-radius: 0;
   --hci-color-background-base: #000000;
   --hci-color-background-elevated: #000000;

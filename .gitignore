@@ -8,3 +8,4 @@ coverage/
 *.log
 .env
 .env.*
+packages/rust/target/

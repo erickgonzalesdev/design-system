@@ -1,6 +1,6 @@
 # HCI Design System
 
-Shared visual language for the HCI suite — **Qt**, **React**, **Rails + Hotwire**, **SvelteKit**, **Laravel + Livewire**, and **Go + HTMX / PocketBase**.
+Shared visual language for the HCI suite across **Qt**, **React**, **Rails + Hotwire**, **SvelteKit**, **Laravel + Livewire**, **Go + HTMX / PocketBase**, **Rust + HTMX**, plus **Laravel ↔ Go** and **Laravel ↔ Rust** bridges.
 
 Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors, high information density.
 
@@ -22,7 +22,10 @@ npm run demo      # http://localhost:5173
 | `packages/svelte` | Svelte 5 / SvelteKit primitives (`@hci/svelte`) |
 | `packages/rails` | Rails engine: helpers, ERB, Stimulus |
 | `packages/laravel` | Laravel package: Blade + Livewire |
+| `packages/laravel-go` | Laravel bridge to Go HTMX fragments |
+| `packages/laravel-rust` | Laravel bridge to Rust HTMX fragments |
 | `packages/go` | Go templates, HTMX handlers, PocketBase notes |
+| `packages/rust` | Rust Axum HTMX fragment server |
 | `qt/` | Generated `hci.qss` + `hci.palette.json` for Qt |
 | `demo/` | Token gallery / language proof |
 | `CONTEXT.md` | Design rules for implementers |
@@ -34,7 +37,10 @@ npm run demo      # http://localhost:5173
 - **SvelteKit** — [`packages/svelte/README.md`](packages/svelte/README.md)
 - **Rails + Hotwire** — [`packages/rails/README.md`](packages/rails/README.md)
 - **Laravel + Livewire** — [`packages/laravel/README.md`](packages/laravel/README.md)
+- **Laravel ↔ Go** — [`packages/laravel-go/README.md`](packages/laravel-go/README.md)
+- **Laravel ↔ Rust** — [`packages/laravel-rust/README.md`](packages/laravel-rust/README.md)
 - **Go + HTMX / PocketBase** — [`packages/go/README.md`](packages/go/README.md)
+- **Rust + HTMX** — [`packages/rust/README.md`](packages/rust/README.md)
 - **Qt** — [`qt/README.md`](qt/README.md)
 
 ## Principles
@@ -54,4 +60,4 @@ npm run demo      # http://localhost:5173
 
 ## Status
 
-v0.1 — concrete tokens plus thin primitives for the stacks above. Not a full component library.
+v0.1 — concrete tokens plus thin primitives / bridges for the stacks above. Not a full component library.
