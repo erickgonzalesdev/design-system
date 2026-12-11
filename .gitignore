@@ -8,5 +8,12 @@ coverage/
 *.log
 .env
 .env.*
+!.env.example
+templates/**/.env.example
+!templates/**/.env.example
+templates/**/*.tsbuildinfo
 packages/rust/target/
 demo/dist/
+templates/**/.next/
+templates/**/out/
+templates/**/*.tsbuildinfo

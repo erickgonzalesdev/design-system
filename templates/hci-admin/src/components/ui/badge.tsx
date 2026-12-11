@@ -1,18 +1,18 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/registry/hci/lib/utils";
+import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center border px-2 py-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.08em]",
+  "inline-flex items-center border px-2 py-0.5 font-sans text-xs font-medium uppercase tracking-label",
   {
     variants: {
       variant: {
         default: "border-border bg-background text-foreground",
         primary: "border-primary bg-primary text-primary-foreground",
-        outline: "border-border bg-transparent text-[#B0B8C1]",
+        outline: "border-border bg-transparent text-muted-foreground",
         signal: "border-border bg-background text-primary",
-        success: "border-border bg-background text-[#00E676]",
-        warning: "border-border bg-background text-[#FFD600]",
+        success: "border-border bg-background text-chart-1",
+        warning: "border-border bg-background text-chart-3",
         destructive: "border-border bg-background text-destructive",
       },
     },

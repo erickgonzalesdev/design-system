@@ -1,10 +1,10 @@
 import * as React from "react";
-import { Badge } from "@/registry/hci/ui/badge";
-import { Button } from "@/registry/hci/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/registry/hci/ui/card";
-import { Label } from "@/registry/hci/ui/label";
-import { Separator } from "@/registry/hci/ui/separator";
-import { cn } from "@/registry/hci/lib/utils";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/registry/default/ui/card";
+import { Label } from "@/registry/default/ui/label";
+import { Separator } from "@/registry/default/ui/separator";
+import { cn } from "@/registry/default/lib/utils";
 
 const DEFAULT_MODES = ["EDIT", "TRANSPORT", "SCOPE"] as const;
 
@@ -26,7 +26,7 @@ export function DemoStrip({
       <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
         <div className="flex flex-col gap-1">
           <Label variant="signal">Workstation</Label>
-          <CardTitle className="text-xs uppercase tracking-[0.08em]">
+          <CardTitle className="text-xs uppercase tracking-label">
             Demo strip · React + shadcn
           </CardTitle>
         </div>
@@ -59,13 +59,13 @@ export function DemoStrip({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <Label variant="muted">Mode</Label>
-            <span className="font-mono text-xs uppercase tracking-[0.06em] text-foreground">
+            <span className="font-mono text-xs uppercase tracking-button text-foreground">
               {mode}
             </span>
           </div>
           <div className="flex flex-col gap-1 text-right">
             <Label variant="muted">Frames</Label>
-            <span className="font-mono text-xs uppercase tracking-[0.06em] text-primary">
+            <span className="font-mono text-xs uppercase tracking-button text-primary">
               {String(frames).padStart(3, "0")}
             </span>
           </div>

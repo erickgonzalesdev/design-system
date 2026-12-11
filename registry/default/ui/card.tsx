@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "@/registry/hci/lib/utils";
+import { cn } from "@/registry/default/lib/utils";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (

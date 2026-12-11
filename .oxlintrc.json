@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.next/**",
+    "**/public/r/**",
+    "packages/**",
+    "qt/**"
+  ],
+  "jsPlugins": ["@shadcn/lint"],
+  "settings": {
+    "shadcn": {
+      "ui": "@/registry/default/ui",
+      "componentImports": ["^@/registry/default/(ui|blocks)(/|$)", "^@/components/ui(/|$)"],
+      "note": "See DESIGN.md for HCI rules: pure black, radius 0, Geist, amber signal only."
+    }
+  },
+  "rules": {
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-arbitrary-values": "error",
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "contracts": [
+          {
+            "pattern": "^Button$",
+            "allow": ["w-full", "mt-*", "mb-*", "ml-*", "mr-*", "mx-*", "my-*", "gap-*"]
+          },
+          {
+            "pattern": "^CardTitle$",
+            "allow": ["layout", "typography"],
+            "deny": ["font-*", "rounded-*"]
+          },
+          {
+            "pattern": "^CardContent$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^Badge$",
+            "allow": ["layout"]
+          },
+          {
+            "pattern": "^Label$",
+            "allow": ["layout"]
+          }
+        ],
+        "message": {
+          "spacing": "Use a {{component}} size ({{sizes}}) instead of padding classes.",
+          "color": "Use theme tokens from registry/default/globals.css — not raw palette colors.",
+          "shape": "HCI forbids rounded corners. Keep --radius at 0."
+        }
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["registry/default/ui/**", "registry/default/blocks/**", "registry/default/particles/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off"
+      }
+    },
+    {
+      "files": ["templates/**/src/components/ui/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off"
+      }
+    },
+    {
+      "files": ["demo/**"],
+      "rules": {
+        "shadcn/no-inline-styles": "off"
+      }
+    }
+  ]
+}

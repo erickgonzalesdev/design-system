@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "HCI Theme",
-      "description": "Pure black, radius 0, Geist, amber signal — mapped to shadcn CSS variables.",
+      "description": "Pure black, radius 0, Geist, amber signal \u2014 mapped to shadcn CSS variables.",
       "cssVars": {
         "theme": {
           "font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
@@ -85,12 +85,12 @@
       },
       "files": [
         {
-          "path": "registry/hci/globals.css",
+          "path": "registry/default/globals.css",
           "type": "registry:style",
           "target": "app/globals.css"
         },
         {
-          "path": "registry/hci/lib/utils.ts",
+          "path": "registry/default/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
         }
@@ -101,10 +101,13 @@
       "type": "registry:lib",
       "title": "cn helper",
       "description": "clsx + tailwind-merge utility used by HCI components.",
-      "dependencies": ["clsx", "tailwind-merge"],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
         {
-          "path": "registry/hci/lib/utils.ts",
+          "path": "registry/default/lib/utils.ts",
           "type": "registry:lib"
         }
       ]
@@ -114,11 +117,17 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Sharp, uppercase HCI button with default / primary / ghost variants.",
-      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/button.tsx",
+          "path": "registry/default/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -127,12 +136,18 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Instrument status badge — sharp corners, signal color.",
-      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "description": "Instrument status badge \u2014 sharp corners, signal color.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/badge.tsx",
+          "path": "registry/default/ui/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -142,11 +157,16 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Pure-black bordered panel (no radius, no shadow).",
-      "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/card.tsx",
+          "path": "registry/default/ui/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -156,11 +176,16 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Dense mono input with amber focus ring.",
-      "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/input.tsx",
+          "path": "registry/default/ui/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -170,11 +195,17 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Uppercase instrument label.",
-      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/label.tsx",
+          "path": "registry/default/ui/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -184,11 +215,16 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "1px hairline divider.",
-      "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["utils"],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/ui/separator.tsx",
+          "path": "registry/default/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -198,12 +234,72 @@
       "type": "registry:block",
       "title": "Demo Strip",
       "description": "Interactive workstation strip: mode tabs, arm/disarm, capture.",
-      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["button", "badge", "card", "label", "separator", "utils"],
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "badge",
+        "card",
+        "label",
+        "separator",
+        "utils"
+      ],
       "files": [
         {
-          "path": "registry/hci/blocks/demo-strip.tsx",
+          "path": "registry/default/blocks/demo-strip.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "p-button-1",
+      "type": "registry:block",
+      "title": "Button particle",
+      "description": "Default / primary / ghost / destructive button row.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-button-1.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-card-1",
+      "type": "registry:block",
+      "title": "Card particle",
+      "description": "Channel lock card with badge and actions.",
+      "registryDependencies": [
+        "button",
+        "badge",
+        "card",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-card-1.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-input-1",
+      "type": "registry:block",
+      "title": "Input particle",
+      "description": "Labeled mono channel input.",
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-input-1.tsx",
+          "type": "registry:block"
         }
       ]
     }

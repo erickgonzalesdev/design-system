@@ -46,6 +46,9 @@
   --radius-4xl: 0;
   --font-sans: Geist, "Geist-Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "GeistMono-Variable", ui-monospace, monospace;
+  --tracking-label: 0.08em;
+  --tracking-button: 0.06em;
+  --tracking-brand: 0.12em;
 }
 
 :root,

@@ -18,17 +18,21 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 | --- | --- |
 | `DESIGN.md` | AI-readable system (prose + YAML tokens) |
 | `tokens/hci.tokens.json` | Canonical values for multi-stack generators |
-| `registry/hci/` | shadcn-style theme, UI atoms, blocks |
+| `registry/default/` | shadcn-style theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
+| `templates/hci-admin` | Next.js + Supabase + Vercel admin template |
+| `AGENTS.md` / `.oxlintrc.json` | Agent rules + `@shadcn/lint` |
 | `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
 | `qt/` | Qt QSS + palette |
 
 ## Implementation model (shadcn)
 
-1. **Tokens** → semantic CSS variables in `registry/hci/globals.css`
-2. **Atoms** → `registry/hci/ui/*` (Button, Card, Input, Label, …)
-3. **Blocks** → `registry/hci/blocks/*` (DemoStrip, …)
+1. **Tokens** → semantic CSS variables in `registry/default/globals.css`
+2. **Atoms** → `registry/default/ui/*` (Button, Card, Input, Label, …)
+3. **Blocks / particles** → `blocks/*`, `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
 4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
+5. **Enforce** → `npm run lint` (`@shadcn/lint`)
+6. **Ship apps** → start from `templates/hci-admin`
 
 ```bash
 # From a consuming app with components.json:

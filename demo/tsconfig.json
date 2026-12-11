@@ -17,5 +17,5 @@
       "@/*": ["../*"]
     }
   },
-  "include": ["src", "../registry/hci/**/*.tsx", "../registry/hci/**/*.ts"]
+  "include": ["src", "../registry/default/**/*.tsx", "../registry/default/**/*.ts"]
 }

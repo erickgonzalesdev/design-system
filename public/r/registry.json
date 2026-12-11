@@ -85,12 +85,12 @@
       },
       "files": [
         {
-          "path": "registry/hci/globals.css",
+          "path": "registry/default/globals.css",
           "type": "registry:style",
           "target": "app/globals.css"
         },
         {
-          "path": "registry/hci/lib/utils.ts",
+          "path": "registry/default/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
         }
@@ -107,7 +107,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/lib/utils.ts",
+          "path": "registry/default/lib/utils.ts",
           "type": "registry:lib"
         }
       ]
@@ -127,7 +127,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/button.tsx",
+          "path": "registry/default/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -147,7 +147,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/badge.tsx",
+          "path": "registry/default/ui/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -166,7 +166,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/card.tsx",
+          "path": "registry/default/ui/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -185,7 +185,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/input.tsx",
+          "path": "registry/default/ui/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -205,7 +205,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/label.tsx",
+          "path": "registry/default/ui/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -224,7 +224,7 @@
       ],
       "files": [
         {
-          "path": "registry/hci/ui/separator.tsx",
+          "path": "registry/default/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -249,8 +249,57 @@
       ],
       "files": [
         {
-          "path": "registry/hci/blocks/demo-strip.tsx",
+          "path": "registry/default/blocks/demo-strip.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "p-button-1",
+      "type": "registry:block",
+      "title": "Button particle",
+      "description": "Default / primary / ghost / destructive button row.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-button-1.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-card-1",
+      "type": "registry:block",
+      "title": "Card particle",
+      "description": "Channel lock card with badge and actions.",
+      "registryDependencies": [
+        "button",
+        "badge",
+        "card",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-card-1.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-input-1",
+      "type": "registry:block",
+      "title": "Input particle",
+      "description": "Labeled mono channel input.",
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-input-1.tsx",
+          "type": "registry:block"
         }
       ]
     }
