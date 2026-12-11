@@ -74,6 +74,7 @@ function Meter({
           width={pct}
           height={8}
           className={cn("fill-current", chartSeriesClass[token])}
+          shapeRendering="crispEdges"
         />
         {ticks.map((t) => (
           <line
@@ -83,7 +84,10 @@ function Meter({
             y1={0}
             y2={8}
             className="stroke-border"
-            strokeWidth={0.5}
+            strokeWidth={1}
+            strokeLinecap="butt"
+            vectorEffect="non-scaling-stroke"
+            shapeRendering="crispEdges"
           />
         ))}
       </svg>

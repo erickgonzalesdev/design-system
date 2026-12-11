@@ -81,6 +81,7 @@ function BarChart({
                     "fill-current transition-[width] duration-300",
                     chartSeriesClass[token],
                   )}
+                  shapeRendering="crispEdges"
                 />
               </svg>
             </div>

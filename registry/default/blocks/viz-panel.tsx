@@ -49,7 +49,7 @@ export function VizPanel() {
               <CardTitle className="text-2xl tracking-tight">{m.value}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Sparkline data={m.data} series={m.series} area />
+              <Sparkline data={m.data} series={m.series} />
             </CardContent>
           </Card>
         ))}
