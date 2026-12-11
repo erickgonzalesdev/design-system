@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Generate CSS custom properties and Qt QSS/palette artifacts from tokens/hci.tokens.json.
+ * Generate CSS / TS / Qt / Rails / Svelte artifacts from tokens/hci.tokens.json.
  * Single source of truth: edit the JSON, then run `node scripts/generate-tokens.mjs`.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -118,6 +118,23 @@ tsLines.push("};", "");
 const tsOut = join(root, "packages/react/src/tokens.generated.ts");
 mkdirSync(dirname(tsOut), { recursive: true });
 writeFileSync(tsOut, tsLines.join("\n"));
+
+const svelteTsOut = join(root, "packages/svelte/src/lib/tokens.generated.ts");
+mkdirSync(dirname(svelteTsOut), { recursive: true });
+writeFileSync(svelteTsOut, tsLines.join("\n"));
+
+const componentsCss = join(root, "packages/css/hci-components.css");
+for (const dir of [
+  join(root, "packages/rails/vendor/assets/stylesheets/hci"),
+  join(root, "packages/rails/app/assets/stylesheets/hci"),
+  join(root, "packages/laravel/resources/css"),
+  join(root, "packages/go/static"),
+  join(root, "packages/rust/static"),
+]) {
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(cssOut, join(dir, "tokens.css"));
+  copyFileSync(componentsCss, join(dir, "components.css"));
+}
 
 const qss = [
   "/* GENERATED FILE — do not edit by hand. Source: tokens/hci.tokens.json */",
@@ -321,5 +338,10 @@ writeFileSync(
 console.log("Generated:");
 console.log(" - packages/css/hci-tokens.css");
 console.log(" - packages/react/src/tokens.generated.ts");
+console.log(" - packages/svelte/src/lib/tokens.generated.ts");
+console.log(" - packages/rails/vendor/assets/stylesheets/hci/{tokens,components}.css");
+console.log(" - packages/laravel/resources/css/{tokens,components}.css");
+console.log(" - packages/go/static/{tokens,components}.css");
+console.log(" - packages/rust/static/{tokens,components}.css");
 console.log(" - qt/hci.qss");
 console.log(" - qt/hci.palette.json");

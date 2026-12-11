@@ -20,7 +20,7 @@
     "./tokens.css": "../../css/hci-tokens.css"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --clean && cp ../css/hci-tokens.css dist/styles.css && cp ../css/hci-tokens.css dist/tokens.css",
+    "build": "tsup src/index.ts --format esm --dts --clean && cp ../css/hci.css dist/styles.css && cp ../css/hci-tokens.css dist/tokens.css && cp ../css/hci-components.css dist/components.css",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {

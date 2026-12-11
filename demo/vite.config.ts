@@ -1,13 +1,17 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { resolve } from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  publicDir: path.join(root, "public"),
   resolve: {
     alias: {
-      "@hci/react": resolve(__dirname, "../packages/react/src/index.ts"),
-      "@hci/css": resolve(__dirname, "../packages/css/hci-tokens.css"),
+      "@": root,
     },
   },
   server: {

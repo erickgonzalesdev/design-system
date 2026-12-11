@@ -6,7 +6,7 @@ export const hciTokens = {
   "name": "hci",
   "version": "0.1.0",
   "meta": {
-    "description": "Shared HCI design tokens for Qt and React. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds.",
+    "description": "Shared HCI design tokens for Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, Go/HTMX/PocketBase, Rust/HTMX, and Laravel bridges. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds.",
     "radius": 0,
     "theme": "dark"
   },

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hci",
+  "homepage": "https://github.com/erickgonzalesdev/design-system",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "HCI Theme",
+      "description": "Pure black, radius 0, Geist, amber signal — mapped to shadcn CSS variables.",
+      "cssVars": {
+        "theme": {
+          "font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Geist Mono\", \"GeistMono-Variable\", ui-monospace, monospace",
+          "radius": "0"
+        },
+        "light": {
+          "background": "#000000",
+          "foreground": "#E6E9ED",
+          "card": "#000000",
+          "card-foreground": "#E6E9ED",
+          "popover": "#000000",
+          "popover-foreground": "#E6E9ED",
+          "primary": "#FFB000",
+          "primary-foreground": "#000000",
+          "secondary": "#000000",
+          "secondary-foreground": "#E6E9ED",
+          "muted": "#000000",
+          "muted-foreground": "#7A8490",
+          "accent": "#FFB000",
+          "accent-foreground": "#000000",
+          "destructive": "#FF1744",
+          "border": "#3D4650",
+          "input": "#3D4650",
+          "ring": "#FFB000",
+          "chart-1": "#00E676",
+          "chart-2": "#00E5FF",
+          "chart-3": "#FFB000",
+          "chart-4": "#FF1744",
+          "chart-5": "#E040FB",
+          "sidebar": "#000000",
+          "sidebar-foreground": "#E6E9ED",
+          "sidebar-primary": "#FFB000",
+          "sidebar-primary-foreground": "#000000",
+          "sidebar-accent": "#000000",
+          "sidebar-accent-foreground": "#E6E9ED",
+          "sidebar-border": "#3D4650",
+          "sidebar-ring": "#FFB000",
+          "radius": "0"
+        },
+        "dark": {
+          "background": "#000000",
+          "foreground": "#E6E9ED",
+          "card": "#000000",
+          "card-foreground": "#E6E9ED",
+          "popover": "#000000",
+          "popover-foreground": "#E6E9ED",
+          "primary": "#FFB000",
+          "primary-foreground": "#000000",
+          "secondary": "#000000",
+          "secondary-foreground": "#E6E9ED",
+          "muted": "#000000",
+          "muted-foreground": "#7A8490",
+          "accent": "#FFB000",
+          "accent-foreground": "#000000",
+          "destructive": "#FF1744",
+          "border": "#3D4650",
+          "input": "#3D4650",
+          "ring": "#FFB000",
+          "chart-1": "#00E676",
+          "chart-2": "#00E5FF",
+          "chart-3": "#FFB000",
+          "chart-4": "#FF1744",
+          "chart-5": "#E040FB",
+          "sidebar": "#000000",
+          "sidebar-foreground": "#E6E9ED",
+          "sidebar-primary": "#FFB000",
+          "sidebar-primary-foreground": "#000000",
+          "sidebar-accent": "#000000",
+          "sidebar-accent-foreground": "#E6E9ED",
+          "sidebar-border": "#3D4650",
+          "sidebar-ring": "#FFB000",
+          "radius": "0"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/hci/globals.css",
+          "type": "registry:style",
+          "target": "app/globals.css"
+        },
+        {
+          "path": "registry/hci/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn helper",
+      "description": "clsx + tailwind-merge utility used by HCI components.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/hci/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Sharp, uppercase HCI button with default / primary / ghost variants.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Instrument status badge — sharp corners, signal color.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Pure-black bordered panel (no radius, no shadow).",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Dense mono input with amber focus ring.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Uppercase instrument label.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "1px hairline divider.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/hci/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "demo-strip",
+      "type": "registry:block",
+      "title": "Demo Strip",
+      "description": "Interactive workstation strip: mode tabs, arm/disarm, capture.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": ["button", "badge", "card", "label", "separator", "utils"],
+      "files": [
+        {
+          "path": "registry/hci/blocks/demo-strip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

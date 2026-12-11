@@ -1,15 +1,16 @@
 {
   "name": "hci-design-system",
   "private": true,
-  "version": "0.1.0",
-  "description": "Shared HCI design language for Qt and React",
+  "version": "0.2.0",
+  "description": "HCI design system — DESIGN.md + shadcn/ui registry (pure black, radius 0, Geist)",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/generate-tokens.mjs",
-    "demo": "npm run tokens && npm run --workspace @hci/demo dev",
-    "demo:build": "npm run tokens && npm run --workspace @hci/demo build",
-    "build": "npm run tokens && npm run --workspace @hci/react build && npm run --workspace @hci/demo build",
-    "typecheck": "npm run tokens && npm run --workspace @hci/react typecheck && npm run --workspace @hci/demo typecheck"
+    "registry": "node scripts/build-registry.mjs",
+    "demo": "npm run registry && npm run --workspace @hci/demo dev",
+    "demo:build": "npm run registry && npm run --workspace @hci/demo build",
+    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build",
+    "typecheck": "npm run --workspace @hci/demo typecheck"
   },
   "workspaces": [
     "packages/*",

@@ -1,0 +1,23 @@
+[package]
+name = "hci"
+version = "0.1.0"
+edition = "2021"
+description = "HCI design system templates and HTMX handlers for Rust"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+rust-embed = "8"
+mime_guess = "2"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+
+[[example]]
+name = "server"
+path = "examples/server/src/main.rs"

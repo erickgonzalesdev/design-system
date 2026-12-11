@@ -1,0 +1,27 @@
+{
+  "name": "hci/laravel-rust",
+  "description": "Laravel bridge to the HCI Rust + HTMX fragment server",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": ">=10.0",
+    "illuminate/http": ">=10.0",
+    "illuminate/view": ">=10.0",
+    "hci/design-system": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Hci\\LaravelRust\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Hci\\LaravelRust\\HciLaravelRustServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

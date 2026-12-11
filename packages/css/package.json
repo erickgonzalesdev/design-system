@@ -1,14 +1,19 @@
 {
   "name": "@hci/css",
   "version": "0.1.0",
-  "description": "HCI design system CSS custom properties",
+  "description": "HCI design system CSS custom properties and shared chrome classes",
   "license": "UNLICENSED",
   "type": "module",
   "files": [
-    "hci-tokens.css"
+    "hci-tokens.css",
+    "hci-components.css",
+    "hci.css"
   ],
   "exports": {
-    ".": "./hci-tokens.css",
-    "./hci-tokens.css": "./hci-tokens.css"
+    ".": "./hci.css",
+    "./hci.css": "./hci.css",
+    "./hci-tokens.css": "./hci-tokens.css",
+    "./hci-components.css": "./hci-components.css",
+    "./tokens.css": "./hci-tokens.css"
   }
 }
