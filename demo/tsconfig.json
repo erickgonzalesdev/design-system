@@ -11,11 +11,11 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
     "types": ["vite/client"],
     "paths": {
-      "@hci/react": ["../packages/react/src/index.ts"],
-      "@hci/css": ["../packages/css/hci-tokens.css"]
+      "@/*": ["../*"]
     }
   },
-  "include": ["src", "../packages/react/src"]
+  "include": ["src", "../registry/hci/**/*.tsx", "../registry/hci/**/*.ts"]
 }

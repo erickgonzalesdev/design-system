@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Uppercase instrument label.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/hci/ui/label.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/registry/hci/lib/utils\";\n\nconst labelVariants = cva(\n  \"inline-block font-sans text-[11px] font-medium uppercase tracking-[0.08em] leading-snug\",\n  {\n    variants: {\n      variant: {\n        default: \"text-[#B0B8C1]\",\n        primary: \"text-foreground\",\n        muted: \"text-muted-foreground\",\n        signal: \"text-primary\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nexport type LabelProps = React.ComponentProps<\"label\"> &\n  VariantProps<typeof labelVariants>;\n\nfunction Label({ className, variant, ...props }: LabelProps) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(labelVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Label, labelVariants };\n"
+    }
+  ]
+}

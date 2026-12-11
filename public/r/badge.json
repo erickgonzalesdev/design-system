@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Instrument status badge — sharp corners, signal color.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/hci/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/registry/hci/lib/utils\";\n\nconst badgeVariants = cva(\n  \"inline-flex items-center border px-2 py-0.5 font-sans text-[11px] font-medium uppercase tracking-[0.08em]\",\n  {\n    variants: {\n      variant: {\n        default: \"border-border bg-background text-foreground\",\n        primary: \"border-primary bg-primary text-primary-foreground\",\n        outline: \"border-border bg-transparent text-[#B0B8C1]\",\n        signal: \"border-border bg-background text-primary\",\n        success: \"border-border bg-background text-[#00E676]\",\n        warning: \"border-border bg-background text-[#FFD600]\",\n        destructive: \"border-border bg-background text-destructive\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n);\n\nexport type BadgeProps = React.ComponentProps<\"span\"> &\n  VariantProps<typeof badgeVariants>;\n\nfunction Badge({ className, variant, ...props }: BadgeProps) {\n  return (\n    <span\n      data-slot=\"badge\"\n      className={cn(badgeVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Badge, badgeVariants };\n"
+    }
+  ]
+}

@@ -1,64 +1,50 @@
 # Design System Context
 
-Primary context file for AI and human implementers. Load this when working on UI in any HCI stack.
+Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the machine-readable source of truth (Google Labs DESIGN.md format, same pattern as [shadcn.io/design/vercel](https://www.shadcn.io/design/vercel)).
 
 ## Core Rules
 
-1. No rounded corners. All geometry is sharp (`border-radius: 0`).
+1. No rounded corners. All geometry is sharp (`border-radius: 0` / `--radius: 0`).
 2. No soft, pastel, or low-saturation colors. Use saturated, high-contrast colors.
 3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** only when strictly necessary — default UI never uses it.
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.
-5. The same tokens and visual rules must be expressible across Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, Go/HTMX/PocketBase, Rust/HTMX, and the Laravel↔Go / Laravel↔Rust bridges.
-6. **Edit `tokens/hci.tokens.json`, then run `npm run tokens`.** Do not hand-edit generated CSS/QSS/TS.
-7. Backgrounds are pure black (`#000000`) only. No gray fills. No gradient backgrounds. Separate regions with borders and signal color.
+5. **Implement through shadcn/ui patterns**: CSS variables (`--background`, `--primary`, …), Tailwind utilities, copyable registry components (`cn` + `cva`).
+6. Backgrounds are pure black (`#000000`) only. No gray fills. No gradient backgrounds. Separate regions with borders and signal color.
+7. Edit `DESIGN.md` and/or `tokens/hci.tokens.json`, then run `npm run tokens` / `npm run registry`.
 
 ## Source of truth
 
 | Artifact | Role |
 | --- | --- |
-| `tokens/hci.tokens.json` | Canonical token values |
-| `packages/css` | CSS variables + `.hci-*` chrome |
-| `packages/react` / `packages/svelte` | JS UI primitives |
-| `packages/rails` / `packages/laravel` | Server-rendered helpers |
-| `packages/go` / `packages/rust` | HTMX fragment servers |
-| `packages/laravel-go` / `packages/laravel-rust` | Laravel same-origin proxies to Go/Rust |
+| `DESIGN.md` | AI-readable system (prose + YAML tokens) |
+| `tokens/hci.tokens.json` | Canonical values for multi-stack generators |
+| `registry/hci/` | shadcn-style theme, UI atoms, blocks |
+| `registry.json` / `public/r` | Installable registry catalog |
+| `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
 | `qt/` | Qt QSS + palette |
 
-## Stack sketches
+## Implementation model (shadcn)
 
-### Laravel ↔ Go
-```blade
-<x-hci-go-strip />
-```
-```env
-HCI_GO_URL=http://127.0.0.1:8080
-```
+1. **Tokens** → semantic CSS variables in `registry/hci/globals.css`
+2. **Atoms** → `registry/hci/ui/*` (Button, Card, Input, Label, …)
+3. **Blocks** → `registry/hci/blocks/*` (DemoStrip, …)
+4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
 
-### Laravel ↔ Rust
-```blade
-<x-hci-rust-strip />
-```
-```env
-HCI_RUST_URL=http://127.0.0.1:8081
-```
-
-### Rust + HTMX
 ```bash
-cd packages/rust && cargo run --example server
+# From a consuming app with components.json:
+npx shadcn@latest add http://localhost:5173/r/theme.json
+npx shadcn@latest add http://localhost:5173/r/button.json
+npx shadcn@latest add http://localhost:5173/r/demo-strip.json
 ```
 
-### Go + HTMX
-```bash
-cd packages/go/examples/server && go run .
-```
+Or point a namespace at the published `/r/{name}.json` URL.
 
 ## Non-goals (for now)
 
-- Full component library
-- Light theme
-- Rounded or soft aesthetic
+- Soft / rounded marketing aesthetic
 - Gray or elevated panel fills
 - Gradient backgrounds
+- Light theme
 - Routine use of Instrument Serif
 
 Update this file when tokens or implementation patterns change.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Sharp, uppercase HCI button with default / primary / ghost variants.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/hci/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/registry/hci/lib/utils\";\n\nconst buttonVariants = cva(\n  \"inline-flex items-center justify-center gap-1 whitespace-nowrap border font-sans text-xs font-medium uppercase tracking-[0.06em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-3.5\",\n  {\n    variants: {\n      variant: {\n        default:\n          \"border-border bg-background text-foreground hover:border-border-strong hover:border-[#6B7785]\",\n        primary:\n          \"border-primary bg-primary text-primary-foreground hover:border-[#FF6A00] hover:bg-[#FF6A00]\",\n        secondary:\n          \"border-border bg-background text-foreground hover:border-[#6B7785]\",\n        ghost:\n          \"border-transparent bg-transparent text-[#B0B8C1] hover:border-border hover:text-foreground\",\n        destructive:\n          \"border-destructive bg-background text-destructive hover:bg-destructive hover:text-primary-foreground\",\n        outline:\n          \"border-border bg-transparent text-foreground hover:border-[#6B7785]\",\n      },\n      size: {\n        sm: \"h-6 px-2 text-[11px]\",\n        default: \"h-7 px-3\",\n        lg: \"h-8 px-4 text-[13px]\",\n        icon: \"size-7\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  },\n);\n\nexport type ButtonProps = React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants>;\n\nfunction Button({ className, variant, size, type = \"button\", ...props }: ButtonProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  );\n}\n\nexport { Button, buttonVariants };\n"
+    }
+  ]
+}
