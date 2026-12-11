@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { DemoStrip } from "@/registry/hci/blocks/demo-strip";
-import { Badge } from "@/registry/hci/ui/badge";
-import { Button } from "@/registry/hci/ui/button";
+import { DemoStrip } from "@/registry/default/blocks/demo-strip";
+import { Badge } from "@/registry/default/ui/badge";
+import { Button } from "@/registry/default/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/registry/hci/ui/card";
-import { Input } from "@/registry/hci/ui/input";
-import { Label } from "@/registry/hci/ui/label";
-import { Separator } from "@/registry/hci/ui/separator";
+} from "@/registry/default/ui/card";
+import { Input } from "@/registry/default/ui/input";
+import { Label } from "@/registry/default/ui/label";
+import { Separator } from "@/registry/default/ui/separator";
 
 const colorGroups = [
   {
@@ -59,11 +59,11 @@ export function App() {
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
-            <span className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-primary">
+            <span className="font-sans text-sm font-semibold uppercase tracking-brand text-primary">
               HCI
             </span>
             <Separator orientation="vertical" className="h-4" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+            <span className="font-mono text-xs uppercase tracking-label text-muted-foreground">
               shadcn registry · DESIGN.md
             </span>
           </div>
@@ -91,7 +91,7 @@ export function App() {
           <h1 className="max-w-2xl font-sans text-3xl font-semibold tracking-tight text-foreground">
             HCI through shadcn
           </h1>
-          <p className="max-w-2xl text-sm text-[#B0B8C1]">
+          <p className="max-w-2xl text-sm text-muted-foreground">
             Same brutalist instrument aesthetic — pure black, radius 0, Geist, amber
             signal — implemented as a DESIGN.md + shadcn theme registry.
           </p>
@@ -115,7 +115,7 @@ export function App() {
             {colorGroups.map((group) => (
               <Card key={group.title}>
                 <CardHeader>
-                  <CardTitle className="text-xs uppercase tracking-[0.08em]">
+                  <CardTitle className="text-xs uppercase tracking-label">
                     {group.title}
                   </CardTitle>
                 </CardHeader>
@@ -128,10 +128,10 @@ export function App() {
                         aria-hidden
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate font-mono text-[11px] uppercase tracking-[0.06em]">
+                        <div className="truncate font-mono text-xs uppercase tracking-button">
                           {name}
                         </div>
-                        <div className="font-mono text-[10px] text-muted-foreground">
+                        <div className="font-mono text-xs text-muted-foreground">
                           {value}
                         </div>
                       </div>
@@ -155,7 +155,7 @@ export function App() {
           <div className="grid gap-3 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle className="text-xs uppercase tracking-[0.08em]">
+                <CardTitle className="text-xs uppercase tracking-label">
                   Buttons
                 </CardTitle>
               </CardHeader>
@@ -178,7 +178,7 @@ export function App() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-xs uppercase tracking-[0.08em]">
+                <CardTitle className="text-xs uppercase tracking-label">
                   Field
                 </CardTitle>
               </CardHeader>
@@ -226,7 +226,7 @@ export function App() {
               ].map((rule) => (
                 <div
                   key={rule}
-                  className="border border-border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#B0B8C1]"
+                  className="border border-border px-3 py-2 font-mono text-xs uppercase tracking-button text-muted-foreground"
                 >
                   {rule}
                 </div>

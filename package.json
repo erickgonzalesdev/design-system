@@ -1,21 +1,31 @@
 {
   "name": "hci-design-system",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "HCI design system — DESIGN.md + shadcn/ui registry (pure black, radius 0, Geist)",
   "type": "module",
   "scripts": {
     "tokens": "node scripts/generate-tokens.mjs",
     "registry": "node scripts/build-registry.mjs",
+    "lint": "oxlint .",
     "demo": "npm run registry && npm run --workspace @hci/demo dev",
     "demo:build": "npm run registry && npm run --workspace @hci/demo build",
-    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build",
-    "typecheck": "npm run --workspace @hci/demo typecheck"
+    "template": "npm run --workspace @hci/template-admin dev",
+    "template:build": "npm run --workspace @hci/template-admin build",
+    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-admin build",
+    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-admin typecheck"
   },
   "workspaces": [
     "packages/*",
-    "demo"
+    "demo",
+    "templates/*"
   ],
+  "devDependencies": {
+    "@shadcn/lint": "^0.2.5",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^9.30.0",
+    "oxlint": "^1.97.0"
+  },
   "engines": {
     "node": ">=20"
   }

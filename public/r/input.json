@@ -13,9 +13,9 @@
   ],
   "files": [
     {
-      "path": "registry/hci/ui/input.tsx",
+      "path": "registry/default/ui/input.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/hci/lib/utils\";\n\nfunction Input({ className, type = \"text\", ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        \"flex h-7 w-full border border-input bg-background px-2 py-1 font-mono text-xs uppercase tracking-[0.06em] text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n"
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\nfunction Input({ className, type = \"text\", ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        \"flex h-7 w-full border border-input bg-background px-2 py-1 font-mono text-xs uppercase tracking-button text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n"
     }
   ]
 }

@@ -5,15 +5,15 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "registry/hci/globals.css",
+    "css": "registry/default/globals.css",
     "baseColor": "neutral",
     "cssVariables": true
   },
   "aliases": {
-    "components": "@/registry/hci/ui",
-    "utils": "@/registry/hci/lib/utils",
-    "ui": "@/registry/hci/ui",
-    "lib": "@/registry/hci/lib",
+    "components": "@/registry/default/ui",
+    "utils": "@/registry/default/lib/utils",
+    "ui": "@/registry/default/ui",
+    "lib": "@/registry/default/lib",
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide"
