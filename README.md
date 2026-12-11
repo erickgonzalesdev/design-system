@@ -9,7 +9,7 @@ Brutalist / Swiss instrument aesthetic: sharp geometry, saturated signal colors,
 ```bash
 npm install
 npm run tokens    # regenerate CSS / TS / QSS / framework assets from tokens/hci.tokens.json
-npm run demo      # http://localhost:5173
+npm run demo      # http://localhost:5173 — Workstation + Tokens views
 ```
 
 ## Repository layout
