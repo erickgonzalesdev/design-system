@@ -31,7 +31,7 @@ See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/s
 
 ## Template
 
-The runnable app template is [`templates/hci-admin`](templates/hci-admin) — Next.js + Supabase + Vercel + HCI shadcn theme.
+The runnable app template is [`templates/hci-web`](templates/hci-web) — Next.js + Supabase + Vercel + HCI shadcn theme for **general web apps** (public site, auth, workspace) plus an optional instrument console.
 
 ## Do / don't
 

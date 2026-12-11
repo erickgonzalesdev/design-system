@@ -20,7 +20,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 | `tokens/hci.tokens.json` | Canonical values for multi-stack generators |
 | `registry/default/` | shadcn-style theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
-| `templates/hci-admin` | Next.js + Supabase + Vercel admin template |
+| `templates/hci-web` | Next.js + Supabase + Vercel web app template (site + app + console) |
 | `AGENTS.md` / `.oxlintrc.json` | Agent rules + `@shadcn/lint` |
 | `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
 | `qt/` | Qt QSS + palette |
@@ -32,7 +32,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 3. **Blocks / particles** → `blocks/*`, `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
 4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
 5. **Enforce** → `npm run lint` (`@shadcn/lint`)
-6. **Ship apps** → start from `templates/hci-admin`
+6. **Ship apps** → start from `templates/hci-web`
 
 ```bash
 # From a consuming app with components.json:
