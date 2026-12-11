@@ -10,6 +10,10 @@ Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, amber signal. N
   <img src="media/demo-gallery.png" alt="HCI demo gallery — tokens, chrome, and demo strip on a pure black canvas" width="100%" />
 </p>
 
+<p align="center">
+  <img src="media/demo-viz.png" alt="HCI visualization panel — sparklines, meters, charts, timeline, heat strip" width="100%" />
+</p>
+
 ## Quick start
 
 ```bash
@@ -17,7 +21,7 @@ npm install
 npm run registry   # build public/r/*.json
 npm run lint       # @shadcn/lint via oxlint
 npm run demo       # http://localhost:5173
-npm run template   # Next.js admin → http://localhost:3000
+npm run template   # Next.js web app → http://localhost:3000
 ```
 
 ## How it’s structured
@@ -27,26 +31,26 @@ npm run template   # Next.js admin → http://localhost:3000
 | [`DESIGN.md`](DESIGN.md) | AI + human source of truth (Google Labs DESIGN.md format) |
 | [`AGENTS.md`](AGENTS.md) | Agent guidelines (lint, registry, aesthetics) |
 | `tokens/hci.tokens.json` | Token values for generators / multi-stack sync |
-| `registry/default/` | Theme CSS, UI atoms, blocks, particles |
+| `registry/default/` | Theme CSS, UI atoms (incl. charts/viz), blocks, particles |
 | `registry.json` | shadcn registry catalog |
 | `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
-| [`templates/hci-admin`](templates/hci-admin) | Next.js + Supabase + Vercel admin template |
+| [`templates/hci-web`](templates/hci-web) | Next.js + Supabase + Vercel **web app** template |
 | `demo/` | Vite gallery on Tailwind v4 + registry components |
 | `media/` | README screenshots |
 | `packages/*` | Optional multi-stack consumers (Rails, Laravel, Go, Rust, …) |
 | `CONTEXT.md` | Short rules for implementers |
 
-## Admin template
+## Web app template
 
-[`templates/hci-admin`](templates/hci-admin) is inspired by [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard): colocated App Router features, auth screens, sidebar shell — wired to HCI theme + Supabase (sample mode when env unset) + Vercel.
+[`templates/hci-web`](templates/hci-web) is a general-purpose starter (not admin-only): public marketing site, auth, signed-in workspace, plus an optional instrument console. Layout ideas draw from [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard); aesthetics stay HCI.
 
-| Login | Dashboard | Sessions |
+| Landing | Sign in | Workspace |
 | --- | --- | --- |
-| <img src="media/admin-login.png" alt="HCI Admin sample-mode sign-in" /> | <img src="media/admin-dashboard.png" alt="HCI Admin workstation overview" /> | <img src="media/admin-sessions.png" alt="HCI Admin sessions table" /> |
+| <img src="media/web-landing.png" alt="HCI Web marketing landing" /> | <img src="media/web-login.png" alt="HCI Web sample-mode sign-in" /> | <img src="media/web-workspace.png" alt="HCI Web signed-in workspace" /> |
 
 ```bash
 npm run template
-# or: cd templates/hci-admin && npx vercel
+# or: cd templates/hci-web && npx vercel
 ```
 
 ## Use with shadcn
@@ -90,4 +94,4 @@ Configured in [`.oxlintrc.json`](.oxlintrc.json): `no-raw-colors`, `no-arbitrary
 
 ## Status
 
-v0.3 — shadcn registry + lint + Next/Supabase/Vercel admin template. Multi-stack packages remain as token consumers.
+v0.3 — shadcn registry + lint + Next/Supabase/Vercel web template. Multi-stack packages remain as token consumers.

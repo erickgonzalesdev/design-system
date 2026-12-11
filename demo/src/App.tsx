@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DemoStrip } from "@/registry/default/blocks/demo-strip";
+import { VizPanel } from "@/registry/default/blocks/viz-panel";
 import { Badge } from "@/registry/default/ui/badge";
 import { Button } from "@/registry/default/ui/button";
 import {
@@ -48,6 +49,7 @@ const nav = [
   { href: "#tokens", label: "Tokens" },
   { href: "#chrome", label: "Chrome" },
   { href: "#strip", label: "Strip" },
+  { href: "#viz", label: "Viz" },
   { href: "#rules", label: "Rules" },
 ] as const;
 
@@ -209,9 +211,23 @@ export function App() {
           <DemoStrip />
         </section>
 
+        <section id="viz" className="flex flex-col gap-4 scroll-mt-20">
+          <div className="flex flex-col gap-1">
+            <Label variant="signal">04 · Visualization</Label>
+            <h2 className="font-sans text-lg font-semibold">
+              Charts & instrument data
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Registry atoms: sparkline, meter, bar/line chart, timeline, heat
+              strip — series colors via `--chart-*`.
+            </p>
+          </div>
+          <VizPanel />
+        </section>
+
         <section id="rules" className="flex flex-col gap-4 scroll-mt-20 pb-16">
           <div className="flex flex-col gap-1">
-            <Label variant="signal">04 · Rules</Label>
+            <Label variant="signal">05 · Rules</Label>
             <h2 className="font-sans text-lg font-semibold">Non-negotiables</h2>
           </div>
           <Card>

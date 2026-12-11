@@ -10,10 +10,10 @@
     "lint": "oxlint .",
     "demo": "npm run registry && npm run --workspace @hci/demo dev",
     "demo:build": "npm run registry && npm run --workspace @hci/demo build",
-    "template": "npm run --workspace @hci/template-admin dev",
-    "template:build": "npm run --workspace @hci/template-admin build",
-    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-admin build",
-    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-admin typecheck"
+    "template": "npm run --workspace @hci/template-web dev",
+    "template:build": "npm run --workspace @hci/template-web build",
+    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build",
+    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-web typecheck"
   },
   "workspaces": [
     "packages/*",
