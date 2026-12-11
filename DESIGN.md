@@ -242,6 +242,22 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 `demo-strip` — interactive workstation strip: mode tabs, arm/disarm, capture counter. Composes button + label + mono data.
 
+### Visualization
+
+Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome, no soft area gradients (sparklines may use a low-opacity series wash only).
+
+| Atom | Role |
+| --- | --- |
+| `chart` | Frame, legend, series helpers, linear scales |
+| `sparkline` | Compact SVG trend in metric tiles |
+| `meter` | Level / progress track with ticks |
+| `bar-chart` | Horizontal categorical bars |
+| `line-chart` | Multi-series polyline with grid |
+| `timeline` | Vertical event stream |
+| `heat-strip` | Discrete intensity cells |
+
+`viz-panel` — composed block for console surfaces (sparks + meters + charts + timeline + heat strip).
+
 ```yaml
 components:
   button-primary:
@@ -286,6 +302,32 @@ components:
     borderColor: "{colors.border}"
     rounded: "{rounded.none}"
     padding: "{spacing.5}"
+  chart-frame:
+    backgroundColor: "{colors.canvas}"
+    borderColor: "{colors.border}"
+    rounded: "{rounded.none}"
+  sparkline:
+    stroke: "{colors.data-3}"
+    rounded: "{rounded.none}"
+  meter:
+    trackBorder: "{colors.border}"
+    fill: "{colors.data-3}"
+    rounded: "{rounded.none}"
+  bar-chart:
+    fill: "{colors.data-1}"
+    borderColor: "{colors.border}"
+    rounded: "{rounded.none}"
+  line-chart:
+    stroke: "{colors.data-1}"
+    grid: "{colors.border}"
+    rounded: "{rounded.none}"
+  timeline:
+    marker: "{colors.data-3}"
+    borderColor: "{colors.border}"
+  heat-strip:
+    cells: "{colors.data-1}…{colors.data-4}"
+    borderColor: "{colors.border}"
+    rounded: "{rounded.none}"
 ```
 
 ## shadcn / Tailwind mapping
@@ -326,6 +368,6 @@ Install path: copy `DESIGN.md` into the agent context, add the `@hci` registry, 
 
 ## Known Gaps
 
-- Full chart / timeline primitives are not yet registry items
+- Advanced interactive charts (brush zoom, live streaming sockets) are left to app code on top of these atoms
 - Multi-stack (Rails, Laravel, Go, Rust) packages remain token consumers; new UI work prefers the shadcn registry path
 - Light theme is intentionally omitted

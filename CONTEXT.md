@@ -28,8 +28,8 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 ## Implementation model (shadcn)
 
 1. **Tokens** → semantic CSS variables in `registry/default/globals.css`
-2. **Atoms** → `registry/default/ui/*` (Button, Card, Input, Label, …)
-3. **Blocks / particles** → `blocks/*`, `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
+2. **Atoms** → `registry/default/ui/*` (Button, Card, Input, Label, Sparkline, Meter, charts, …)
+3. **Blocks / particles** → `blocks/*` (`demo-strip`, `viz-panel`), `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
 4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
 5. **Enforce** → `npm run lint` (`@shadcn/lint`)
 6. **Ship apps** → start from `templates/hci-web`

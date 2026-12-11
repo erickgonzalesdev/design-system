@@ -3,6 +3,11 @@
 
 @import "tailwindcss";
 
+/* Scan registry + consumers so chart/viz utilities are generated */
+@source "./**/*.{ts,tsx}";
+@source "../../demo/src/**/*.{ts,tsx}";
+@source "../../templates/**/*.{ts,tsx}";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

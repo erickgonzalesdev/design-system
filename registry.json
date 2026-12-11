@@ -230,6 +230,145 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart primitives",
+      "description": "Shared HCI chart frame, legend, series tokens, and scale helpers.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Compact SVG trend line using chart series colors.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Dense level / progress meter with ticks.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Horizontal bar chart framed with HCI chrome.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Multi-series SVG line chart with grid and legend.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Vertical event timeline with series markers.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heat-strip",
+      "type": "registry:ui",
+      "title": "Heat strip",
+      "description": "Discrete intensity strip for frame / window activity.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/heat-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "demo-strip",
       "type": "registry:block",
       "title": "Demo Strip",
@@ -250,6 +389,34 @@
       "files": [
         {
           "path": "registry/default/blocks/demo-strip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "viz-panel",
+      "type": "registry:block",
+      "title": "Visualization panel",
+      "description": "Sparks, meters, line/bar charts, timeline, and heat strip composed for console surfaces.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "chart",
+        "sparkline",
+        "meter",
+        "bar-chart",
+        "line-chart",
+        "timeline",
+        "heat-strip",
+        "card",
+        "label",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/viz-panel.tsx",
           "type": "registry:component"
         }
       ]
@@ -299,6 +466,22 @@
       "files": [
         {
           "path": "registry/default/particles/p-input-1.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-line-chart-1",
+      "type": "registry:block",
+      "title": "Line chart particle",
+      "description": "Two-series signal trace sample.",
+      "registryDependencies": [
+        "line-chart",
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-line-chart-1.tsx",
           "type": "registry:block"
         }
       ]

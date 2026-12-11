@@ -10,6 +10,10 @@ Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, amber signal. N
   <img src="media/demo-gallery.png" alt="HCI demo gallery — tokens, chrome, and demo strip on a pure black canvas" width="100%" />
 </p>
 
+<p align="center">
+  <img src="media/demo-viz.png" alt="HCI visualization panel — sparklines, meters, charts, timeline, heat strip" width="100%" />
+</p>
+
 ## Quick start
 
 ```bash
@@ -27,7 +31,7 @@ npm run template   # Next.js web app → http://localhost:3000
 | [`DESIGN.md`](DESIGN.md) | AI + human source of truth (Google Labs DESIGN.md format) |
 | [`AGENTS.md`](AGENTS.md) | Agent guidelines (lint, registry, aesthetics) |
 | `tokens/hci.tokens.json` | Token values for generators / multi-stack sync |
-| `registry/default/` | Theme CSS, UI atoms, blocks, particles |
+| `registry/default/` | Theme CSS, UI atoms (incl. charts/viz), blocks, particles |
 | `registry.json` | shadcn registry catalog |
 | `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
 | [`templates/hci-web`](templates/hci-web) | Next.js + Supabase + Vercel **web app** template |

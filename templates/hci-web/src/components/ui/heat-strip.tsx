@@ -1,0 +1,122 @@
+import * as React from "react";
+import {
+  ChartBody,
+  ChartDescription,
+  ChartFrame,
+  ChartHeader,
+  ChartTitle,
+  chartSeries,
+  chartSeriesClass,
+  type ChartSeriesToken,
+} from "@/components/ui/chart";
+import { cn } from "@/lib/utils";
+
+export type HeatStripProps = {
+  /** Values 0–1 (or absolute if max provided) */
+  values: number[];
+  max?: number;
+  title?: string;
+  description?: string;
+  className?: string;
+  /** Map intensity bands to series tokens (low → high) */
+  ramp?: ChartSeriesToken[];
+  labels?: string[];
+};
+
+function bandToken(
+  t: number,
+  ramp: ChartSeriesToken[],
+): ChartSeriesToken {
+  const idx = Math.min(
+    ramp.length - 1,
+    Math.max(0, Math.floor(t * ramp.length)),
+  );
+  return ramp[idx] ?? "chart-3";
+}
+
+function HeatStrip({
+  values,
+  max,
+  title,
+  description,
+  className,
+  ramp = ["chart-1", "chart-2", "chart-3", "chart-4"],
+  labels,
+}: HeatStripProps) {
+  const peak = max ?? Math.max(1, ...values);
+  const cellW = 12;
+  const gap = 2;
+  const h = 28;
+  const w = values.length * (cellW + gap) - gap;
+
+  return (
+    <ChartFrame className={className}>
+      {(title || description) && (
+        <ChartHeader>
+          {title ? <ChartTitle>{title}</ChartTitle> : null}
+          {description ? (
+            <ChartDescription>{description}</ChartDescription>
+          ) : null}
+        </ChartHeader>
+      )}
+      <ChartBody className="overflow-x-auto">
+        <svg
+          data-slot="heat-strip"
+          viewBox={`0 0 ${Math.max(w, 1)} ${h + (labels ? 14 : 0)}`}
+          role="img"
+          aria-label={title ?? "Heat strip"}
+          className="h-10 w-full min-w-64"
+        >
+          {values.map((v, i) => {
+            const t = Math.min(1, Math.max(0, v / peak));
+            const token = bandToken(t, ramp);
+            const x = i * (cellW + gap);
+            return (
+              <g key={i}>
+                <rect
+                  x={x}
+                  y={0}
+                  width={cellW}
+                  height={h}
+                  className={cn(
+                    "stroke-border fill-current",
+                    chartSeriesClass[token],
+                  )}
+                  opacity={0.35 + t * 0.65}
+                />
+                {labels?.[i] ? (
+                  <text
+                    x={x + cellW / 2}
+                    y={h + 11}
+                    textAnchor="middle"
+                    className="fill-muted-foreground font-mono text-[8px] uppercase"
+                  >
+                    {labels[i]}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+        </svg>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ramp.map((token) => (
+            <span
+              key={token}
+              className={cn(
+                "size-2 border border-border bg-current",
+                chartSeriesClass[token],
+              )}
+              title={token}
+              aria-hidden
+            />
+          ))}
+          <span className="font-mono text-xs uppercase tracking-button text-muted-foreground">
+            {chartSeries.slice(0, ramp.length).join(" · ")}
+          </span>
+        </div>
+      </ChartBody>
+    </ChartFrame>
+  );
+}
+
+export { HeatStrip };

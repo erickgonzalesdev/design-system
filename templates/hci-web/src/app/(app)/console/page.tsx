@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -8,14 +7,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { VizPanel } from "@/components/viz-panel";
 import { getSessionUser } from "@/lib/auth";
-
-const metrics = [
-  { label: "Active sessions", value: "128", delta: "+4.2%" },
-  { label: "Capture rate", value: "99.1%", delta: "+0.3%" },
-  { label: "Faults", value: "2", delta: "−1" },
-  { label: "Latency p95", value: "42ms", delta: "−6ms" },
-] as const;
 
 export default async function ConsolePage() {
   const user = await getSessionUser();
@@ -28,26 +21,12 @@ export default async function ConsolePage() {
           Instrument panel
         </h1>
         <p className="text-xs text-muted-foreground">
-          Optional dense ops surface for {user?.email}. Keep product UX in
-          Workspace; use Console when you need workstation metrics.
+          Optional dense ops surface for {user?.email}. Visualization atoms —
+          sparks, meters, charts, timeline, heat strip — stay on the HCI canvas.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((m) => (
-          <Card key={m.label}>
-            <CardHeader>
-              <Label variant="muted">{m.label}</Label>
-              <CardTitle className="text-2xl tracking-tight">
-                {m.value}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Badge variant="outline">{m.delta}</Badge>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <VizPanel />
 
       <Card>
         <CardHeader>

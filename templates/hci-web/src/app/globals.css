@@ -3,6 +3,11 @@
 
 @import "tailwindcss";
 
+/* Scan registry + consumers so chart/viz utilities are generated */
+@source "./**/*.{ts,tsx}";
+@source "../../demo/src/**/*.{ts,tsx}";
+@source "../../templates/**/*.{ts,tsx}";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -44,8 +49,8 @@
   --radius-2xl: 0;
   --radius-3xl: 0;
   --radius-4xl: 0;
-  --font-sans: var(--font-geist-sans), Geist, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-sans: Geist, "Geist-Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "GeistMono-Variable", ui-monospace, monospace;
   --tracking-label: 0.08em;
   --tracking-button: 0.06em;
   --tracking-brand: 0.12em;

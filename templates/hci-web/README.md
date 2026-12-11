@@ -27,8 +27,8 @@ The template is **not** admin-only. Start from the landing page and workspace; u
 - **Next.js** App Router
 - **Supabase** Auth (`@supabase/ssr`) — sample cookie mode when env is unset
 - **Vercel** (`vercel.json`)
-- **shadcn-style** HCI components (`src/components/ui`)
-- **Tailwind CSS v4** + HCI CSS variables
+- **shadcn-style** HCI components (`src/components/ui`) including viz atoms (sparkline, meter, charts, timeline, heat-strip)
+- **Tailwind CSS v4** + HCI CSS variables (`--chart-1` … `--chart-5`)
 - **@shadcn/lint** via repo root `oxlint`
 
 ## Quick start
