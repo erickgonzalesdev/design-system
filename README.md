@@ -6,6 +6,10 @@ Practices take cues from [cosscom/ui](https://github.com/cosscom/ui) (registry +
 
 Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, amber signal. No gray fills. No decorative gradients.
 
+<p align="center">
+  <img src="media/demo-gallery.png" alt="HCI demo gallery — tokens, chrome, and demo strip on a pure black canvas" width="100%" />
+</p>
+
 ## Quick start
 
 ```bash
@@ -28,12 +32,17 @@ npm run template   # Next.js admin → http://localhost:3000
 | `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
 | [`templates/hci-admin`](templates/hci-admin) | Next.js + Supabase + Vercel admin template |
 | `demo/` | Vite gallery on Tailwind v4 + registry components |
+| `media/` | README screenshots |
 | `packages/*` | Optional multi-stack consumers (Rails, Laravel, Go, Rust, …) |
 | `CONTEXT.md` | Short rules for implementers |
 
 ## Admin template
 
 [`templates/hci-admin`](templates/hci-admin) is inspired by [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard): colocated App Router features, auth screens, sidebar shell — wired to HCI theme + Supabase (sample mode when env unset) + Vercel.
+
+| Login | Dashboard | Sessions |
+| --- | --- | --- |
+| <img src="media/admin-login.png" alt="HCI Admin sample-mode sign-in" /> | <img src="media/admin-dashboard.png" alt="HCI Admin workstation overview" /> | <img src="media/admin-sessions.png" alt="HCI Admin sessions table" /> |
 
 ```bash
 npm run template

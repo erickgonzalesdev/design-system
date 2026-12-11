@@ -4,6 +4,14 @@ Next.js + Supabase + Vercel admin starter for the **HCI** shadcn design system.
 
 Inspired by [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard) (colocated routes, auth screens, dashboard shell) and registry practices from [cosscom/ui](https://github.com/cosscom/ui), with HCI aesthetics from [`DESIGN.md`](../../DESIGN.md).
 
+<p align="center">
+  <img src="../../media/admin-dashboard.png" alt="HCI Admin workstation dashboard" width="100%" />
+</p>
+
+| Login | Sessions |
+| --- | --- |
+| <img src="../../media/admin-login.png" alt="HCI Admin sample-mode sign-in" /> | <img src="../../media/admin-sessions.png" alt="HCI Admin sessions table" /> |
+
 ## Stack
 
 - **Next.js** App Router
