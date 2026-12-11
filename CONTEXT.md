@@ -21,6 +21,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 | `registry/default/` | shadcn-style theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
 | `templates/hci-web` | Next.js + Supabase + Vercel web app template (site + app + console) |
+| `sites/hci-pages` | Astro static live demo for Cloudflare Pages (gallery + `/r` registry) |
 | `AGENTS.md` / `.oxlintrc.json` | Agent rules + `@shadcn/lint` |
 | `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
 | `qt/` | Qt QSS + palette |
@@ -33,6 +34,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
 5. **Enforce** → `npm run lint` (`@shadcn/lint`)
 6. **Ship apps** → start from `templates/hci-web`
+7. **Host the gallery / registry** → `sites/hci-pages` on Cloudflare Pages (`npm run pages:build`)
 
 ```bash
 # From a consuming app with components.json:

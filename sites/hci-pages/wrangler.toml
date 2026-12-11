@@ -1,0 +1,10 @@
+# Cloudflare Pages — deploy with:
+#   npm run pages:deploy
+# or connect this repo in the Cloudflare dashboard:
+#   Build command:  npm run pages:build
+#   Output dir:     sites/hci-pages/dist
+#   Root directory: / (monorepo root)
+
+name = "hci-design-system"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "dist"

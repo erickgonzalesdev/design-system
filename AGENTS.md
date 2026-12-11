@@ -34,6 +34,10 @@ See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/s
 
 The runnable app template is [`templates/hci-web`](templates/hci-web) — Next.js + Supabase + Vercel + HCI shadcn theme for **general web apps** (public site, auth, workspace) plus an optional instrument console.
 
+## Live demo (Cloudflare Pages)
+
+[`sites/hci-pages`](sites/hci-pages) is the Astro static gallery + hosted registry. Prefer it for public demos (`npm run pages` / `npm run pages:build`). Keep HCI aesthetics; sync registry with `npm run registry` before Pages builds.
+
 ## Do / don't
 
 **Do:** edit `DESIGN.md` / tokens, extend registry atoms, add particles, regenerate with `npm run tokens` + `npm run registry`.

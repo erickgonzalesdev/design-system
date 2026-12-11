@@ -14,13 +14,18 @@ Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, amber signal. N
   <img src="media/demo-viz.png" alt="HCI visualization panel — sparklines, meters, charts, timeline, heat strip" width="100%" />
 </p>
 
+<p align="center">
+  <img src="media/pages-live.png" alt="HCI Astro live demo for Cloudflare Pages — install snippet + gallery" width="100%" />
+</p>
+
 ## Quick start
 
 ```bash
 npm install
 npm run registry   # build public/r/*.json
 npm run lint       # @shadcn/lint via oxlint
-npm run demo       # http://localhost:5173
+npm run demo       # Vite gallery → http://localhost:5173
+npm run pages      # Astro live demo → http://localhost:4321 (Cloudflare Pages)
 npm run template   # Next.js web app → http://localhost:3000
 ```
 
@@ -35,6 +40,7 @@ npm run template   # Next.js web app → http://localhost:3000
 | `registry.json` | shadcn registry catalog |
 | `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
 | [`templates/hci-web`](templates/hci-web) | Next.js + Supabase + Vercel **web app** template |
+| [`sites/hci-pages`](sites/hci-pages) | **Astro** live gallery for **Cloudflare Pages** (+ hosted `/r` registry) |
 | `demo/` | Vite gallery on Tailwind v4 + registry components |
 | `media/` | README screenshots |
 | `packages/*` | Optional multi-stack consumers (Rails, Laravel, Go, Rust, …) |
@@ -53,15 +59,27 @@ npm run template
 # or: cd templates/hci-web && npx vercel
 ```
 
+## Live demo (Cloudflare Pages)
+
+[`sites/hci-pages`](sites/hci-pages) is a static Astro site: gallery + installable registry.
+
+```bash
+npm run pages:build
+# Cloudflare dashboard: build `npm run pages:build`, output `sites/hci-pages/dist`
+# or: npm run pages:deploy   # requires wrangler login
+```
+
+Set `PUBLIC_SITE_URL` to your Pages hostname so the install snippet shows the correct registry URL.
+
 ## Use with shadcn
 
 1. Drop [`DESIGN.md`](DESIGN.md) into agent context.
-2. Add the registry namespace (after hosting `public/r`):
+2. Add the registry namespace (after deploying Pages or otherwise hosting `public/r`):
 
 ```json
 {
   "registries": {
-    "@hci": "https://your-host/r/{name}.json"
+    "@hci": "https://your-pages-host/r/{name}.json"
   }
 }
 ```
