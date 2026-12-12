@@ -38,18 +38,18 @@
       "on": "#000000"
     },
     "status": {
-      "success": "#A8FF00",
-      "warning": "#FFD600",
+      "success": "#FFD600",
+      "warning": "#FF6A00",
       "error": "#FF1744",
-      "info": "#3D8BFF"
+      "info": "#E6E9ED"
     },
     "data": {
-      "1": "#A8FF00",
-      "2": "#00FFFF",
+      "1": "#FFFFFF",
+      "2": "#FF6A00",
       "3": "#FFB000",
       "4": "#FF1744",
-      "5": "#FF00E5",
-      "6": "#FFFFFF"
+      "5": "#FFD600",
+      "6": "#B0B8C1"
     }
   },
   "font": {

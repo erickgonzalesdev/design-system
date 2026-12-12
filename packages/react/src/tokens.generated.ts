@@ -41,18 +41,18 @@ export const hciTokens = {
       "on": "#000000"
     },
     "status": {
-      "success": "#A8FF00",
-      "warning": "#FFD600",
+      "success": "#FFD600",
+      "warning": "#FF6A00",
       "error": "#FF1744",
-      "info": "#3D8BFF"
+      "info": "#E6E9ED"
     },
     "data": {
-      "1": "#A8FF00",
-      "2": "#00FFFF",
+      "1": "#FFFFFF",
+      "2": "#FF6A00",
       "3": "#FFB000",
       "4": "#FF1744",
-      "5": "#FF00E5",
-      "6": "#FFFFFF"
+      "5": "#FFD600",
+      "6": "#B0B8C1"
     }
   },
   "font": {
@@ -159,16 +159,16 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-accent-strong": "#FF6A00",
   "--hci-color-accent-soft": "#3D2E00",
   "--hci-color-accent-on": "#000000",
-  "--hci-color-status-success": "#A8FF00",
-  "--hci-color-status-warning": "#FFD600",
+  "--hci-color-status-success": "#FFD600",
+  "--hci-color-status-warning": "#FF6A00",
   "--hci-color-status-error": "#FF1744",
-  "--hci-color-status-info": "#3D8BFF",
-  "--hci-color-data-1": "#A8FF00",
-  "--hci-color-data-2": "#00FFFF",
+  "--hci-color-status-info": "#E6E9ED",
+  "--hci-color-data-1": "#FFFFFF",
+  "--hci-color-data-2": "#FF6A00",
   "--hci-color-data-3": "#FFB000",
   "--hci-color-data-4": "#FF1744",
-  "--hci-color-data-5": "#FF00E5",
-  "--hci-color-data-6": "#FFFFFF",
+  "--hci-color-data-5": "#FFD600",
+  "--hci-color-data-6": "#B0B8C1",
   "--hci-font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
   "--hci-font-serif": "\"Instrument Serif\", ui-serif, Georgia, serif",
   "--hci-font-mono": "\"Geist Mono\", \"GeistMono-Variable\", ui-monospace, monospace",

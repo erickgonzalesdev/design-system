@@ -44,14 +44,16 @@ Primary voltage is amber signal (`{colors.primary}` `#FFB000`), not a soft brand
 
 ### Semantic
 
-- Success (`{colors.success}` — `#A8FF00`): Acid phosphor lime — not Material mint green.
-- Warning (`{colors.warning}` — `#FFD600`)
+Stay inside the amber instrument family — no mint green, teal/cyan, or soft magenta.
+
+- Success (`{colors.success}` — `#FFD600`): Hard yellow confirm.
+- Warning (`{colors.warning}` — `#FF6A00`): Signal-strong orange caution.
 - Error (`{colors.error}` — `#FF1744`)
-- Info (`{colors.info}` — `#3D8BFF`): Hard electric blue — not soft sky / teal.
+- Info (`{colors.info}` — `#E6E9ED`): Ink white — informational without a soft blue.
 
 ### Data
 
-Chart / graph series stay harsh and saturated (instrument board, not soft neon): `{colors.data-1}` … `{colors.data-6}`. Prefer hairline (`1px`) series strokes and small square marks — never thick soft pens or circular markers.
+Chart series are the same instrument board: white / orange / amber / red / yellow / body grey. No green, teal, or magenta. Prefer hairline (`1px`) strokes and small square marks.
 
 ```yaml
 colors:
@@ -66,16 +68,16 @@ colors:
   primary: "#FFB000"
   primary-strong: "#FF6A00"
   on-primary: "#000000"
-  success: "#A8FF00"
-  warning: "#FFD600"
+  success: "#FFD600"
+  warning: "#FF6A00"
   error: "#FF1744"
-  info: "#3D8BFF"
-  data-1: "#A8FF00"
-  data-2: "#00FFFF"
+  info: "#E6E9ED"
+  data-1: "#FFFFFF"
+  data-2: "#FF6A00"
   data-3: "#FFB000"
   data-4: "#FF1744"
-  data-5: "#FF00E5"
-  data-6: "#FFFFFF"
+  data-5: "#FFD600"
+  data-6: "#B0B8C1"
 ```
 
 ## Typography
