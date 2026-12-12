@@ -16,21 +16,21 @@ import { SiteHeader } from "./_components/site-header";
 const features = [
   {
     title: "Marketing / product",
-    body: "Public landing and content pages that stay on HCI chrome — hairline borders, amber signal, dense mono labels.",
+    body: "Public landing and content pages that stay on HCI chrome — hairline borders, Plasticity accents, dense mono labels.",
     href: "/",
-    tone: "amber",
+    tone: "cyan",
   },
   {
     title: "Design gallery",
     body: "Live visual demo of tokens, chrome, viz, and app surfaces — the design system representing itself.",
     href: "/gallery",
-    tone: "orange",
+    tone: "magenta",
   },
   {
     title: "Ops console",
     body: "Optional dense console surfaces (sessions, metrics) when you need instrument-panel UI.",
     href: "/console",
-    tone: "red",
+    tone: "orange",
   },
 ] as const;
 
@@ -44,14 +44,14 @@ export default async function LandingPage() {
       <main className="flex-1">
         <PageFrame>
           <section className="flex flex-col items-center gap-6 px-6 py-20 text-center md:px-12 md:py-28">
-            <TagBox tone="amber">HCI web template</TagBox>
+            <TagBox tone="magenta">HCI web template</TagBox>
             <h1 className="max-w-3xl text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-tight">
               Powerful product sites and signed-in apps, no soft chrome
             </h1>
             <p className="max-w-xl text-sm text-muted-foreground md:text-base">
               Next.js · Supabase · Cloudflare · shadcn — pure black, radius 0,
-              Geist, amber signal. Public site for the product; authenticated
-              workspace when users sign in.
+              Geist, Plasticity-matched accents (cyan CTAs, lime / magenta
+              swatches). Public site + signed-in workspace.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               {user ? (
@@ -97,7 +97,7 @@ export default async function LandingPage() {
               <Badge variant="outline">radius 0</Badge>
               <Badge variant="outline">#000 canvas</Badge>
               <Badge variant="outline">Supabase auth</Badge>
-              <Badge variant="primary">shadcn registry</Badge>
+              <Badge variant="primary">#3FD2FB</Badge>
             </div>
           </section>
 
@@ -108,13 +108,13 @@ export default async function LandingPage() {
             className="scroll-mt-20 flex flex-col gap-8 px-6 py-14 md:px-12"
           >
             <div className="flex flex-col items-start gap-3">
-              <TagBox tone="orange">The case for HCI</TagBox>
+              <TagBox tone="magenta">The case for HCI</TagBox>
               <h2 className="max-w-2xl text-left text-3xl font-normal tracking-tight text-foreground md:text-4xl">
                 One design system for marketing, product, and ops
               </h2>
               <p className="max-w-2xl text-left text-sm text-muted-foreground">
-                Plasticity-inspired wayfinding chrome — swatch tabs, boxed mono
-                tags, hairline frame — on the HCI amber instrument palette.
+                Plasticity chrome matched directly — swatch tabs, boxed mono
+                tags, hairline frame, cyan/white CTAs, multi-accent markers.
               </p>
             </div>
 
@@ -153,9 +153,9 @@ export default async function LandingPage() {
               {(
                 [
                   ["Pure black canvas — no gray fills", "white"],
-                  ["Radius 0 geometry everywhere", "orange"],
-                  ["Amber signal primary, not soft brand blue", "amber"],
-                  ["Hairline rules with colored end markers", "red"],
+                  ["Radius 0 geometry everywhere", "lime"],
+                  ["Cyan primary CTAs + white secondary CTAs", "cyan"],
+                  ["Hairline rules with colored end markers", "magenta"],
                 ] as const
               ).map(([item, tone]) => (
                 <SquareBullet key={item} tone={tone}>

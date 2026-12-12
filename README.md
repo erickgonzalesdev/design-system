@@ -4,7 +4,7 @@ Brutalist / Swiss instrument language for dense HCI surfaces — implemented **l
 
 Practices take cues from [cosscom/ui](https://github.com/cosscom/ui) (registry + particles + AGENTS) and enforce rules with [@shadcn/lint](https://github.com/shadcn-ui/lint).
 
-Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, amber signal. No gray fills. No decorative gradients.
+Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, cyan CTA + Plasticity accents. No gray fills. No decorative gradients.
 
 <p align="center">
   <img src="media/demo-gallery.png" alt="HCI demo gallery — tokens, chrome, and demo strip on a pure black canvas" width="100%" />
@@ -111,7 +111,7 @@ Configured in [`.oxlintrc.json`](.oxlintrc.json): `no-raw-colors`, `no-arbitrary
 | --- | --- |
 | Canvas `#000` | `--background`, `--card` |
 | Ink `#E6E9ED` | `--foreground` |
-| Signal `#FFB000` | `--primary`, `--ring`, `--accent` |
+| Cyan CTA `#3FD2FB` | `--primary`, `--ring`, `--accent` |
 | Border `#3D4650` | `--border`, `--input` |
 | Error `#FF1744` | `--destructive` |
 | Radius `0` | `--radius` |

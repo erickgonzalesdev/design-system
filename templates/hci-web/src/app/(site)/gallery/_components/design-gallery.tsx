@@ -37,45 +37,45 @@ const colorGroups: {
   },
   {
     title: "Ink",
-    tone: "ink",
+    tone: "white",
     entries: [
-      ["foreground", "#E6E9ED"],
-      ["body", "#B0B8C1"],
-      ["muted", "#7A8490"],
+      ["foreground", "#FFFFFF"],
+      ["body", "#A1A1A1"],
+      ["muted", "#A1A1A1"],
     ],
   },
   {
     title: "Signal",
-    tone: "amber",
+    tone: "cyan",
     entries: [
-      ["primary", "#FFB000"],
-      ["primary-strong", "#FF6A00"],
+      ["primary", "#3FD2FB"],
+      ["primary-strong", "#68FF21"],
       ["destructive", "#FF1744"],
-      ["success", "#FFD600"],
-      ["warning", "#FF6A00"],
-      ["info", "#E6E9ED"],
+      ["success", "#68FF21"],
+      ["warning", "#FF7121"],
+      ["info", "#3FD2FB"],
     ],
   },
   {
     title: "Data",
-    tone: "orange",
+    tone: "magenta",
     entries: [
-      ["chart-1", "#FFFFFF"],
-      ["chart-2", "#FF6A00"],
-      ["chart-3", "#FFB000"],
-      ["chart-4", "#FF1744"],
-      ["chart-5", "#FFD600"],
+      ["chart-1", "#68FF21"],
+      ["chart-2", "#3FD2FB"],
+      ["chart-3", "#FFB801"],
+      ["chart-4", "#FF7121"],
+      ["chart-5", "#F365FF"],
     ],
   },
 ];
 
 const nav = [
-  { href: "#install", label: "Install", tone: "white" },
-  { href: "#tokens", label: "Tokens", tone: "orange" },
-  { href: "#chrome", label: "Chrome", tone: "amber" },
-  { href: "#viz", label: "Viz", tone: "red" },
-  { href: "#surfaces", label: "App", tone: "yellow" },
-  { href: "#rules", label: "Rules", tone: "ink" },
+  { href: "#install", label: "Install", tone: "lime" },
+  { href: "#tokens", label: "Tokens", tone: "cyan" },
+  { href: "#chrome", label: "Chrome", tone: "magenta" },
+  { href: "#viz", label: "Viz", tone: "orange" },
+  { href: "#surfaces", label: "App", tone: "amber" },
+  { href: "#rules", label: "Rules", tone: "white" },
 ] as const;
 
 export function DesignGallery({ registryBase }: { registryBase: string }) {
@@ -107,15 +107,15 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
       </div>
 
       <section className="flex flex-col items-center gap-6 px-6 py-16 text-center md:px-12 md:py-24">
-        <TagBox tone="amber">Live visual demo</TagBox>
+        <TagBox tone="magenta">Live visual demo</TagBox>
         <h1 className="max-w-3xl text-4xl font-normal tracking-tight text-foreground md:text-5xl md:leading-tight">
           HCI design system on Next.js
         </h1>
         <p className="max-w-xl text-sm text-muted-foreground md:text-base">
           The template representing itself — same atoms, same viz, hosted on
-          Cloudflare. Pure black, radius 0, Geist, amber signal. Chrome
-          language inspired by Plasticity: swatch tabs, tag boxes, hairline
-          frame.
+          Cloudflare. Pure black, radius 0, Geist. Colors and chrome matched
+          to Plasticity: cyan CTAs, lime/magenta/orange swatches, tag boxes,
+          hairline frame.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Link
@@ -137,7 +137,7 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
           <Badge variant="outline">radius 0</Badge>
           <Badge variant="outline">Next.js</Badge>
           <Badge variant="outline">Cloudflare</Badge>
-          <Badge variant="primary">#FFB000</Badge>
+          <Badge variant="primary">#3FD2FB</Badge>
         </div>
       </section>
 
@@ -148,7 +148,7 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="white">00 · Install</TagBox>
+          <TagBox tone="lime">00 · Install</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Hosted shadcn registry
           </h2>
@@ -187,20 +187,20 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         </div>
       </section>
 
-      <SectionRule tone="amber" />
+      <SectionRule tone="cyan" />
 
       <section
         id="tokens"
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="orange">01 · Tokens</TagBox>
+          <TagBox tone="cyan">01 · Tokens</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Semantic palette
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Amber instrument board only — white, orange, amber, red, yellow.
-            No green, teal, or magenta.
+            Plasticity accent board — lime, cyan, amber, orange, magenta —
+            measured from plasticity.xyz.
           </p>
         </div>
         <div className="grid gap-0 border border-border md:grid-cols-2 lg:grid-cols-4">
@@ -242,14 +242,14 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         </div>
       </section>
 
-      <SectionRule tone="red" />
+      <SectionRule tone="magenta" />
 
       <section
         id="chrome"
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="amber">02 · Chrome</TagBox>
+          <TagBox tone="magenta">02 · Chrome</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Registry atoms
           </h2>
@@ -257,7 +257,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         <div className="grid gap-0 border border-border lg:grid-cols-2">
           <div className="border-b border-border lg:border-b-0 lg:border-r">
             <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-              <ColorSwatch tone="amber" />
+              <ColorSwatch tone="cyan" />
               <span className="font-mono text-xs uppercase tracking-label text-foreground">
                 Buttons
               </span>
@@ -280,7 +280,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
           </div>
           <div>
             <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-              <ColorSwatch tone="orange" />
+              <ColorSwatch tone="magenta" />
               <span className="font-mono text-xs uppercase tracking-label text-foreground">
                 Field
               </span>
@@ -302,7 +302,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
 
         <Card>
           <div className="flex items-center gap-2 border-b border-border px-4 py-2">
-            <ColorSwatch tone="yellow" />
+            <ColorSwatch tone="lime" />
             <span className="font-mono text-xs uppercase tracking-label text-foreground">
               Demo strip
             </span>
@@ -354,33 +354,34 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         </Card>
       </section>
 
-      <SectionRule tone="yellow" />
+      <SectionRule tone="lime" />
 
       <section
         id="viz"
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="red">03 · Visualization</TagBox>
+          <TagBox tone="orange">03 · Visualization</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Charts & instrument data
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
             Hairline series strokes, small square marks, butt caps / miter
-            joins — white / orange / amber / red / yellow via `--chart-*`.
+            joins — Plasticity lime / cyan / amber / orange / magenta via
+            `--chart-*`.
           </p>
         </div>
         <VizPanel />
       </section>
 
-      <SectionRule tone="white" />
+      <SectionRule tone="amber" />
 
       <section
         id="surfaces"
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="yellow">04 · App surfaces</TagBox>
+          <TagBox tone="amber">04 · App surfaces</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Same Next.js template
           </h2>
@@ -407,7 +408,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
                 title: "Console",
                 href: "/console",
                 body: "Dense ops panel with the same viz atoms.",
-                tone: "red",
+                tone: "orange",
               },
             ] as const
           ).map((item, i) => (
@@ -439,14 +440,14 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         </div>
       </section>
 
-      <SectionRule tone="ink" />
+      <SectionRule tone="white" />
 
       <section
         id="rules"
         className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 pb-16 md:px-12"
       >
         <div className="flex flex-col items-start gap-3">
-          <TagBox tone="ink">05 · Rules</TagBox>
+          <TagBox tone="white">05 · Rules</TagBox>
           <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
             Non-negotiables
           </h2>
@@ -455,13 +456,13 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
           {(
             [
               ["Backgrounds stay #000000 — no gray fills", "white"],
-              ["Border-radius is always 0", "orange"],
-              ["No decorative gradients", "amber"],
-              ["Geist sans + Geist Mono; Instrument Serif almost never", "red"],
-              ["Separate regions with hairlines + amber signal", "yellow"],
-              ["Chart marks are squares — never circles", "ink"],
-              ["No green / teal / magenta in data series", "white"],
-              ["Swatch tabs + tag boxes for wayfinding chrome", "amber"],
+              ["Border-radius is always 0", "lime"],
+              ["No decorative gradients", "cyan"],
+              ["Geist sans + Geist Mono; Instrument Serif almost never", "magenta"],
+              ["Plasticity accents: lime / cyan / magenta / orange / amber", "orange"],
+              ["Chart marks are squares — never circles", "amber"],
+              ["Cyan solid CTAs + white secondary CTAs", "cyan"],
+              ["Swatch tabs + tag boxes for wayfinding chrome", "magenta"],
             ] as const
           ).map(([rule, tone]) => (
             <SquareBullet key={rule} tone={tone}>

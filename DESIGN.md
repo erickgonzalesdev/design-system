@@ -6,38 +6,39 @@ description: Brutalist / Swiss instrument design system for dense HCI surfaces. 
 
 # HCI Design System
 
-HCI is a workstation language — modal keyboard + mouse chording, dense inspectors, and high-contrast signal. The page is pure black (`{colors.canvas}` `#000000`). Regions are separated with hairline borders and amber signal color, never with gray fills or decorative gradients. Geometry is sharp: every corner is `{rounded.none}` `0px`.
+HCI is a workstation language — modal keyboard + mouse chording, dense inspectors, and high-contrast signal. The page is pure black (`{colors.canvas}` `#000000`). Regions are separated with hairline borders and saturated accents, never with gray fills or decorative gradients. Geometry is sharp: every corner is `{rounded.none}` `0px`.
 
-Type is the second decisive voice. **Geist** carries display, body, and labels. **Geist Mono** carries data, frame counters, and technical captions. **Instrument Serif** exists in the token set but is almost never used — default UI stays sans.
+Type is the second decisive voice. **Geist** carries display and body. **Geist Mono** carries buttons, labels, data, and technical captions (Plasticity-style mono chrome). **Instrument Serif** is almost never used.
 
-Primary voltage is amber signal (`{colors.primary}` `#FFB000`), not a soft brand blue. Default chrome stays black-on-black with a visible border; accent/primary fills flip to amber with black ink.
+Primary voltage matches [Plasticity](https://www.plasticity.xyz/) CTAs: cyan (`{colors.primary}` `#3FD2FB`) solid fill with black ink. Secondary CTAs are solid white with black ink. Wayfinding uses Plasticity’s multi-accent board (lime / cyan / magenta / orange / amber) as tiny squares and tag borders — not soft Material neons.
 
 ## Key Characteristics
 
 - Pure black canvas only — no gray fills, no elevated panel fills, no gradient backgrounds
-- Radius 0 everywhere — sharp geometry is non-negotiable
-- Amber signal primary for high-emphasis actions; bordered ghost chrome for everything else
-- Uppercase wide-tracked labels for instrument chrome; mono for data
+- Radius 0 everywhere — sharp geometry is non-negotiable (Plasticity’s ~6px CTA radius is **not** copied)
+- Cyan solid primary CTAs + white solid secondary CTAs (Plasticity)
+- Uppercase mono labels; swatch tabs and tag boxes for wayfinding
 - Same tokens expressible as shadcn CSS variables (`--background`, `--primary`, …) and as `@hci/*` consumers
 
-### Marketing chrome (Plasticity-inspired)
+### Marketing chrome (Plasticity — matched directly)
 
-Borrow structure from [Plasticity](https://www.plasticity.xyz/) — not their lime/cyan/magenta accents:
+From [Plasticity](https://www.plasticity.xyz/) / [product](https://www.plasticity.xyz/product):
 
-- **Swatch tabs** — tiny solid color square before mono uppercase nav / section labels
-- **Tag boxes** — 1px outline mono tags (“THE CASE FOR…”) with a leading swatch
+- **Swatch tabs** — tiny solid accent square before mono uppercase nav / section labels
+- **Tag boxes** — 1px accent-outline mono tags (“THE CASE FOR…”) with a leading swatch
 - **Page frame** — centered column with vertical hairline side rules
 - **Section rules** — horizontal hairlines capped with small colored end squares
-- **Headline weight** — large display at weight 400, not heavy marketing bold
-- Keep HCI amber instrument hues only (white / orange / amber / red / yellow / ink)
+- **Headline weight** — large display at weight 400
+- **CTA fills** — cyan primary, white secondary, black mono labels, trailing `›`
+- **Accent hexes** — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, orange `#FF7121`, magenta `#F365FF`
 
 ## Colors
 
 ### Brand & Accent
 
-- Signal (`{colors.primary}` — `#FFB000`): High-emphasis actions, armed states, focus rings, accent labels.
-- Signal Strong (`{colors.primary-strong}` — `#FF6A00`): Hover / pressed primary.
-- On Primary (`{colors.on-primary}` — `#000000`): Ink on amber fills.
+- Primary (`{colors.primary}` — `#3FD2FB`): Plasticity cyan CTAs, focus rings.
+- Primary Strong (`{colors.primary-strong}` — `#68FF21`): Lime accent / strong confirm.
+- On Primary (`{colors.on-primary}` — `#000000`): Ink on cyan / white fills.
 
 ### Surface
 
@@ -45,50 +46,48 @@ Borrow structure from [Plasticity](https://www.plasticity.xyz/) — not their li
 - Border (`{colors.border}` — `#3D4650`): Default hairline rules and control chrome.
 - Border Subtle (`{colors.border-subtle}` — `#2A3139`): Quiet dividers.
 - Border Strong (`{colors.border-strong}` — `#6B7785`): Hover / emphasis borders.
-- Focus (`{colors.focus}` — `#FFB000`): Focus outlines (same as signal).
+- Focus (`{colors.focus}` — `#3FD2FB`): Focus outlines (same as primary cyan).
 
 ### Text
 
-- Ink (`{colors.ink}` — `#E6E9ED`): Primary readable text on black.
-- Body (`{colors.body}` — `#B0B8C1`): Secondary copy.
-- Mute (`{colors.mute}` — `#7A8490`): Labels, placeholders, de-emphasized chrome.
+- Ink (`{colors.ink}` — `#FFFFFF`): Primary readable text on black.
+- Body (`{colors.body}` — `#A1A1A1`): Secondary copy (Plasticity grey).
+- Mute (`{colors.mute}` — `#A1A1A1`): Labels, placeholders, de-emphasized chrome.
 
 ### Semantic
 
-Stay inside the amber instrument family — no mint green, teal/cyan, or soft magenta.
-
-- Success (`{colors.success}` — `#FFD600`): Hard yellow confirm.
-- Warning (`{colors.warning}` — `#FF6A00`): Signal-strong orange caution.
+- Success (`{colors.success}` — `#68FF21`): Plasticity lime.
+- Warning (`{colors.warning}` — `#FF7121`): Plasticity orange.
 - Error (`{colors.error}` — `#FF1744`)
-- Info (`{colors.info}` — `#E6E9ED`): Ink white — informational without a soft blue.
+- Info (`{colors.info}` — `#3FD2FB`): Plasticity cyan.
 
 ### Data
 
-Chart series are the same instrument board: white / orange / amber / red / yellow / body grey. No green, teal, or magenta. Prefer hairline (`1px`) strokes and small square marks.
+Chart series are the Plasticity accent board. Prefer hairline (`1px`) strokes and small square marks.
 
 ```yaml
 colors:
   canvas: "#000000"
-  ink: "#E6E9ED"
-  body: "#B0B8C1"
-  mute: "#7A8490"
+  ink: "#FFFFFF"
+  body: "#A1A1A1"
+  mute: "#A1A1A1"
   border: "#3D4650"
   border-subtle: "#2A3139"
   border-strong: "#6B7785"
-  focus: "#FFB000"
-  primary: "#FFB000"
-  primary-strong: "#FF6A00"
+  focus: "#3FD2FB"
+  primary: "#3FD2FB"
+  primary-strong: "#68FF21"
   on-primary: "#000000"
-  success: "#FFD600"
-  warning: "#FF6A00"
+  success: "#68FF21"
+  warning: "#FF7121"
   error: "#FF1744"
-  info: "#E6E9ED"
-  data-1: "#FFFFFF"
-  data-2: "#FF6A00"
-  data-3: "#FFB000"
-  data-4: "#FF1744"
-  data-5: "#FFD600"
-  data-6: "#B0B8C1"
+  info: "#3FD2FB"
+  data-1: "#68FF21"
+  data-2: "#3FD2FB"
+  data-3: "#FFB801"
+  data-4: "#FF7121"
+  data-5: "#F365FF"
+  data-6: "#FFFFFF"
 ```
 
 ## Typography
@@ -229,7 +228,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Buttons
 
-`button-primary` — amber fill, black ink, uppercase.
+`button-primary` — cyan fill (`#3FD2FB`), black ink, uppercase mono.
 
 - Background `{colors.primary}`, text `{colors.on-primary}`, shape `{rounded.none}`, label `{typography.button}`.
 
@@ -245,7 +244,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Form
 
-`input` — black fill, mono type, hairline border, amber focus ring. Height ~24–28px for dense HCI.
+`input` — black fill, mono type, hairline border, cyan focus ring. Height ~24–28px for dense HCI.
 
 ### Labels
 
@@ -368,7 +367,7 @@ Install path: copy `DESIGN.md` into the agent context, add the `@hci` registry, 
 **Do**
 
 - Keep backgrounds `#000000`
-- Use borders and amber signal to separate regions
+- Use borders and Plasticity accent markers to separate regions
 - Prefer uppercase instrument labels and mono data
 - Compose denser blocks from the registry atoms
 

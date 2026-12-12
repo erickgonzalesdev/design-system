@@ -4,8 +4,8 @@ import { ColorSwatch } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/gallery", label: "Gallery", tone: "amber" },
-  { href: "/#surfaces", label: "Surfaces", tone: "orange" },
+  { href: "/gallery", label: "Gallery", tone: "lime" },
+  { href: "/#surfaces", label: "Surfaces", tone: "magenta" },
 ] as const;
 
 export function SiteHeader({ signedIn }: { signedIn: boolean }) {
@@ -13,8 +13,8 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
     <header className="border-b border-border">
       <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between gap-4 border-x border-border px-4">
         <Link href="/" className="flex items-center gap-2">
-          <ColorSwatch tone="amber" className="size-3" />
-          <span className="text-xs font-semibold uppercase tracking-brand text-primary">
+          <ColorSwatch tone="cyan" className="size-3" />
+          <span className="text-xs font-semibold uppercase tracking-brand text-foreground">
             HCI
           </span>
           <span className="font-mono text-xs uppercase tracking-label text-muted-foreground">

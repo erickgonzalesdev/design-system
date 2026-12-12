@@ -3,20 +3,20 @@
   "version": "0.1.0",
   "qPaletteRoles": {
     "Window": "#000000",
-    "WindowText": "#E6E9ED",
+    "WindowText": "#FFFFFF",
     "Base": "#000000",
     "AlternateBase": "#000000",
-    "Text": "#E6E9ED",
+    "Text": "#FFFFFF",
     "Button": "#000000",
-    "ButtonText": "#E6E9ED",
-    "BrightText": "#E6E9ED",
-    "Highlight": "#FFB000",
+    "ButtonText": "#FFFFFF",
+    "BrightText": "#FFFFFF",
+    "Highlight": "#3FD2FB",
     "HighlightedText": "#000000",
-    "Link": "#E6E9ED",
-    "LinkVisited": "#FFD600",
+    "Link": "#3FD2FB",
+    "LinkVisited": "#F365FF",
     "ToolTipBase": "#000000",
-    "ToolTipText": "#E6E9ED",
-    "PlaceholderText": "#7A8490",
+    "ToolTipText": "#FFFFFF",
+    "PlaceholderText": "#A1A1A1",
     "Light": "#000000",
     "Midlight": "#000000",
     "Dark": "#000000",
@@ -25,30 +25,30 @@
   },
   "custom": {
     "accent": {
-      "default": "#FFB000",
-      "strong": "#FF6A00",
-      "soft": "#3D2E00",
+      "default": "#3FD2FB",
+      "strong": "#68FF21",
+      "soft": "#0A2A33",
       "on": "#000000"
     },
     "status": {
-      "success": "#FFD600",
-      "warning": "#FF6A00",
+      "success": "#68FF21",
+      "warning": "#FF7121",
       "error": "#FF1744",
-      "info": "#E6E9ED"
+      "info": "#3FD2FB"
     },
     "data": {
-      "1": "#FFFFFF",
-      "2": "#FF6A00",
-      "3": "#FFB000",
-      "4": "#FF1744",
-      "5": "#FFD600",
-      "6": "#B0B8C1"
+      "1": "#68FF21",
+      "2": "#3FD2FB",
+      "3": "#FFB801",
+      "4": "#FF7121",
+      "5": "#F365FF",
+      "6": "#FFFFFF"
     },
     "border": {
       "subtle": "#2A3139",
       "default": "#3D4650",
       "strong": "#6B7785",
-      "focus": "#FFB000"
+      "focus": "#3FD2FB"
     },
     "surface": {
       "0": "#000000",

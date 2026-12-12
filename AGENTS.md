@@ -6,7 +6,7 @@ Guidelines for AI agents working in this repository.
 
 1. Read [`DESIGN.md`](DESIGN.md) before changing UI.
 2. Prefer the **shadcn registry** path: `registry/default/ui`, `registry/default/blocks`, `registry/default/particles`.
-3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono, amber `#FFB000` as `--primary`. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles.
+3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono. Primary CTA is Plasticity cyan `#3FD2FB`; accents are lime `#68FF21` / cyan `#3FD2FB` / amber `#FFB801` / orange `#FF7121` / magenta `#F365FF`. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles.
 
 ## Registry practices (inspired by [cosscom/ui](https://github.com/cosscom/ui))
 

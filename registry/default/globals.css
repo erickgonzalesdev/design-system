@@ -1,4 +1,4 @@
-/* HCI shadcn theme — pure black, radius 0, Geist, amber signal */
+/* HCI shadcn theme — pure black, radius 0, Geist, Plasticity cyan CTA */
 /* Source of truth: DESIGN.md + tokens/hci.tokens.json */
 
 @import "tailwindcss";
@@ -60,36 +60,39 @@
 .dark {
   --radius: 0;
   --background: #000000;
-  --foreground: #e6e9ed;
+  --foreground: #ffffff;
   --card: #000000;
-  --card-foreground: #e6e9ed;
+  --card-foreground: #ffffff;
   --popover: #000000;
-  --popover-foreground: #e6e9ed;
-  --primary: #ffb000;
+  --popover-foreground: #ffffff;
+  /* Plasticity CTA cyan — solid fill, black ink */
+  --primary: #3fd2fb;
   --primary-foreground: #000000;
-  --secondary: #000000;
-  --secondary-foreground: #e6e9ed;
+  /* Plasticity secondary CTA — solid white, black ink */
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
   --muted: #000000;
-  --muted-foreground: #7a8490;
-  --accent: #ffb000;
+  --muted-foreground: #a1a1a1;
+  --accent: #3fd2fb;
   --accent-foreground: #000000;
   --destructive: #ff1744;
   --border: #3d4650;
   --input: #3d4650;
-  --ring: #ffb000;
-  --chart-1: #ffffff;
-  --chart-2: #ff6a00;
-  --chart-3: #ffb000;
-  --chart-4: #ff1744;
-  --chart-5: #ffd600;
+  --ring: #3fd2fb;
+  /* Plasticity accent board (measured from plasticity.xyz) */
+  --chart-1: #68ff21;
+  --chart-2: #3fd2fb;
+  --chart-3: #ffb801;
+  --chart-4: #ff7121;
+  --chart-5: #f365ff;
   --sidebar: #000000;
-  --sidebar-foreground: #e6e9ed;
-  --sidebar-primary: #ffb000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #3fd2fb;
   --sidebar-primary-foreground: #000000;
   --sidebar-accent: #000000;
-  --sidebar-accent-foreground: #e6e9ed;
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #3d4650;
-  --sidebar-ring: #ffb000;
+  --sidebar-ring: #3fd2fb;
 }
 
 @layer base {

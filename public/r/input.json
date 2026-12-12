@@ -3,7 +3,7 @@
   "name": "input",
   "type": "registry:ui",
   "title": "Input",
-  "description": "Dense mono input with amber focus ring.",
+  "description": "Dense mono input with cyan focus ring.",
   "dependencies": [
     "clsx",
     "tailwind-merge"

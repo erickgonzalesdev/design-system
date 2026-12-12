@@ -2,39 +2,39 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Plasticity-inspired chrome tones — mapped to HCI amber instrument tokens
- * (no green / teal / magenta).
+ * Plasticity accent tones — measured from https://www.plasticity.xyz/
+ * lime #68FF21 · cyan #3FD2FB · amber #FFB801 · orange #FF7121 · magenta #F365FF
  */
 export const instrumentTones = [
-  "white",
-  "orange",
+  "lime",
+  "cyan",
   "amber",
-  "red",
-  "yellow",
-  "ink",
+  "orange",
+  "magenta",
+  "white",
 ] as const;
 
 export type InstrumentTone = (typeof instrumentTones)[number];
 
 const toneFill: Record<InstrumentTone, string> = {
-  white: "bg-chart-1",
-  orange: "bg-chart-2",
-  amber: "bg-primary",
-  red: "bg-destructive",
-  yellow: "bg-chart-5",
-  ink: "bg-foreground",
+  lime: "bg-chart-1",
+  cyan: "bg-chart-2",
+  amber: "bg-chart-3",
+  orange: "bg-chart-4",
+  magenta: "bg-chart-5",
+  white: "bg-secondary",
 };
 
 const toneBorder: Record<InstrumentTone, string> = {
-  white: "border-chart-1",
-  orange: "border-chart-2",
-  amber: "border-primary",
-  red: "border-destructive",
-  yellow: "border-chart-5",
-  ink: "border-foreground",
+  lime: "border-chart-1",
+  cyan: "border-chart-2",
+  amber: "border-chart-3",
+  orange: "border-chart-4",
+  magenta: "border-chart-5",
+  white: "border-secondary",
 };
 
-/** Tiny solid square — Plasticity-style wayfinding marker. */
+/** Tiny solid square — Plasticity nav / section marker. */
 export function ColorSwatch({
   tone,
   className,
@@ -50,11 +50,11 @@ export function ColorSwatch({
 }
 
 /**
- * Mono uppercase outline tag — like Plasticity “THE CASE FOR…”.
- * Border uses the tone; fill stays pure black.
+ * Mono uppercase outline tag — Plasticity “THE CASE FOR…” style.
+ * Accent border + leading swatch; fill stays pure black.
  */
 export function TagBox({
-  tone = "amber",
+  tone = "magenta",
   className,
   children,
   ...props
@@ -75,7 +75,7 @@ export function TagBox({
   );
 }
 
-/** Hairline section rule with colored end squares (Plasticity page frame). */
+/** Hairline section rule with colored end squares. */
 export function SectionRule({
   tone = "orange",
   className,
@@ -96,10 +96,7 @@ export function SectionRule({
   );
 }
 
-/**
- * Centered page column with vertical frame rules — Plasticity marketing frame.
- * Keep fills black; only hairline borders.
- */
+/** Centered column with vertical hairline frame. */
 export function PageFrame({
   className,
   children,
@@ -119,7 +116,7 @@ export function PageFrame({
   );
 }
 
-/** Tab / nav cell with leading color square. */
+/** Tab / nav cell with leading Plasticity color square. */
 export function SwatchTab({
   tone,
   active = false,
@@ -149,9 +146,9 @@ export function SwatchTab({
   );
 }
 
-/** Square bullet list item for feature rows. */
+/** Square bullet list item. */
 export function SquareBullet({
-  tone = "amber",
+  tone = "cyan",
   className,
   children,
   ...props
