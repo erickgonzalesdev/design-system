@@ -36,7 +36,7 @@ export function ChartFrame({
     <div
       data-slot="chart-frame"
       className={cn(
-        "flex flex-col gap-3 border border-border bg-card text-card-foreground",
+        "flex flex-col gap-3 bg-card text-card-foreground",
         className,
       )}
       {...props}
@@ -51,10 +51,7 @@ export function ChartHeader({
   return (
     <div
       data-slot="chart-header"
-      className={cn(
-        "flex flex-col gap-1 border-b border-border px-4 py-3",
-        className,
-      )}
+      className={cn("flex flex-col gap-1 pb-2", className)}
       {...props}
     />
   );
@@ -96,7 +93,7 @@ export function ChartBody({
   return (
     <div
       data-slot="chart-body"
-      className={cn("px-4 py-4", className)}
+      className={cn("py-2", className)}
       {...props}
     />
   );
@@ -117,7 +114,7 @@ export function ChartLegend({
   return (
     <ul
       data-slot="chart-legend"
-      className={cn("flex flex-wrap gap-3 px-4 pb-3", className)}
+      className={cn("flex flex-wrap gap-4 pb-1", className)}
     >
       {items.map((item, i) => {
         const token =
@@ -131,7 +128,7 @@ export function ChartLegend({
           >
             <span
               className={cn(
-                "size-2 shrink-0 border border-border bg-current",
+                "size-1.5 shrink-0 bg-current",
                 chartSeriesClass[token],
               )}
               aria-hidden

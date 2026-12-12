@@ -1,14 +1,12 @@
 import * as React from "react";
 import { cn } from "@/registry/default/lib/utils";
 
+/** Borderless by default — prefer type/spacing over outline cages. */
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn(
-        "border border-border bg-card text-card-foreground",
-        className,
-      )}
+      className={cn("bg-card text-card-foreground", className)}
       {...props}
     />
   );
@@ -18,10 +16,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
-      className={cn(
-        "flex flex-col gap-1 border-b border-border px-4 py-3",
-        className,
-      )}
+      className={cn("flex flex-col gap-1 pb-3", className)}
       {...props}
     />
   );
@@ -32,7 +27,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
     <h3
       data-slot="card-title"
       className={cn(
-        "font-sans text-sm font-semibold tracking-tight text-foreground",
+        "font-sans text-sm font-medium tracking-tight text-foreground",
         className,
       )}
       {...props}
@@ -44,7 +39,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-description"
-      className={cn("font-sans text-xs text-muted-foreground", className)}
+      className={cn("font-sans text-xs leading-relaxed text-muted-foreground", className)}
       {...props}
     />
   );
@@ -52,11 +47,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="card-content"
-      className={cn("px-4 py-4", className)}
-      {...props}
-    />
+    <div data-slot="card-content" className={cn("", className)} {...props} />
   );
 }
 
@@ -64,10 +55,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn(
-        "flex items-center gap-2 border-t border-border px-4 py-3",
-        className,
-      )}
+      className={cn("flex items-center gap-2 pt-3", className)}
       {...props}
     />
   );

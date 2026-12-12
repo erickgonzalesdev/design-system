@@ -238,7 +238,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Cards & Panels
 
-`card` / `panel` — pure black surface, 1px border, no radius, no shadow. Padding `{spacing.5}`–`{spacing.6}`.
+`card` / `panel` — pure black surface, **no default border cage**, no radius, no shadow. Prefer spacing over nested outlines; hairlines only when a control truly needs an edge.
 
 ### Form
 

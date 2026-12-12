@@ -69,7 +69,7 @@ function BarChart({
               <svg
                 viewBox="0 0 100 12"
                 preserveAspectRatio="none"
-                className="h-2 w-full border border-border bg-background"
+                className="h-1.5 w-full bg-border"
                 aria-hidden
               >
                 <rect

@@ -66,7 +66,7 @@ function Meter({
         aria-valuemax={max}
         aria-valuenow={clamped}
         aria-label={label}
-        className="h-2 w-full overflow-hidden border border-border bg-background"
+        className="h-1.5 w-full overflow-hidden bg-border"
       >
         <rect
           x={0}

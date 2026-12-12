@@ -53,12 +53,12 @@ function Timeline({
             return (
               <li
                 key={event.id}
-                className="grid grid-cols-[16px_1fr] gap-3 px-4 py-3"
+                className="grid grid-cols-[12px_1fr] gap-3 py-3"
               >
                 <div className="relative flex flex-col items-center">
                   <span
                     className={cn(
-                      "mt-1 size-2 shrink-0 border border-border bg-current",
+                      "mt-1 size-1.5 shrink-0 bg-current",
                       chartSeriesClass[token],
                     )}
                     aria-hidden

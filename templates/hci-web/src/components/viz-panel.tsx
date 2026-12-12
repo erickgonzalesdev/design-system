@@ -4,13 +4,6 @@ import { LineChart } from "@/components/ui/line-chart";
 import { Meter } from "@/components/ui/meter";
 import { Sparkline } from "@/components/ui/sparkline";
 import { Timeline } from "@/components/ui/timeline";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 
 const sparkA = [12, 14, 13, 18, 22, 19, 24, 28, 26, 31, 29, 34];
 const sparkB = [40, 38, 41, 36, 33, 30, 28, 25, 27, 24, 22, 20];
@@ -32,30 +25,41 @@ const loadSeries = [
 
 /**
  * Composed visualization panel — sparks, meters, charts, timeline, heat strip.
+ * Layout is spacing + type; no nested card cages.
  */
 export function VizPanel() {
   return (
-    <div data-slot="viz-panel" className="flex flex-col gap-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div data-slot="viz-panel" className="flex flex-col gap-10">
+      <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Capture rate", value: "99.1%", data: sparkA, series: 0 },
           { label: "Fault budget", value: "2", data: sparkB, series: 3 },
-          { label: "Latency p95", value: "42ms", data: sparkA.slice().reverse(), series: 1 },
-          { label: "Active strips", value: "128", data: sparkB.slice().reverse(), series: 2 },
+          {
+            label: "Latency p95",
+            value: "42ms",
+            data: sparkA.slice().reverse(),
+            series: 1,
+          },
+          {
+            label: "Active strips",
+            value: "128",
+            data: sparkB.slice().reverse(),
+            series: 2,
+          },
         ].map((m) => (
-          <Card key={m.label}>
-            <CardHeader>
-              <Label variant="muted">{m.label}</Label>
-              <CardTitle className="text-2xl tracking-tight">{m.value}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Sparkline data={m.data} series={m.series} />
-            </CardContent>
-          </Card>
+          <div key={m.label} className="flex flex-col gap-2">
+            <p className="font-mono text-xs uppercase tracking-label text-muted-foreground">
+              {m.label}
+            </p>
+            <p className="text-2xl font-normal tracking-tight text-foreground">
+              {m.value}
+            </p>
+            <Sparkline data={m.data} series={m.series} />
+          </div>
         ))}
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid gap-10 lg:grid-cols-2">
         <LineChart
           title="Workstation load"
           description="CPU · I/O · last 12 samples"
@@ -75,19 +79,15 @@ export function VizPanel() {
         />
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-xs uppercase tracking-label">
-              Levels
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <Meter label="Buffer" value={72} series={2} />
-            <Meter label="Sync lock" value={94} series={0} />
-            <Meter label="Thermal" value={38} series={1} />
-          </CardContent>
-        </Card>
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <h3 className="font-mono text-xs uppercase tracking-label text-muted-foreground">
+            Levels
+          </h3>
+          <Meter label="Buffer" value={72} series={2} />
+          <Meter label="Sync lock" value={94} series={0} />
+          <Meter label="Thermal" value={38} series={1} />
+        </div>
         <Timeline
           title="Event stream"
           description="Capture · sync · fault"
@@ -120,8 +120,28 @@ export function VizPanel() {
       <HeatStrip
         title="Activity matrix"
         description="Intensity by frame window"
-        values={[0.1, 0.2, 0.35, 0.5, 0.7, 0.9, 0.65, 0.4, 0.55, 0.8, 0.95, 0.6, 0.3, 0.15, 0.45, 0.75]}
-        labels={["01", "", "", "04", "", "", "07", "", "", "10", "", "", "13", "", "", "16"]}
+        values={[
+          0.1, 0.2, 0.35, 0.5, 0.7, 0.9, 0.65, 0.4, 0.55, 0.8, 0.95, 0.6, 0.3,
+          0.15, 0.45, 0.75,
+        ]}
+        labels={[
+          "01",
+          "",
+          "",
+          "04",
+          "",
+          "",
+          "07",
+          "",
+          "",
+          "10",
+          "",
+          "",
+          "13",
+          "",
+          "",
+          "16",
+        ]}
       />
     </div>
   );

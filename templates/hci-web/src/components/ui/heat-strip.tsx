@@ -105,7 +105,7 @@ function HeatStrip({
             <span
               key={token}
               className={cn(
-                "size-2 border border-border bg-current",
+                "size-1.5 bg-current",
                 chartSeriesClass[token],
               )}
               title={token}
