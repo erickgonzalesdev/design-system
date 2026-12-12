@@ -170,10 +170,10 @@ export function scaleLinear(
 }
 
 /**
- * Sharp series polyline stroke — hairline (0.5px), butt caps, miter joins.
- * Thinner than chrome hairlines so colored traces stay fine on black.
+ * Sharp series polyline stroke — fine (0.75px), butt caps, miter joins.
+ * Between chrome 1px rules and a too-faint 0.5 hairline.
  */
-export const chartSeriesStrokeWidth = 0.5;
+export const chartSeriesStrokeWidth = 0.75;
 
 export const chartStrokeProps = {
   fill: "none" as const,
