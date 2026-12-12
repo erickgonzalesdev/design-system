@@ -67,11 +67,11 @@ See **[`CLOUDFLARE.md`](CLOUDFLARE.md)**. Short version:
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `templates/hci-web` |
-| Build command | `node ../../scripts/build-registry.mjs && node scripts/sync-registry.mjs && npx opennextjs-cloudflare build` |
+| Root directory | `/` (repo root) |
+| Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
-If Root directory is the repo root, use build `npm ci && npm run pages:build` and deploy `npx wrangler deploy` (root [`wrangler.jsonc`](wrangler.jsonc) points at the OpenNext output). Bare `npx wrangler deploy` at the workspace root **without** that config fails with a workspace detection error.
+`npm run build` runs OpenNext for the template (not only `next build`), so `templates/hci-web/.open-next/worker.js` exists for Wrangler. Details: [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
 Optional GitHub Action: [`.github/workflows/cloudflare-pages.yml`](.github/workflows/cloudflare-pages.yml) (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
 
