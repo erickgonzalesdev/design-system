@@ -182,9 +182,18 @@ export const chartStrokeProps = {
  * dim series fill + full-chroma outline — Plasticity-style.
  * Pair with `fill-current stroke-current` + `chartSeriesClass[token]`.
  * Thin strokes/marks stay solid; do not use this on 1px polylines.
+ * Incomplete track: hairline outline only — never a gray fill slab.
  */
 export const chartThickBandProps = {
-  fillOpacity: 0.22,
+  fillOpacity: 0.4,
+  strokeWidth: 1,
+  vectorEffect: "non-scaling-stroke" as const,
+  shapeRendering: "crispEdges" as const,
+};
+
+/** Empty progress track — outline only, no gray fill. */
+export const chartTrackOutlineProps = {
+  fill: "none" as const,
   strokeWidth: 1,
   vectorEffect: "non-scaling-stroke" as const,
   shapeRendering: "crispEdges" as const,

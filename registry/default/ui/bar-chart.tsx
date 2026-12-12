@@ -8,6 +8,7 @@ import {
   ChartTitle,
   chartSeriesClass,
   chartThickBandProps,
+  chartTrackOutlineProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -70,20 +71,31 @@ function BarChart({
               <svg
                 viewBox="0 0 100 10"
                 preserveAspectRatio="none"
-                className="h-2.5 w-full overflow-visible bg-border"
+                className="h-2.5 w-full overflow-visible"
                 aria-hidden
               >
+                {/* Full track outline only — no gray empty fill */}
                 <rect
                   x={0.5}
                   y={0.5}
-                  width={Math.max(0, pct - 1)}
+                  width={99}
                   height={9}
-                  className={cn(
-                    "fill-current stroke-current transition-[width] duration-300",
-                    chartSeriesClass[token],
-                  )}
-                  {...chartThickBandProps}
+                  className="stroke-border"
+                  {...chartTrackOutlineProps}
                 />
+                {pct > 0 ? (
+                  <rect
+                    x={0.5}
+                    y={0.5}
+                    width={Math.max(0, pct - 1)}
+                    height={9}
+                    className={cn(
+                      "fill-current stroke-current transition-[width] duration-300",
+                      chartSeriesClass[token],
+                    )}
+                    {...chartThickBandProps}
+                  />
+                ) : null}
               </svg>
             </div>
           );

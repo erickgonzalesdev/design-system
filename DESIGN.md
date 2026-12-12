@@ -254,7 +254,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Visualization
 
-Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome. **Thick bands** (meters, bars, heat cells) use a Plasticity-style treatment: **dim series fill (~22% opacity) + full-chroma 1px outline** — never a solid neon slab. Thin polylines and tiny square marks stay solid full chroma. Sparklines may use a low-opacity area wash under the line. **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
+Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome. **Thick bands** (meters, bars, heat cells) use a Plasticity-style treatment: **dim series fill (~40% opacity) + full-chroma 1px outline** — never a solid neon slab. Incomplete progress tracks are a **hairline outline only** — never a gray empty fill. Thin polylines and tiny square marks stay solid full chroma. Sparklines may use a low-opacity area wash under the line. **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
 
 | Atom | Role |
 | --- | --- |
@@ -320,12 +320,13 @@ components:
     stroke: "{colors.data-3}"
     rounded: "{rounded.none}"
   meter:
-    trackBorder: "{colors.border}"
-    fill: "dim {colors.data-*} (~22%)"
+    track: "outline only (no gray fill)"
+    fill: "dim {colors.data-*} (~40%)"
     stroke: "full {colors.data-*}"
     rounded: "{rounded.none}"
   bar-chart:
-    fill: "dim {colors.data-*} (~22%)"
+    track: "outline only (no gray fill)"
+    fill: "dim {colors.data-*} (~40%)"
     stroke: "full {colors.data-*}"
     rounded: "{rounded.none}"
   line-chart:
@@ -337,7 +338,7 @@ components:
     borderColor: "{colors.border}"
   heat-strip:
     cells: "{colors.data-1} → {colors.data-3} → {colors.data-4}"
-    fill: "dim series (~22%)"
+    fill: "dim series (~40%)"
     stroke: "full series"
     rounded: "{rounded.none}"
 ```

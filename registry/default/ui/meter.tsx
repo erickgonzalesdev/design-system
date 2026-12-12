@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   chartSeriesClass,
   chartThickBandProps,
+  chartTrackOutlineProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -66,20 +67,31 @@ function Meter({
         aria-valuemax={max}
         aria-valuenow={clamped}
         aria-label={label}
-        className="h-2.5 w-full overflow-visible bg-border"
+        className="h-2.5 w-full overflow-visible"
       >
-        {/* Dim fill + full outline (thick band treatment) */}
+        {/* Full track: outline only — no gray empty fill */}
         <rect
           x={0.5}
           y={0.5}
-          width={Math.max(0, pct - 1)}
+          width={99}
           height={9}
-          className={cn(
-            "fill-current stroke-current",
-            chartSeriesClass[token],
-          )}
-          {...chartThickBandProps}
+          className="stroke-border"
+          {...chartTrackOutlineProps}
         />
+        {/* Value: brighter dim fill + full series outline */}
+        {pct > 0 ? (
+          <rect
+            x={0.5}
+            y={0.5}
+            width={Math.max(0, pct - 1)}
+            height={9}
+            className={cn(
+              "fill-current stroke-current",
+              chartSeriesClass[token],
+            )}
+            {...chartThickBandProps}
+          />
+        ) : null}
         {ticks.map((t) => (
           <line
             key={t}
