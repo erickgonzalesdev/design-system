@@ -50,7 +50,7 @@ const colorGroups: {
       ["chart-1", "#68FF21"],
       ["chart-2", "#3FD2FB"],
       ["chart-3", "#FFB801"],
-      ["chart-4", "#FF7121"],
+      ["chart-4", "#FF1744"],
       ["chart-5", "#F365FF"],
     ],
   },
@@ -162,8 +162,8 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
             Semantic palette
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            White signal for CTAs. Saturated hues reserved for data series —
-            not wayfinding chrome.
+            White signal for CTAs. Chart series span green / cyan / amber /
+            red / magenta so warm and cool hues stay balanced.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">

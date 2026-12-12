@@ -73,7 +73,8 @@ export function VizPanel() {
             { label: "CH-A", value: 84, series: 0 },
             { label: "CH-B", value: 62, series: 1 },
             { label: "CH-C", value: 41, series: 2 },
-            { label: "CH-D", value: 28, series: 4 },
+            { label: "CH-D", value: 28, series: 3 },
+            { label: "CH-E", value: 19, series: 4 },
           ]}
           formatValue={(v) => `${v} MB/s`}
         />
@@ -108,10 +109,10 @@ export function VizPanel() {
             },
             {
               id: "3",
-              label: "Fault cleared",
+              label: "Fault · CH-C dropout",
               time: "14:03:02",
-              detail: "CH-C dropout",
-              series: 0,
+              detail: "Auto-clear pending",
+              series: 3,
             },
           ]}
         />

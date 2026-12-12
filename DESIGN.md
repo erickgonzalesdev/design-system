@@ -28,7 +28,7 @@ Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Second
 - **Nav** — text links; no colored square markers
 - **Section breaks** — plain hairlines or whitespace; no colored end caps
 - **CTAs** — white primary, outline/ghost secondary; no trailing `›` decoration
-- **Data accents** (charts only) — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, orange `#FF7121`, magenta `#F365FF`
+- **Data accents** (charts only) — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, red `#FF1744`, magenta `#F365FF`
 
 ## Colors
 
@@ -61,7 +61,7 @@ Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Second
 
 ### Data
 
-Chart series may use saturated accents. Prefer hairline (`1px`) strokes and small square marks. Do not reuse series colors as marketing chrome.
+Chart series use a balanced five-hue set (lime / cyan / amber / red / magenta). Prefer hairline (`1px`) strokes and small square marks. Do not reuse series colors as marketing chrome.
 
 ```yaml
 colors:
@@ -83,7 +83,7 @@ colors:
   data-1: "#68FF21"
   data-2: "#3FD2FB"
   data-3: "#FFB801"
-  data-4: "#FF7121"
+  data-4: "#FF1744"
   data-5: "#F365FF"
   data-6: "#FFFFFF"
 ```
@@ -335,7 +335,7 @@ components:
     marker: "{colors.data-3}"
     borderColor: "{colors.border}"
   heat-strip:
-    cells: "{colors.data-1}…{colors.data-4}"
+    cells: "{colors.data-1}…{colors.data-5}"
     borderColor: "{colors.border}"
     rounded: "{rounded.none}"
 ```

@@ -9,7 +9,7 @@ export const instrumentTones = [
   "lime",
   "cyan",
   "amber",
-  "orange",
+  "red",
   "magenta",
   "white",
 ] as const;
@@ -20,7 +20,7 @@ const toneFill: Record<InstrumentTone, string> = {
   lime: "bg-chart-1",
   cyan: "bg-chart-2",
   amber: "bg-chart-3",
-  orange: "bg-chart-4",
+  red: "bg-chart-4",
   magenta: "bg-chart-5",
   white: "bg-secondary",
 };

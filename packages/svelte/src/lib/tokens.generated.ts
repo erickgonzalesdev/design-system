@@ -50,7 +50,7 @@ export const hciTokens = {
       "1": "#68FF21",
       "2": "#3FD2FB",
       "3": "#FFB801",
-      "4": "#FF7121",
+      "4": "#FF1744",
       "5": "#F365FF",
       "6": "#FFFFFF"
     }
@@ -166,7 +166,7 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-data-1": "#68FF21",
   "--hci-color-data-2": "#3FD2FB",
   "--hci-color-data-3": "#FFB801",
-  "--hci-color-data-4": "#FF7121",
+  "--hci-color-data-4": "#FF1744",
   "--hci-color-data-5": "#F365FF",
   "--hci-color-data-6": "#FFFFFF",
   "--hci-font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",

@@ -78,11 +78,11 @@
   --border: #3d4650;
   --input: #3d4650;
   --ring: #ffffff;
-  /* Data series only — not wayfinding chrome */
+  /* Data series — green / cyan / amber / red / magenta (balanced hues) */
   --chart-1: #68ff21;
   --chart-2: #3fd2fb;
   --chart-3: #ffb801;
-  --chart-4: #ff7121;
+  --chart-4: #ff1744;
   --chart-5: #f365ff;
   --sidebar: #000000;
   --sidebar-foreground: #ffffff;

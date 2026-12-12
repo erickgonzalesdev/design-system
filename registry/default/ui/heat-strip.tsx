@@ -40,7 +40,7 @@ function HeatStrip({
   title,
   description,
   className,
-  ramp = ["chart-1", "chart-2", "chart-3", "chart-4"],
+  ramp = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
   labels,
 }: HeatStripProps) {
   const peak = max ?? Math.max(1, ...values);

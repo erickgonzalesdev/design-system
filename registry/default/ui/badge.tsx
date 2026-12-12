@@ -12,7 +12,7 @@ const badgeVariants = cva(
         outline: "text-muted-foreground",
         signal: "text-foreground",
         success: "text-chart-1",
-        warning: "text-chart-4",
+        warning: "text-chart-3",
         destructive: "text-destructive",
       },
     },

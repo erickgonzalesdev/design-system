@@ -38,7 +38,7 @@ const colorGroups = [
       ["chart-1", "#68FF21"],
       ["chart-2", "#3FD2FB"],
       ["chart-3", "#FFB801"],
-      ["chart-4", "#FF7121"],
+      ["chart-4", "#FF1744"],
       ["chart-5", "#F365FF"],
     ],
   },
