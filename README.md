@@ -73,7 +73,7 @@ See **[`CLOUDFLARE.md`](CLOUDFLARE.md)**. Short version:
 
 `npm run build` runs OpenNext for the template (not only `next build`), so `templates/hci-web/.open-next/worker.js` exists for Wrangler. Details: [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
-Optional GitHub Action: [`.github/workflows/cloudflare-pages.yml`](.github/workflows/cloudflare-pages.yml) (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+Deploy is via Cloudflare Workers Builds (Git connected) — see [`CLOUDFLARE.md`](CLOUDFLARE.md). No GitHub Actions deploy workflow; that path duplicated Workers Builds and failed on Node/undici.
 
 Also Vercel-compatible (`vercel.json`) if you prefer that host for the same template.
 
