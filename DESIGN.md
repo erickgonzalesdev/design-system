@@ -44,14 +44,14 @@ Primary voltage is amber signal (`{colors.primary}` `#FFB000`), not a soft brand
 
 ### Semantic
 
-- Success (`{colors.success}` — `#00E676`)
+- Success (`{colors.success}` — `#A8FF00`): Acid phosphor lime — not Material mint green.
 - Warning (`{colors.warning}` — `#FFD600`)
 - Error (`{colors.error}` — `#FF1744`)
-- Info (`{colors.info}` — `#00B0FF`)
+- Info (`{colors.info}` — `#3D8BFF`): Hard electric blue — not soft sky / teal.
 
 ### Data
 
-Chart / graph series stay saturated: `{colors.data-1}` … `{colors.data-6}`.
+Chart / graph series stay harsh and saturated (instrument board, not soft neon): `{colors.data-1}` … `{colors.data-6}`. Prefer hairline (`1px`) series strokes and small square marks — never thick soft pens or circular markers.
 
 ```yaml
 colors:
@@ -66,15 +66,15 @@ colors:
   primary: "#FFB000"
   primary-strong: "#FF6A00"
   on-primary: "#000000"
-  success: "#00E676"
+  success: "#A8FF00"
   warning: "#FFD600"
   error: "#FF1744"
-  info: "#00B0FF"
-  data-1: "#00E676"
-  data-2: "#00E5FF"
+  info: "#3D8BFF"
+  data-1: "#A8FF00"
+  data-2: "#00FFFF"
   data-3: "#FFB000"
   data-4: "#FF1744"
-  data-5: "#E040FB"
+  data-5: "#FF00E5"
   data-6: "#FFFFFF"
 ```
 

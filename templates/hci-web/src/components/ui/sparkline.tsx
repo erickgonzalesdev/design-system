@@ -73,13 +73,13 @@ function Sparkline({
         className="absolute inset-0 h-full w-full overflow-visible"
       >
         {area && areaPath ? (
-          <path d={areaPath} className="fill-current opacity-15" />
+          <path d={areaPath} className="fill-current opacity-10" />
         ) : null}
         {points.length > 1 ? (
           <polyline
             points={line}
             className="stroke-current"
-            strokeWidth={1.5}
+            strokeWidth={1}
             {...chartStrokeProps}
           />
         ) : null}
@@ -88,7 +88,7 @@ function Sparkline({
         <span
           data-slot="chart-mark"
           aria-hidden
-          className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 bg-current"
+          className="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 bg-current"
           style={{ left: markLeft, top: markTop }}
         />
       ) : null}

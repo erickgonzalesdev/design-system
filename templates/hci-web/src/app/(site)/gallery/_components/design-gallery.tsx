@@ -41,9 +41,19 @@ const colorGroups = [
       ["primary", "#FFB000"],
       ["primary-strong", "#FF6A00"],
       ["destructive", "#FF1744"],
-      ["success", "#00E676"],
+      ["success", "#A8FF00"],
       ["warning", "#FFD600"],
-      ["info", "#00B0FF"],
+      ["info", "#3D8BFF"],
+    ],
+  },
+  {
+    title: "Data",
+    entries: [
+      ["chart-1", "#A8FF00"],
+      ["chart-2", "#00FFFF"],
+      ["chart-3", "#FFB000"],
+      ["chart-4", "#FF1744"],
+      ["chart-5", "#FF00E5"],
     ],
   },
 ] as const;
@@ -279,7 +289,8 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
           <Label variant="signal">03 · Visualization</Label>
           <h2 className="text-lg font-semibold">Charts & instrument data</h2>
           <p className="text-xs text-muted-foreground">
-            Square marks, butt caps, miter joins — series via `--chart-*`.
+            Hairline series strokes, small square marks, butt caps / miter
+            joins — acid lime / pure cyan / hot magenta via `--chart-*`.
           </p>
         </div>
         <VizPanel />

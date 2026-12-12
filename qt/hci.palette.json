@@ -12,8 +12,8 @@
     "BrightText": "#E6E9ED",
     "Highlight": "#FFB000",
     "HighlightedText": "#000000",
-    "Link": "#00B0FF",
-    "LinkVisited": "#E040FB",
+    "Link": "#3D8BFF",
+    "LinkVisited": "#FF00E5",
     "ToolTipBase": "#000000",
     "ToolTipText": "#E6E9ED",
     "PlaceholderText": "#7A8490",
@@ -31,17 +31,17 @@
       "on": "#000000"
     },
     "status": {
-      "success": "#00E676",
+      "success": "#A8FF00",
       "warning": "#FFD600",
       "error": "#FF1744",
-      "info": "#00B0FF"
+      "info": "#3D8BFF"
     },
     "data": {
-      "1": "#00E676",
-      "2": "#00E5FF",
+      "1": "#A8FF00",
+      "2": "#00FFFF",
       "3": "#FFB000",
       "4": "#FF1744",
-      "5": "#E040FB",
+      "5": "#FF00E5",
       "6": "#FFFFFF"
     },
     "border": {

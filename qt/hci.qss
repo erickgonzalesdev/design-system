@@ -2,7 +2,7 @@
 /* Run: node scripts/generate-tokens.mjs */
 /* Apply via QApplication::setStyleSheet or QWidget::setStyleSheet. */
 
-/* Shared HCI design tokens for Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, Go/HTMX/PocketBase, Rust/HTMX, and Laravel bridges. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds. */
+/* Shared HCI design tokens for the shadcn registry (DESIGN.md) plus Qt / multi-stack consumers. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds. */
 
 * {
   border-radius: 0px;

@@ -6,7 +6,7 @@ export const hciTokens = {
   "name": "hci",
   "version": "0.1.0",
   "meta": {
-    "description": "Shared HCI design tokens for Qt, React, Rails/Hotwire, SvelteKit, Laravel/Livewire, Go/HTMX/PocketBase, Rust/HTMX, and Laravel bridges. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds.",
+    "description": "Shared HCI design tokens for the shadcn registry (DESIGN.md) plus Qt / multi-stack consumers. Pure black surfaces, high-contrast signal color, no gray fills or gradient backgrounds.",
     "radius": 0,
     "theme": "dark"
   },
@@ -41,17 +41,17 @@ export const hciTokens = {
       "on": "#000000"
     },
     "status": {
-      "success": "#00E676",
+      "success": "#A8FF00",
       "warning": "#FFD600",
       "error": "#FF1744",
-      "info": "#00B0FF"
+      "info": "#3D8BFF"
     },
     "data": {
-      "1": "#00E676",
-      "2": "#00E5FF",
+      "1": "#A8FF00",
+      "2": "#00FFFF",
       "3": "#FFB000",
       "4": "#FF1744",
-      "5": "#E040FB",
+      "5": "#FF00E5",
       "6": "#FFFFFF"
     }
   },
@@ -159,15 +159,15 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-accent-strong": "#FF6A00",
   "--hci-color-accent-soft": "#3D2E00",
   "--hci-color-accent-on": "#000000",
-  "--hci-color-status-success": "#00E676",
+  "--hci-color-status-success": "#A8FF00",
   "--hci-color-status-warning": "#FFD600",
   "--hci-color-status-error": "#FF1744",
-  "--hci-color-status-info": "#00B0FF",
-  "--hci-color-data-1": "#00E676",
-  "--hci-color-data-2": "#00E5FF",
+  "--hci-color-status-info": "#3D8BFF",
+  "--hci-color-data-1": "#A8FF00",
+  "--hci-color-data-2": "#00FFFF",
   "--hci-color-data-3": "#FFB000",
   "--hci-color-data-4": "#FF1744",
-  "--hci-color-data-5": "#E040FB",
+  "--hci-color-data-5": "#FF00E5",
   "--hci-color-data-6": "#FFFFFF",
   "--hci-font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
   "--hci-font-serif": "\"Instrument Serif\", ui-serif, Georgia, serif",

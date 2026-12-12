@@ -38,9 +38,19 @@ const colorGroups = [
       ["primary", "#FFB000"],
       ["primary-strong", "#FF6A00"],
       ["destructive", "#FF1744"],
-      ["success", "#00E676"],
+      ["success", "#A8FF00"],
       ["warning", "#FFD600"],
-      ["info", "#00B0FF"],
+      ["info", "#3D8BFF"],
+    ],
+  },
+  {
+    title: "Data",
+    entries: [
+      ["chart-1", "#A8FF00"],
+      ["chart-2", "#00FFFF"],
+      ["chart-3", "#FFB000"],
+      ["chart-4", "#FF1744"],
+      ["chart-5", "#FF00E5"],
     ],
   },
 ] as const;

@@ -180,11 +180,11 @@ export const chartStrokeProps = {
   vectorEffect: "non-scaling-stroke" as const,
 };
 
-/** Square plot mark — never circles (radius 0). */
+/** Square plot mark — never circles (radius 0). Keep small; thick marks read soft. */
 export function ChartMark({
   x,
   y,
-  size = 4,
+  size = 3,
   className,
 }: {
   x: number;

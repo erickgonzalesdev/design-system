@@ -82,7 +82,8 @@ function HeatStrip({
                     "stroke-border fill-current",
                     chartSeriesClass[token],
                   )}
-                  opacity={0.35 + t * 0.65}
+                  // Full-strength band fills — opacity washes read soft/muddy on black.
+                  opacity={1}
                   shapeRendering="crispEdges"
                 />
                 {labels?.[i] ? (
