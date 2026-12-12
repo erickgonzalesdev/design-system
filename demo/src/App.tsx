@@ -27,7 +27,7 @@ const colorGroups = [
     title: "Signal",
     entries: [
       ["primary", "#FFFFFF"],
-      ["destructive", "#FF1744"],
+      ["destructive", "#FF3B30"],
       ["success", "#68FF21"],
       ["warning", "#FF7121"],
     ],
@@ -38,8 +38,8 @@ const colorGroups = [
       ["chart-1", "#68FF21"],
       ["chart-2", "#3FD2FB"],
       ["chart-3", "#FFB801"],
-      ["chart-4", "#FF1744"],
-      ["chart-5", "#F365FF"],
+      ["chart-4", "#FF3B30"],
+      ["chart-5", "#FFFFFF"],
     ],
   },
 ] as const;

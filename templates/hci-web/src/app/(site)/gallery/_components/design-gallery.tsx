@@ -39,7 +39,7 @@ const colorGroups: {
     title: "Signal",
     entries: [
       ["primary", "#FFFFFF"],
-      ["destructive", "#FF1744"],
+      ["destructive", "#FF3B30"],
       ["success", "#68FF21"],
       ["warning", "#FF7121"],
     ],
@@ -50,8 +50,8 @@ const colorGroups: {
       ["chart-1", "#68FF21"],
       ["chart-2", "#3FD2FB"],
       ["chart-3", "#FFB801"],
-      ["chart-4", "#FF1744"],
-      ["chart-5", "#F365FF"],
+      ["chart-4", "#FF3B30"],
+      ["chart-5", "#FFFFFF"],
     ],
   },
 ];
@@ -162,8 +162,8 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
             Semantic palette
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            White signal for CTAs. Chart series span green / cyan / amber /
-            red / magenta so warm and cool hues stay balanced.
+            White signal for CTAs. Categorical series: lime / cyan / amber /
+            red / white. Intensity scales use green → amber → red.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">

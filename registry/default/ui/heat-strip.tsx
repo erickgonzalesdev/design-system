@@ -5,7 +5,6 @@ import {
   ChartFrame,
   ChartHeader,
   ChartTitle,
-  chartSeries,
   chartSeriesClass,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -34,13 +33,17 @@ function bandToken(
   return ramp[idx] ?? "chart-3";
 }
 
+/**
+ * Sequential intensity strip. Default ramp is green → amber → red
+ * (normal instrument heat), not the full categorical series set.
+ */
 function HeatStrip({
   values,
   max,
   title,
   description,
   className,
-  ramp = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
+  ramp = ["chart-1", "chart-3", "chart-4"],
   labels,
 }: HeatStripProps) {
   const peak = max ?? Math.max(1, ...values);
@@ -48,6 +51,8 @@ function HeatStrip({
   const gap = 2;
   const h = 28;
   const w = values.length * (cellW + gap) - gap;
+  const bandLabels =
+    ramp.length === 3 ? ["Low", "Mid", "High"] : ramp.map((_, i) => `${i + 1}`);
 
   return (
     <ChartFrame className={className}>
@@ -78,11 +83,7 @@ function HeatStrip({
                   y={0}
                   width={cellW}
                   height={h}
-                  className={cn(
-                    "stroke-border fill-current",
-                    chartSeriesClass[token],
-                  )}
-                  // Full-strength band fills — opacity washes read soft/muddy on black.
+                  className={cn("fill-current", chartSeriesClass[token])}
                   opacity={1}
                   shapeRendering="crispEdges"
                 />
@@ -100,21 +101,19 @@ function HeatStrip({
             );
           })}
         </svg>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {ramp.map((token) => (
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          {ramp.map((token, i) => (
             <span
               key={token}
-              className={cn(
-                "size-1.5 bg-current",
-                chartSeriesClass[token],
-              )}
-              title={token}
-              aria-hidden
-            />
+              className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-button text-muted-foreground"
+            >
+              <span
+                className={cn("size-1.5 bg-current", chartSeriesClass[token])}
+                aria-hidden
+              />
+              {bandLabels[i]}
+            </span>
           ))}
-          <span className="font-mono text-xs uppercase tracking-button text-muted-foreground">
-            {chartSeries.slice(0, ramp.length).join(" · ")}
-          </span>
         </div>
       </ChartBody>
     </ChartFrame>

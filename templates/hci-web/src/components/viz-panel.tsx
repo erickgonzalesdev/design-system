@@ -25,7 +25,7 @@ const loadSeries = [
 
 /**
  * Composed visualization panel — sparks, meters, charts, timeline, heat strip.
- * Layout is spacing + type; no nested card cages.
+ * Categorical charts use the full series set; intensity uses green→amber→red.
  */
 export function VizPanel() {
   return (
@@ -85,9 +85,10 @@ export function VizPanel() {
           <h3 className="font-mono text-xs uppercase tracking-label text-muted-foreground">
             Levels
           </h3>
-          <Meter label="Buffer" value={72} series={2} />
+          {/* Semantic: ok / caution / hot */}
           <Meter label="Sync lock" value={94} series={0} />
-          <Meter label="Thermal" value={38} series={1} />
+          <Meter label="Buffer" value={72} series={2} />
+          <Meter label="Thermal" value={38} series={3} />
         </div>
         <Timeline
           title="Event stream"
@@ -120,10 +121,10 @@ export function VizPanel() {
 
       <HeatStrip
         title="Activity matrix"
-        description="Intensity by frame window"
+        description="Intensity by frame window · green → amber → red"
         values={[
-          0.1, 0.2, 0.35, 0.5, 0.7, 0.9, 0.65, 0.4, 0.55, 0.8, 0.95, 0.6, 0.3,
-          0.15, 0.45, 0.75,
+          0.12, 0.18, 0.22, 0.38, 0.42, 0.48, 0.55, 0.62, 0.68, 0.74, 0.82,
+          0.88, 0.2, 0.35, 0.7, 0.95,
         ]}
         labels={[
           "01",

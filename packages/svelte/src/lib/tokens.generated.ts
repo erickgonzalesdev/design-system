@@ -43,16 +43,16 @@ export const hciTokens = {
     "status": {
       "success": "#68FF21",
       "warning": "#FF7121",
-      "error": "#FF1744",
+      "error": "#FF3B30",
       "info": "#A1A1A1"
     },
     "data": {
       "1": "#68FF21",
       "2": "#3FD2FB",
       "3": "#FFB801",
-      "4": "#FF1744",
-      "5": "#F365FF",
-      "6": "#FFFFFF"
+      "4": "#FF3B30",
+      "5": "#FFFFFF",
+      "6": "#A1A1A1"
     }
   },
   "font": {
@@ -161,14 +161,14 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-accent-on": "#000000",
   "--hci-color-status-success": "#68FF21",
   "--hci-color-status-warning": "#FF7121",
-  "--hci-color-status-error": "#FF1744",
+  "--hci-color-status-error": "#FF3B30",
   "--hci-color-status-info": "#A1A1A1",
   "--hci-color-data-1": "#68FF21",
   "--hci-color-data-2": "#3FD2FB",
   "--hci-color-data-3": "#FFB801",
-  "--hci-color-data-4": "#FF1744",
-  "--hci-color-data-5": "#F365FF",
-  "--hci-color-data-6": "#FFFFFF",
+  "--hci-color-data-4": "#FF3B30",
+  "--hci-color-data-5": "#FFFFFF",
+  "--hci-color-data-6": "#A1A1A1",
   "--hci-font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
   "--hci-font-serif": "\"Instrument Serif\", ui-serif, Georgia, serif",
   "--hci-font-mono": "\"Geist Mono\", \"GeistMono-Variable\", ui-monospace, monospace",

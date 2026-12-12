@@ -74,16 +74,16 @@
   --muted-foreground: #a1a1a1;
   --accent: #ffffff;
   --accent-foreground: #000000;
-  --destructive: #ff1744;
+  --destructive: #ff3b30;
   --border: #3d4650;
   --input: #3d4650;
   --ring: #ffffff;
-  /* Data series — green / cyan / amber / red / magenta (balanced hues) */
+  /* Data series — lime / cyan / amber / red / white (readable on black) */
   --chart-1: #68ff21;
   --chart-2: #3fd2fb;
   --chart-3: #ffb801;
-  --chart-4: #ff1744;
-  --chart-5: #f365ff;
+  --chart-4: #ff3b30;
+  --chart-5: #ffffff;
   --sidebar: #000000;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;

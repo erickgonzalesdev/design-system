@@ -40,16 +40,16 @@
     "status": {
       "success": "#68FF21",
       "warning": "#FF7121",
-      "error": "#FF1744",
+      "error": "#FF3B30",
       "info": "#A1A1A1"
     },
     "data": {
       "1": "#68FF21",
       "2": "#3FD2FB",
       "3": "#FFB801",
-      "4": "#FF1744",
-      "5": "#F365FF",
-      "6": "#FFFFFF"
+      "4": "#FF3B30",
+      "5": "#FFFFFF",
+      "6": "#A1A1A1"
     }
   },
   "font": {
