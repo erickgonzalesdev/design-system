@@ -6,7 +6,7 @@ Guidelines for AI agents working in this repository.
 
 1. Read [`DESIGN.md`](DESIGN.md) before changing UI.
 2. Prefer the **shadcn registry** path: `registry/default/ui`, `registry/default/blocks`, `registry/default/particles`.
-3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono, amber `#FFB000` as `--primary`. No gray fills. No decorative gradients. No rounded corners.
+3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono, amber `#FFB000` as `--primary`. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles.
 
 ## Registry practices (inspired by [cosscom/ui](https://github.com/cosscom/ui))
 
@@ -30,16 +30,12 @@ Fix every `@shadcn/lint` error. Rules encode this design system (theme colors on
 
 See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/shadcn-ui/lint).
 
-## Template
+## Template / live demo
 
-The runnable app template is [`templates/hci-web`](templates/hci-web) — Next.js + Supabase + Vercel + HCI shadcn theme for **general web apps** (public site, auth, workspace) plus an optional instrument console.
-
-## Live demo (Cloudflare Pages)
-
-[`sites/hci-pages`](sites/hci-pages) is the Astro static gallery + hosted registry. Prefer it for public demos (`npm run pages` / `npm run pages:build`). Keep HCI aesthetics; sync registry with `npm run registry` before Pages builds.
+[`templates/hci-web`](templates/hci-web) is the **Next.js** representation of the design system (public site, `/gallery` visual demo, auth, workspace, console). Host it on **Cloudflare** via OpenNext (`npm run pages:build` / `pages:deploy`). Keep template `src/components/ui` in sync when registry atoms change.
 
 ## Do / don't
 
 **Do:** edit `DESIGN.md` / tokens, extend registry atoms, add particles, regenerate with `npm run tokens` + `npm run registry`.
 
-**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), or a second brand accent.
+**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, or a second brand accent.

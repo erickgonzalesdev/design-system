@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * Copy built registry JSON (public/r) into this site's public/r for Cloudflare Pages.
+ * Copy built monorepo registry JSON into this app's public/r
+ * so the live Cloudflare demo also hosts the installable shadcn registry.
  */
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const siteRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const monorepoRoot = join(siteRoot, "../..");
+const appRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const monorepoRoot = join(appRoot, "../..");
 const src = join(monorepoRoot, "public/r");
-const dest = join(siteRoot, "public/r");
+const dest = join(appRoot, "public/r");
 
 if (!existsSync(src)) {
   console.error("Missing public/r — run `npm run registry` from the repo root first.");
@@ -17,6 +18,6 @@ if (!existsSync(src)) {
 }
 
 rmSync(dest, { recursive: true, force: true });
-mkdirSync(dirname(dest), { recursive: true });
+mkdirSync(dest, { recursive: true });
 cpSync(src, dest, { recursive: true });
-console.log(`Synced registry → sites/hci-pages/public/r`);
+console.log("Synced registry → templates/hci-web/public/r");

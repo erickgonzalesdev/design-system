@@ -21,6 +21,12 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
 
         <nav className="flex items-center gap-1" aria-label="Site">
           <Link
+            href="/gallery"
+            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+          >
+            Gallery
+          </Link>
+          <Link
             href="/#surfaces"
             className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
           >

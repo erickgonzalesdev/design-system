@@ -12,17 +12,16 @@
     "demo:build": "npm run registry && npm run --workspace @hci/demo build",
     "template": "npm run --workspace @hci/template-web dev",
     "template:build": "npm run --workspace @hci/template-web build",
-    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build && npm run --workspace @hci/pages build",
-    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-web typecheck && npm run --workspace @hci/pages typecheck",
-    "pages": "npm run registry && npm run --workspace @hci/pages dev",
-    "pages:build": "npm run registry && npm run --workspace @hci/pages build",
-    "pages:deploy": "npm run pages:build && npm run --workspace @hci/pages pages:deploy"
+    "pages": "npm run registry && npm run --workspace @hci/template-web sync:registry && npm run --workspace @hci/template-web preview:cf",
+    "pages:build": "npm run registry && npm run --workspace @hci/template-web build:cf",
+    "pages:deploy": "npm run registry && npm run --workspace @hci/template-web deploy:cf",
+    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build",
+    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-web typecheck"
   },
   "workspaces": [
     "packages/*",
     "demo",
-    "templates/*",
-    "sites/*"
+    "templates/*"
   ],
   "devDependencies": {
     "@shadcn/lint": "^0.2.5",

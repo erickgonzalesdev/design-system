@@ -1,6 +1,6 @@
-# Deploy HCI Astro gallery to Cloudflare Pages.
+# Deploy the Next.js HCI live demo to Cloudflare (OpenNext).
 # Requires repo secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-name: Cloudflare Pages
+name: Cloudflare Live Demo
 
 on:
   push:
@@ -22,10 +22,11 @@ jobs:
       - run: npm ci
       - run: npm run pages:build
         env:
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-      - name: Publish to Cloudflare Pages
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      - name: Deploy with OpenNext / Wrangler
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy sites/hci-pages/dist --project-name=hci-design-system
+          workingDirectory: templates/hci-web
+          command: deploy
