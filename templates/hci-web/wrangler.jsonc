@@ -1,9 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hci-design-system",
+  "name": "design-system",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // PR / branch preview URLs via *.workers.dev
+  "preview_urls": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -11,7 +13,9 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "hci-design-system"
+      "service": "design-system"
     }
-  ]
+  ],
+  // Required for Workers Builds PR previews (`npx wrangler preview`).
+  "previews": {}
 }

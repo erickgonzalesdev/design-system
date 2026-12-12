@@ -14,8 +14,8 @@
     "template:build": "npm run --workspace @hci/template-web build",
     "pages": "npm run registry && npm run --workspace @hci/template-web sync:registry && npm run --workspace @hci/template-web preview:cf",
     "pages:build": "npm run registry && npm run --workspace @hci/template-web build:cf",
-    "pages:deploy": "npm run pages:build && npm run --workspace @hci/template-web exec -- wrangler deploy",
-    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build",
+    "pages:deploy": "npm run pages:build && npx wrangler deploy",
+    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build:cf",
     "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-web typecheck"
   },
   "workspaces": [
