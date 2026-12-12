@@ -2,10 +2,14 @@
 
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { cva, type VariantProps } from "class-variance-authority";
+import {
+  hciDisabledClass,
+  hciFocusRingClass,
+} from "@/registry/default/lib/control";
 import { cn } from "@/registry/default/lib/utils";
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-1 border font-mono text-xs font-medium uppercase tracking-button outline-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 data-pressed:border-primary data-pressed:bg-primary data-pressed:text-primary-foreground",
+  `inline-flex items-center justify-center gap-1 border font-mono text-xs font-medium uppercase tracking-button transition-colors ${hciFocusRingClass} ${hciDisabledClass} data-pressed:border-primary data-pressed:bg-primary data-pressed:text-primary-foreground`,
   {
     variants: {
       variant: {

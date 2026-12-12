@@ -9,13 +9,14 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "utils"
+    "utils",
+    "control"
   ],
   "files": [
     {
       "path": "registry/default/ui/field.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\nfunction Field({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"field\"\n      className={cn(\"flex flex-col gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldLabel({ className, ...props }: React.ComponentProps<\"label\">) {\n  return (\n    <label\n      data-slot=\"field-label\"\n      className={cn(\n        \"font-mono text-xs font-medium uppercase tracking-label text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction FieldDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"field-description\"\n      className={cn(\n        \"font-mono text-xs uppercase tracking-button text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction FieldError({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"field-error\"\n      className={cn(\n        \"font-mono text-xs uppercase tracking-button text-destructive\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Field, FieldLabel, FieldDescription, FieldError };\n"
+      "content": "import * as React from \"react\";\nimport {\n  hciCaptionClass,\n  hciLabelClass,\n} from \"@/registry/default/lib/control\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\nfunction Field({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"field\"\n      className={cn(\"flex flex-col gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldLabel({ className, ...props }: React.ComponentProps<\"label\">) {\n  return (\n    <label\n      data-slot=\"field-label\"\n      className={cn(hciLabelClass, className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"field-description\"\n      className={cn(hciCaptionClass, className)}\n      {...props}\n    />\n  );\n}\n\nfunction FieldError({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"field-error\"\n      className={cn(hciCaptionClass, \"text-destructive\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Field, FieldLabel, FieldDescription, FieldError };\n"
     }
   ]
 }

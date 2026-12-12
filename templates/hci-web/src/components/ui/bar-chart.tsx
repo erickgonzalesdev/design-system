@@ -8,6 +8,7 @@ import {
   ChartTitle,
   chartSeriesClass,
   chartThickBandProps,
+  chartThickFillClass,
   seriesToken,
   type ChartSeriesToken,
 } from "@/components/ui/chart";
@@ -81,7 +82,8 @@ function BarChart({
                     width={Math.max(0, pct - 1)}
                     height={9}
                     className={cn(
-                      "fill-current stroke-current transition-[width] duration-300",
+                      chartThickFillClass,
+                      "transition-[width] duration-300",
                       chartSeriesClass[token],
                     )}
                     {...chartThickBandProps}

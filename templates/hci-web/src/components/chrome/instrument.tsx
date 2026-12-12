@@ -1,6 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+/** Shared mono nav chrome — gallery TextNav + app sidebar links. */
+export const textNavClass =
+  "px-2 py-2 font-mono text-xs uppercase tracking-label transition-colors";
+
 /** Quiet mono eyebrow — no box, no swatch. */
 export function Eyebrow({
   className,
@@ -62,8 +66,8 @@ export function TextNav({
       data-slot="text-nav"
       data-active={active ? "true" : undefined}
       className={cn(
-        "px-2 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors",
-        "hover:text-foreground",
+        textNavClass,
+        "text-muted-foreground hover:text-foreground",
         active && "text-foreground",
         className,
       )}

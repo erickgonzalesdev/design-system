@@ -39,6 +39,8 @@ Location: `registry/default/blocks/` — multi-file or interactive compositions 
 
 ```bash
 npm run lint
-npm run registry
+npm run registry   # build public/r + sync templates/hci-web UI
 npm run typecheck
 ```
+
+Edit atoms only under `registry/default/`. `npm run registry` / `npm run sync:ui` rewrites template copies.

@@ -28,9 +28,10 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 1. **Tokens** → semantic CSS variables in `registry/default/globals.css`
 2. **Atoms** → `registry/default/ui/*` (Button, Card, Input, Label, Sparkline, Meter, charts, …)
 3. **Blocks / particles** → `blocks/*` (`demo-strip`, `viz-panel`), `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
-4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
+4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json` **and** sync template UI (`scripts/sync-template-ui.mjs`)
 5. **Enforce** → `npm run lint` (`@shadcn/lint`)
 6. **Ship / demo live** → `templates/hci-web` on Cloudflare (`npm run pages:build`)
+7. **Shared control chrome** → `registry/default/lib/control.ts` + `math.ts` (DRY focus/field/label + clamp helpers)
 
 ```bash
 # From a consuming app with components.json:

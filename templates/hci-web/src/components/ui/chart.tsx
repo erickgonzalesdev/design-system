@@ -202,6 +202,9 @@ export const chartThickBandProps = {
 /** HTML twin of `chartThickBandProps` — dim fill + full-chroma border. */
 export const chartThickMarkClass = "border border-current bg-current/40";
 
+/** SVG class pair for thick filled marks. */
+export const chartThickFillClass = "fill-current stroke-current";
+
 /** Square plot mark — never circles. Thick outline + dim fill. */
 export function ChartMark({
   x,
@@ -222,7 +225,7 @@ export function ChartMark({
       y={y - half}
       width={size}
       height={size}
-      className={cn("fill-current stroke-current", className)}
+      className={cn(chartThickFillClass, className)}
       {...chartThickBandProps}
     />
   );

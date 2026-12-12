@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "HCI Theme",
-      "description": "Pure black, radius 0, Geist, minimal text-first — mapped to shadcn CSS variables.",
+      "description": "Pure black, radius 0, Geist, minimal text-first \u2014 mapped to shadcn CSS variables.",
       "cssVars": {
         "theme": {
           "font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
@@ -113,6 +113,32 @@
       ]
     },
     {
+      "name": "math",
+      "type": "registry:lib",
+      "title": "Math helpers",
+      "description": "clamp / toPercent helpers for meters and scales.",
+      "files": [
+        {
+          "path": "registry/default/lib/math.ts",
+          "type": "registry:lib",
+          "target": "lib/math.ts"
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "type": "registry:lib",
+      "title": "Control chrome",
+      "description": "Shared HCI focus/field/label class strings.",
+      "files": [
+        {
+          "path": "registry/default/lib/control.ts",
+          "type": "registry:lib",
+          "target": "lib/control.ts"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -123,7 +149,8 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -136,7 +163,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Instrument status badge — sharp corners, signal color.",
+      "description": "Instrument status badge \u2014 sharp corners, signal color.",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -181,7 +208,8 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -279,7 +307,8 @@
       ],
       "registryDependencies": [
         "chart",
-        "utils"
+        "utils",
+        "math"
       ],
       "files": [
         {
@@ -496,7 +525,8 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -516,7 +546,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -575,7 +606,8 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -594,7 +626,8 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {
@@ -769,7 +802,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "control"
       ],
       "files": [
         {

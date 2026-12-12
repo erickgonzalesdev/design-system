@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "control",
+  "type": "registry:lib",
+  "title": "Control chrome",
+  "description": "Shared HCI focus/field/label class strings.",
+  "files": [
+    {
+      "path": "registry/default/lib/control.ts",
+      "type": "registry:lib",
+      "target": "lib/control.ts",
+      "content": "/**\n * Shared HCI control chrome — keep focus / field / mono label classes DRY.\n * Import from atoms; do not restyle these at call sites.\n */\n\n/** White focus ring used across interactive controls. */\nexport const hciFocusRingClass =\n  \"outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring\";\n\n/** Dense mono field control (input / select / textarea baseline). */\nexport const hciFieldControlClass =\n  `w-full border border-input bg-background px-2 font-mono text-xs uppercase tracking-button text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-40 ${hciFocusRingClass}`;\n\n/** Uppercase instrument label / caption. */\nexport const hciLabelClass =\n  \"font-mono text-xs font-medium uppercase tracking-label text-muted-foreground\";\n\n/** Dense mono data caption. */\nexport const hciCaptionClass =\n  \"font-mono text-xs uppercase tracking-button text-muted-foreground\";\n\n/** Disabled opacity shared by interactive atoms. */\nexport const hciDisabledClass = \"disabled:pointer-events-none disabled:opacity-40\";\n"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { textNavClass } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -36,7 +37,7 @@ export function AppSidebar({ email }: { email: string }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "px-2 py-2 font-mono text-xs uppercase tracking-label transition-colors",
+                textNavClass,
                 active
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",

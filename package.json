@@ -5,7 +5,8 @@
   "description": "HCI design system — DESIGN.md + shadcn/ui registry (pure black, radius 0, Geist)",
   "type": "module",
   "scripts": {
-    "registry": "node scripts/build-registry.mjs",
+    "registry": "node scripts/build-registry.mjs && node scripts/sync-template-ui.mjs",
+    "sync:ui": "node scripts/sync-template-ui.mjs",
     "lint": "oxlint .",
     "template": "npm run --workspace @hci/template-web dev",
     "template:build": "npm run --workspace @hci/template-web build",

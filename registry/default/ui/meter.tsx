@@ -1,7 +1,9 @@
 import * as React from "react";
+import { toPercent } from "@/registry/default/lib/math";
 import {
   chartSeriesClass,
   chartThickBandProps,
+  chartThickFillClass,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -29,8 +31,8 @@ function Meter({
   ...props
 }: MeterProps) {
   const token = typeof series === "string" ? series : seriesToken(series);
-  const clamped = Math.min(max, Math.max(min, value));
-  const pct = max === min ? 0 : ((clamped - min) / (max - min)) * 100;
+  const pct = toPercent(value, min, max);
+  const clamped = min + (pct / 100) * (max - min);
 
   return (
     <div
@@ -73,7 +75,7 @@ function Meter({
             width={Math.max(0, pct - 1)}
             height={9}
             className={cn(
-              "fill-current stroke-current",
+              chartThickFillClass,
               chartSeriesClass[token],
             )}
             {...chartThickBandProps}

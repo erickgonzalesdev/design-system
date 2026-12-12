@@ -7,6 +7,7 @@ import {
   ChartTitle,
   chartSeriesClass,
   chartThickBandProps,
+  chartThickFillClass,
   chartThickMarkClass,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -86,7 +87,7 @@ function HeatStrip({
                   width={cellW - 1}
                   height={h - 1}
                   className={cn(
-                    "fill-current stroke-current",
+                    chartThickFillClass,
                     chartSeriesClass[token],
                   )}
                   {...chartThickBandProps}
