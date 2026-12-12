@@ -80,7 +80,6 @@ function Sparkline({
           <polyline
             points={line}
             className="stroke-current"
-            strokeWidth={1}
             {...chartStrokeProps}
           />
         ) : null}

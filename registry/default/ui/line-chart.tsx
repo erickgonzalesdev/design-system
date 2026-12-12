@@ -127,7 +127,6 @@ function LineChart({
                 <polyline
                   points={pts.join(" ")}
                   className="stroke-current"
-                  strokeWidth={1}
                   {...chartStrokeProps}
                 />
                 {s.data.map((v, i) => {

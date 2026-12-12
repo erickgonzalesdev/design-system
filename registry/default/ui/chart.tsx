@@ -169,9 +169,15 @@ export function scaleLinear(
   return r0 + ((value - d0) / (d1 - d0)) * (r1 - r0);
 }
 
-/** Sharp series stroke — butt caps, miter joins (no round/soft geometry). */
+/**
+ * Sharp series polyline stroke — hairline (0.5px), butt caps, miter joins.
+ * Thinner than chrome hairlines so colored traces stay fine on black.
+ */
+export const chartSeriesStrokeWidth = 0.5;
+
 export const chartStrokeProps = {
   fill: "none" as const,
+  strokeWidth: chartSeriesStrokeWidth,
   strokeLinecap: "butt" as const,
   strokeLinejoin: "miter" as const,
   strokeMiterlimit: 2,
@@ -183,7 +189,7 @@ export const chartStrokeProps = {
  * than a hairline stroke (meters, bars, heat cells, plot marks, legend
  * swatches, timeline markers): dim series fill (~40%) + full-chroma 1px
  * outline. Pair SVG use with `fill-current stroke-current` + series class.
- * Do not use on 1px polylines (solid stroke, fill none). Progress meters/bars
+ * Do not use on hairline polylines (solid stroke, fill none). Progress meters/bars
  * show the value band only — no empty unfinished track.
  */
 export const chartThickBandProps = {
