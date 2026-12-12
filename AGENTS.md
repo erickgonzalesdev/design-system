@@ -37,6 +37,8 @@ See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/s
 
 [`templates/hci-web`](templates/hci-web) is the **Next.js** representation of the design system (public site, `/gallery` visual demo, auth, workspace, console). Host it on **Cloudflare** via OpenNext (`npm run pages:build` / `pages:deploy`). Keep template `src/components/ui` in sync when registry atoms change.
 
+**Gallery completeness (required):** `/gallery` must demonstrate every registry UI atom and every block. When you add or rename an atom/block under `registry/default/ui` or `registry/default/blocks`, update `templates/hci-web/src/app/(site)/gallery/_components/gallery-inventory.ts` and ship a live demo of it in the gallery in the same change. Do not leave new surface area undocumented on the demo site.
+
 ## Do / don't
 
 **Do:** edit `DESIGN.md` / `tokens/hci.tokens.json` / `registry/default/**`, extend registry atoms, add particles, run `npm run registry` (builds `public/r` **and** syncs template UI via `scripts/sync-template-ui.mjs`). Do not hand-edit `templates/hci-web/src/components/ui` — edit the registry and sync.

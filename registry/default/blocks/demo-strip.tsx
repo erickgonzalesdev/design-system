@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Badge } from "@/registry/default/ui/badge";
 import { Button } from "@/registry/default/ui/button";
@@ -23,51 +25,53 @@ export function DemoStrip({
 
   return (
     <Card className={cn("w-full", className)} data-slot="demo-strip">
-      <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">Workstation</Label>
-          <CardTitle className="text-xs uppercase tracking-label">
-            Demo strip · React + shadcn
-          </CardTitle>
+      <CardHeader>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-1">
+            <Label variant="signal">Workstation</Label>
+            <CardTitle>Demo strip · React + shadcn</CardTitle>
+          </div>
+          <Badge variant={armed ? "primary" : "outline"}>
+            {armed ? "Armed" : "Safe"}
+          </Badge>
         </div>
-        <Badge variant={armed ? "primary" : "outline"}>
-          {armed ? "Armed" : "Safe"}
-        </Badge>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-4">
-        <div role="tablist" aria-label="Mode" className="flex flex-wrap gap-1">
-          {modes.map((m) => {
-            const selected = m === mode;
-            return (
-              <Button
-                key={m}
-                role="tab"
-                aria-selected={selected}
-                size="sm"
-                variant={selected ? "primary" : "ghost"}
-                onClick={() => setMode(m)}
-              >
-                {m}
-              </Button>
-            );
-          })}
-        </div>
-
-        <Separator />
-
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <Label variant="muted">Mode</Label>
-            <span className="font-mono text-xs uppercase tracking-button text-foreground">
-              {mode}
-            </span>
+      <CardContent>
+        <div className="flex flex-col gap-4">
+          <div role="tablist" aria-label="Mode" className="flex flex-wrap gap-1">
+            {modes.map((m) => {
+              const selected = m === mode;
+              return (
+                <Button
+                  key={m}
+                  role="tab"
+                  aria-selected={selected}
+                  size="sm"
+                  variant={selected ? "primary" : "ghost"}
+                  onClick={() => setMode(m)}
+                >
+                  {m}
+                </Button>
+              );
+            })}
           </div>
-          <div className="flex flex-col gap-1 text-right">
-            <Label variant="muted">Frames</Label>
-            <span className="font-mono text-xs uppercase tracking-button text-primary">
-              {String(frames).padStart(3, "0")}
-            </span>
+
+          <Separator />
+
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <Label variant="muted">Mode</Label>
+              <span className="font-mono text-xs uppercase tracking-button text-foreground">
+                {mode}
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 text-right">
+              <Label variant="muted">Frames</Label>
+              <span className="font-mono text-xs uppercase tracking-button text-primary">
+                {String(frames).padStart(3, "0")}
+              </span>
+            </div>
           </div>
         </div>
       </CardContent>

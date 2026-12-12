@@ -13,12 +13,14 @@ import {
 } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 import { GalleryControls } from "./gallery-controls";
+import { GalleryFontToggle } from "./gallery-font-toggle";
 import {
   appSurfaces,
   colorGroups,
   galleryNav,
   galleryRules,
 } from "./gallery-data";
+import { galleryBlocks, galleryUiAtoms } from "./gallery-inventory";
 
 export function DesignGallery({ registryBase }: { registryBase: string }) {
   const [active, setActive] = useState("#install");
@@ -114,8 +116,9 @@ npx shadcn@latest add @hci/button @hci/tabs @hci/dialog @hci/table @hci/viz-pane
             Semantic palette
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            White signal for CTAs. Categorical series: lime / cyan / amber /
-            red / white. Intensity scales use green → amber → red.
+            White signal for CTAs. Plasticity data series: lime / cyan / amber /
+            red / magenta. Intensity scales use green → amber → red. Warning
+            keeps Plasticity orange.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">
@@ -150,6 +153,10 @@ npx shadcn@latest add @hci/button @hci/tabs @hci/dialog @hci/table @hci/viz-pane
 
       <SectionRule />
 
+      <GalleryFontToggle />
+
+      <SectionRule />
+
       <GalleryControls />
 
       <SectionRule />
@@ -157,6 +164,7 @@ npx shadcn@latest add @hci/button @hci/tabs @hci/dialog @hci/table @hci/viz-pane
       <section
         id="viz"
         className="flex scroll-mt-20 flex-col gap-5 px-6 py-12 md:px-0"
+        data-demo-atom="viz-panel"
       >
         <div className="flex flex-col gap-2">
           <Eyebrow>Visualization</Eyebrow>
@@ -164,8 +172,13 @@ npx shadcn@latest add @hci/button @hci/tabs @hci/dialog @hci/table @hci/viz-pane
             Charts & instrument data
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Hairline strokes; thick squares use dim fill + outline; butt caps /
-            miter joins. Color lives in the series — not the chrome around them.
+            Block `viz-panel` covers sparkline, meter, bar-chart, line-chart,
+            timeline, and heat-strip — hairline strokes; thick squares use dim
+            fill + outline. Color lives in the series.
+          </p>
+          <p className="font-mono text-xs uppercase tracking-label text-muted-foreground">
+            Coverage · {galleryUiAtoms.length} atoms · {galleryBlocks.length}{" "}
+            blocks
           </p>
         </div>
         <VizPanel />

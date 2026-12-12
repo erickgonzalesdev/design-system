@@ -50,9 +50,19 @@ function syncDir(srcDir, destDir, { rewrite = true } = {}) {
 const uiCount = syncDir(registryUi, templateUi);
 const libCount = syncDir(registryLib, templateLib);
 
-const vizSrc = join(root, "registry/default/blocks/viz-panel.tsx");
-const vizDest = join(root, "templates/hci-web/src/components/viz-panel.tsx");
-writeFileSync(vizDest, rewriteImports(readFileSync(vizSrc, "utf8")));
+const blocksDir = join(root, "registry/default/blocks");
+const templateComponents = join(root, "templates/hci-web/src/components");
+let blockCount = 0;
+if (existsSync(blocksDir)) {
+  for (const file of readdirSync(blocksDir)) {
+    if (!file.endsWith(".tsx") && !file.endsWith(".ts")) continue;
+    writeFileSync(
+      join(templateComponents, file),
+      rewriteImports(readFileSync(join(blocksDir, file), "utf8")),
+    );
+    blockCount += 1;
+  }
+}
 
 // Template globals: same theme, scan only this app.
 const globalsBody = readFileSync(registryGlobals, "utf8")
@@ -63,5 +73,5 @@ const globalsBody = readFileSync(registryGlobals, "utf8")
 writeFileSync(templateGlobals, globalsBody);
 
 console.log(
-  `Synced template UI: ${uiCount} atoms, ${libCount} lib files, viz-panel, globals.css`,
+  `Synced template UI: ${uiCount} atoms, ${libCount} lib files, ${blockCount} blocks, globals.css`,
 );
