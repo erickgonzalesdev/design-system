@@ -13,5 +13,7 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "design-system"
     }
-  ]
+  ],
+  // Required for Workers Builds PR previews (`npx wrangler preview`).
+  "previews": {}
 }
