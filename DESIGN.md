@@ -28,7 +28,7 @@ Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Second
 - **Nav** — text links; no colored square markers
 - **Section breaks** — plain hairlines or whitespace; no colored end caps
 - **CTAs** — white primary, outline/ghost secondary; no trailing `›` decoration
-- **Data accents** (charts only) — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, red `#FF3B30`, white `#FFFFFF`. Intensity / heat ramps use green → amber → red.
+- **Data accents** (charts only) — Plasticity board lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, magenta `#F365FF`, plus instrument red `#FF3B30`. Warning orange `#FF7121` stays in status. Intensity / heat ramps use green → amber → red.
 
 ## Colors
 
@@ -61,7 +61,7 @@ Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Second
 
 ### Data
 
-Chart series use a balanced set readable on black: lime / cyan / amber / red / white. Prefer **fine series strokes** (`0.85px` via `chartStrokeProps`) and small square marks — colored polylines sit just under chrome hairlines. **Every thick filled mark** (bars, meters, heat cells, plot squares, legend/timeline swatches) uses **dim series fill (~40%) + full-chroma 1px outline** — never a solid neon slab. Only thin polylines stay solid stroke. Intensity scales (heat strips, level ramps) should be sequential green → amber → red — do not use the full categorical set as a heat map. Do not reuse series colors as marketing chrome.
+Chart series use Plasticity hues readable on black: lime / cyan / amber / red / magenta (`--chart-1`…`--chart-5`). Prefer **fine series strokes** (`0.85px` via `chartStrokeProps`) and small square marks — colored polylines sit just under chrome hairlines. **Every thick filled mark** (bars, meters, heat cells, plot squares, legend/timeline swatches) uses **dim series fill (~40%) + full-chroma 1px outline** — never a solid neon slab. Only thin polylines stay solid stroke. Intensity scales (heat strips, level ramps) should be sequential green → amber → red — do not use the full categorical set as a heat map. Do not reuse series colors as marketing chrome.
 
 ```yaml
 colors:
@@ -84,7 +84,7 @@ colors:
   data-2: "#3FD2FB"
   data-3: "#FFB801"
   data-4: "#FF3B30"
-  data-5: "#FFFFFF"
+  data-5: "#F365FF"
   data-6: "#FFFFFF"
 ```
 

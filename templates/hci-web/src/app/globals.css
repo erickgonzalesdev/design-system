@@ -76,12 +76,12 @@
   --border: #3d4650;
   --input: #3d4650;
   --ring: #ffffff;
-  /* Data series — lime / cyan / amber / red / white (readable on black) */
+  /* Data series — Plasticity lime / cyan / amber + red + magenta */
   --chart-1: #68ff21;
   --chart-2: #3fd2fb;
   --chart-3: #ffb801;
   --chart-4: #ff3b30;
-  --chart-5: #ffffff;
+  --chart-5: #f365ff;
   --sidebar: #000000;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;

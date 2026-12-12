@@ -27,13 +27,14 @@ export const colorGroups: {
     ],
   },
   {
-    title: "Data",
+    title: "Data · Plasticity",
     entries: [
-      ["chart-1", "#68FF21"],
-      ["chart-2", "#3FD2FB"],
-      ["chart-3", "#FFB801"],
-      ["chart-4", "#FF3B30"],
-      ["chart-5", "#FFFFFF"],
+      ["chart-1 · lime", "#68FF21"],
+      ["chart-2 · cyan", "#3FD2FB"],
+      ["chart-3 · amber", "#FFB801"],
+      ["chart-4 · red", "#FF3B30"],
+      ["chart-5 · magenta", "#F365FF"],
+      ["data-6 · white", "#FFFFFF"],
     ],
   },
 ];
@@ -41,6 +42,7 @@ export const colorGroups: {
 export const galleryNav = [
   { href: "#install", label: "Install" },
   { href: "#tokens", label: "Tokens" },
+  { href: "#fonts", label: "Fonts" },
   { href: "#chrome", label: "Controls" },
   { href: "#viz", label: "Viz" },
   { href: "#surfaces", label: "App" },
@@ -51,12 +53,13 @@ export const galleryRules = [
   "Backgrounds stay #000000 — no gray fills",
   "Border-radius is always 0",
   "No decorative gradients",
-  "Geist sans + Geist Mono; Instrument Serif almost never",
+  "Geist sans + Geist Mono by default; gallery can preview other monos",
   "Prefer type and whitespace over boxes, icons, and accent markers",
   "Chart marks are squares — never circles",
   "Thick filled marks: dim fill + full outline",
-  "White primary CTAs; color reserved for data and status",
+  "White primary CTAs; Plasticity hues reserved for data and status",
   "Interactive atoms use Base UI (coss-aligned) — no pills",
+  "Every new registry atom/block must appear on /gallery",
 ] as const;
 
 export const appSurfaces = [
