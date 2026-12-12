@@ -60,15 +60,13 @@ npx wrangler deploy
 
 #### Git-connected Worker (dashboard)
 
-Because this repo is an npm **workspace**, Wrangler must run against this app — not the monorepo root:
-
 | Setting | Value |
 | --- | --- |
-| **Root directory** | `templates/hci-web` |
-| **Build command** | `node ../../scripts/build-registry.mjs && node scripts/sync-registry.mjs && npx opennextjs-cloudflare build` |
+| **Root directory** | `/` (repo root) |
+| **Build command** | `npm run build` |
 | **Deploy command** | `npx wrangler deploy` |
 
-Full notes: [`CLOUDFLARE.md`](../../CLOUDFLARE.md).
+Monorepo `npm run build` ends with OpenNext (`build:cf`), so `.open-next/worker.js` exists before Wrangler runs. Full notes: [`CLOUDFLARE.md`](../../CLOUDFLARE.md).
 
 `wrangler.jsonc` names the Worker `hci-design-system`. Set `NEXT_PUBLIC_SITE_URL` to the public hostname so install snippets resolve correctly.
 
