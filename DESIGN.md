@@ -20,6 +20,17 @@ Primary voltage is amber signal (`{colors.primary}` `#FFB000`), not a soft brand
 - Uppercase wide-tracked labels for instrument chrome; mono for data
 - Same tokens expressible as shadcn CSS variables (`--background`, `--primary`, …) and as `@hci/*` consumers
 
+### Marketing chrome (Plasticity-inspired)
+
+Borrow structure from [Plasticity](https://www.plasticity.xyz/) — not their lime/cyan/magenta accents:
+
+- **Swatch tabs** — tiny solid color square before mono uppercase nav / section labels
+- **Tag boxes** — 1px outline mono tags (“THE CASE FOR…”) with a leading swatch
+- **Page frame** — centered column with vertical hairline side rules
+- **Section rules** — horizontal hairlines capped with small colored end squares
+- **Headline weight** — large display at weight 400, not heavy marketing bold
+- Keep HCI amber instrument hues only (white / orange / amber / red / yellow / ink)
+
 ## Colors
 
 ### Brand & Accent

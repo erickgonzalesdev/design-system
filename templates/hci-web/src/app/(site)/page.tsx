@@ -2,11 +2,37 @@ import Link from "next/link";
 import { getSessionUser } from "@/lib/auth";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+import {
+  ColorSwatch,
+  PageFrame,
+  SectionRule,
+  SquareBullet,
+  TagBox,
+} from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 import { SiteFooter } from "./_components/site-footer";
 import { SiteHeader } from "./_components/site-header";
+
+const features = [
+  {
+    title: "Marketing / product",
+    body: "Public landing and content pages that stay on HCI chrome — hairline borders, amber signal, dense mono labels.",
+    href: "/",
+    tone: "amber",
+  },
+  {
+    title: "Design gallery",
+    body: "Live visual demo of tokens, chrome, viz, and app surfaces — the design system representing itself.",
+    href: "/gallery",
+    tone: "orange",
+  },
+  {
+    title: "Ops console",
+    body: "Optional dense console surfaces (sessions, metrics) when you need instrument-panel UI.",
+    href: "/console",
+    tone: "red",
+  },
+] as const;
 
 export default async function LandingPage() {
   const user = await getSessionUser();
@@ -15,94 +41,130 @@ export default async function LandingPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader signedIn={Boolean(user)} />
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-16 px-4 py-16 md:py-24">
-        <section className="flex flex-col gap-6">
-          <Label variant="signal">HCI web template</Label>
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-            Build product sites and signed-in apps on one design system.
-          </h1>
-          <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
-            Next.js · Supabase · Vercel · shadcn — with HCI tokens: pure black,
-            radius 0, Geist, amber signal. Use the public site for the web app,
-            then drop into the authenticated workspace when users sign in.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="signal">radius 0</Badge>
-            <Badge variant="outline">#000 canvas</Badge>
-            <Badge variant="outline">Supabase auth</Badge>
-            <Badge variant="primary">shadcn registry</Badge>
-          </div>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {user ? (
+      <main className="flex-1">
+        <PageFrame>
+          <section className="flex flex-col items-center gap-6 px-6 py-20 text-center md:px-12 md:py-28">
+            <TagBox tone="amber">HCI web template</TagBox>
+            <h1 className="max-w-3xl text-4xl font-normal tracking-tight text-foreground md:text-6xl md:leading-tight">
+              Powerful product sites and signed-in apps, no soft chrome
+            </h1>
+            <p className="max-w-xl text-sm text-muted-foreground md:text-base">
+              Next.js · Supabase · Cloudflare · shadcn — pure black, radius 0,
+              Geist, amber signal. Public site for the product; authenticated
+              workspace when users sign in.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              {user ? (
+                <Link
+                  href="/workspace"
+                  className={cn(
+                    buttonVariants({ variant: "primary" }),
+                    "gap-2",
+                  )}
+                >
+                  Open workspace <span aria-hidden>›</span>
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className={cn(
+                      buttonVariants({ variant: "primary" }),
+                      "gap-2",
+                    )}
+                  >
+                    Sign in <span aria-hidden>›</span>
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className={cn(
+                      buttonVariants({ variant: "secondary" }),
+                      "gap-2",
+                    )}
+                  >
+                    Create account <span aria-hidden>›</span>
+                  </Link>
+                </>
+              )}
               <Link
-                href="/workspace"
-                className={cn(buttonVariants({ variant: "primary" }))}
+                href="/gallery"
+                className={cn(buttonVariants({ variant: "secondary" }), "gap-2")}
               >
-                Open workspace
+                Open gallery <span aria-hidden>›</span>
               </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className={cn(buttonVariants({ variant: "primary" }))}
-                >
-                  Sign in
-                </Link>
-                <Link
-                  href="/signup"
-                  className={cn(buttonVariants({ variant: "secondary" }))}
-                >
-                  Create account
-                </Link>
-              </>
-            )}
-            <Link
-              href="/gallery"
-              className={cn(buttonVariants({ variant: "secondary" }))}
-            >
-              Open gallery
-            </Link>
-            <Link
-              href="/console"
-              className={cn(buttonVariants({ variant: "ghost" }))}
-            >
-              Instrument console
-            </Link>
-          </div>
-        </section>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2 pt-2">
+              <Badge variant="outline">radius 0</Badge>
+              <Badge variant="outline">#000 canvas</Badge>
+              <Badge variant="outline">Supabase auth</Badge>
+              <Badge variant="primary">shadcn registry</Badge>
+            </div>
+          </section>
 
-        <Separator />
+          <SectionRule tone="orange" />
 
-        <section id="surfaces" className="scroll-mt-20 grid gap-4 md:grid-cols-3">
-          {[
-            {
-              title: "Marketing / product",
-              body: "Public landing and content pages that stay on HCI chrome — borders, signal color, dense type.",
-              href: "/",
-            },
-            {
-              title: "Design gallery",
-              body: "Live visual demo of tokens, chrome, viz, and app surfaces — the design system representing itself.",
-              href: "/gallery",
-            },
-            {
-              title: "Ops console",
-              body: "Optional dense console surfaces (sessions, metrics) when you need instrument-panel UI.",
-              href: "/console",
-            },
-          ].map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="flex flex-col gap-2 border border-border p-4 transition-colors hover:border-muted-foreground"
-            >
-              <h2 className="text-sm font-semibold uppercase tracking-label text-foreground">
-                {item.title}
+          <section
+            id="surfaces"
+            className="scroll-mt-20 flex flex-col gap-8 px-6 py-14 md:px-12"
+          >
+            <div className="flex flex-col items-start gap-3">
+              <TagBox tone="orange">The case for HCI</TagBox>
+              <h2 className="max-w-2xl text-left text-3xl font-normal tracking-tight text-foreground md:text-4xl">
+                One design system for marketing, product, and ops
               </h2>
-              <p className="text-xs text-muted-foreground">{item.body}</p>
-            </Link>
-          ))}
-        </section>
+              <p className="max-w-2xl text-left text-sm text-muted-foreground">
+                Plasticity-inspired wayfinding chrome — swatch tabs, boxed mono
+                tags, hairline frame — on the HCI amber instrument palette.
+              </p>
+            </div>
+
+            <div className="grid gap-0 border border-border md:grid-cols-3">
+              {features.map((item, i) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className={cn(
+                    "flex flex-col gap-3 p-5 transition-colors hover:border-muted-foreground",
+                    i > 0 && "border-t border-border md:border-t-0 md:border-l",
+                  )}
+                >
+                  <div className="flex items-center gap-2">
+                    <ColorSwatch tone={item.tone} />
+                    <h3 className="text-sm font-medium uppercase tracking-label text-foreground">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-left text-xs text-muted-foreground">
+                    {item.body}
+                  </p>
+                  <span
+                    className={cn(
+                      buttonVariants({ variant: "ghost", size: "sm" }),
+                      "mt-auto w-fit gap-1",
+                    )}
+                  >
+                    Open <span aria-hidden>›</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {(
+                [
+                  ["Pure black canvas — no gray fills", "white"],
+                  ["Radius 0 geometry everywhere", "orange"],
+                  ["Amber signal primary, not soft brand blue", "amber"],
+                  ["Hairline rules with colored end markers", "red"],
+                ] as const
+              ).map(([item, tone]) => (
+                <SquareBullet key={item} tone={tone}>
+                  {item}
+                </SquareBullet>
+              ))}
+            </ul>
+          </section>
+        </PageFrame>
       </main>
 
       <SiteFooter />

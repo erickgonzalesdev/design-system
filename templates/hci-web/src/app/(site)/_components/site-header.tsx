@@ -1,57 +1,65 @@
 import Link from "next/link";
-import { Activity } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { ColorSwatch } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
+
+const links = [
+  { href: "/gallery", label: "Gallery", tone: "amber" },
+  { href: "/#surfaces", label: "Surfaces", tone: "orange" },
+] as const;
 
 export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between gap-4 border-x border-border px-4">
         <Link href="/" className="flex items-center gap-2">
-          <Activity className="size-4 text-primary" aria-hidden />
+          <ColorSwatch tone="amber" className="size-3" />
           <span className="text-xs font-semibold uppercase tracking-brand text-primary">
             HCI
           </span>
-          <Separator orientation="vertical" className="h-4" />
           <span className="font-mono text-xs uppercase tracking-label text-muted-foreground">
             Web
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1" aria-label="Site">
-          <Link
-            href="/gallery"
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-          >
-            Gallery
-          </Link>
-          <Link
-            href="/#surfaces"
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-          >
-            Surfaces
-          </Link>
+        <nav className="flex items-center gap-0" aria-label="Site">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex items-center gap-2 border border-transparent px-3 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+            >
+              <ColorSwatch tone={item.tone} />
+              {item.label}
+            </Link>
+          ))}
           {signedIn ? (
             <Link
               href="/workspace"
-              className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
+              className={cn(
+                buttonVariants({ variant: "primary", size: "sm" }),
+                "ml-1 gap-1",
+              )}
             >
-              Workspace
+              Workspace <span aria-hidden>›</span>
             </Link>
           ) : (
             <>
               <Link
                 href="/login"
-                className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+                className="inline-flex items-center gap-2 border border-transparent px-3 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:border-border hover:text-foreground"
               >
+                <ColorSwatch tone="white" />
                 Sign in
               </Link>
               <Link
                 href="/signup"
-                className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
+                className={cn(
+                  buttonVariants({ variant: "primary", size: "sm" }),
+                  "ml-1 gap-1",
+                )}
               >
-                Get started
+                Get started <span aria-hidden>›</span>
               </Link>
             </>
           )}

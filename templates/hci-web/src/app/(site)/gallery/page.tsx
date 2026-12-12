@@ -25,7 +25,7 @@ export default async function GalleryPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader signedIn={Boolean(user)} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 md:py-14">
+      <main className="flex-1 py-0">
         <DesignGallery registryBase={registryBase} />
       </main>
       <SiteFooter />

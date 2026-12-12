@@ -4,22 +4,30 @@ import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { VizPanel } from "@/components/viz-panel";
+import {
+  ColorSwatch,
+  PageFrame,
+  SectionRule,
+  SquareBullet,
+  SwatchTab,
+  TagBox,
+  type InstrumentTone,
+} from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 
-const colorGroups = [
+const colorGroups: {
+  title: string;
+  tone: InstrumentTone;
+  entries: readonly (readonly [string, string])[];
+}[] = [
   {
     title: "Surfaces",
+    tone: "white",
     entries: [
       ["background", "#000000"],
       ["card", "#000000"],
@@ -29,6 +37,7 @@ const colorGroups = [
   },
   {
     title: "Ink",
+    tone: "ink",
     entries: [
       ["foreground", "#E6E9ED"],
       ["body", "#B0B8C1"],
@@ -37,6 +46,7 @@ const colorGroups = [
   },
   {
     title: "Signal",
+    tone: "amber",
     entries: [
       ["primary", "#FFB000"],
       ["primary-strong", "#FF6A00"],
@@ -48,6 +58,7 @@ const colorGroups = [
   },
   {
     title: "Data",
+    tone: "orange",
     entries: [
       ["chart-1", "#FFFFFF"],
       ["chart-2", "#FF6A00"],
@@ -56,15 +67,15 @@ const colorGroups = [
       ["chart-5", "#FFD600"],
     ],
   },
-] as const;
+];
 
 const nav = [
-  { href: "#install", label: "Install" },
-  { href: "#tokens", label: "Tokens" },
-  { href: "#chrome", label: "Chrome" },
-  { href: "#viz", label: "Viz" },
-  { href: "#surfaces", label: "App" },
-  { href: "#rules", label: "Rules" },
+  { href: "#install", label: "Install", tone: "white" },
+  { href: "#tokens", label: "Tokens", tone: "orange" },
+  { href: "#chrome", label: "Chrome", tone: "amber" },
+  { href: "#viz", label: "Viz", tone: "red" },
+  { href: "#surfaces", label: "App", tone: "yellow" },
+  { href: "#rules", label: "Rules", tone: "ink" },
 ] as const;
 
 export function DesignGallery({ registryBase }: { registryBase: string }) {
@@ -76,13 +87,13 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
   const [captures, setCaptures] = useState(0);
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-wrap gap-1 border border-border p-1">
+    <PageFrame className="flex flex-col">
+      <div className="flex flex-wrap border-b border-border">
         {nav.map((item) => (
-          <Button
+          <SwatchTab
             key={item.href}
-            size="sm"
-            variant={active === item.href ? "primary" : "ghost"}
+            tone={item.tone}
+            active={active === item.href}
             onClick={() => {
               setActive(item.href);
               document
@@ -91,44 +102,73 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
             }}
           >
             {item.label}
-          </Button>
+          </SwatchTab>
         ))}
       </div>
 
-      <section className="flex flex-col gap-3">
-        <Label variant="signal">Live visual demo</Label>
-        <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+      <section className="flex flex-col items-center gap-6 px-6 py-16 text-center md:px-12 md:py-24">
+        <TagBox tone="amber">Live visual demo</TagBox>
+        <h1 className="max-w-3xl text-4xl font-normal tracking-tight text-foreground md:text-5xl md:leading-tight">
           HCI design system on Next.js
         </h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">
-          This page is the template itself — same Next.js app, same atoms,
-          same viz — hosted on Cloudflare so registry and UI changes show up
-          live. Pure black, radius 0, Geist, amber signal.
+        <p className="max-w-xl text-sm text-muted-foreground md:text-base">
+          The template representing itself — same atoms, same viz, hosted on
+          Cloudflare. Pure black, radius 0, Geist, amber signal. Chrome
+          language inspired by Plasticity: swatch tabs, tag boxes, hairline
+          frame.
         </p>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Badge variant="signal">radius 0</Badge>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Link
+            href="#viz"
+            className={cn(buttonVariants({ variant: "primary" }), "gap-2")}
+          >
+            Open viz
+            <span aria-hidden>›</span>
+          </Link>
+          <Link
+            href="#install"
+            className={cn(buttonVariants({ variant: "secondary" }), "gap-2")}
+          >
+            Install registry
+            <span aria-hidden>›</span>
+          </Link>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2 pt-2">
+          <Badge variant="outline">radius 0</Badge>
           <Badge variant="outline">Next.js</Badge>
           <Badge variant="outline">Cloudflare</Badge>
           <Badge variant="primary">#FFB000</Badge>
         </div>
       </section>
 
-      <section id="install" className="flex scroll-mt-20 flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">00 · Install</Label>
-          <h2 className="text-lg font-semibold">Hosted shadcn registry</h2>
-          <p className="text-xs text-muted-foreground">
+      <SectionRule tone="orange" />
+
+      <section
+        id="install"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="white">00 · Install</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Hosted shadcn registry
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
             This deployment also serves `/r/*.json` for `npx shadcn add`.
           </p>
         </div>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-xs uppercase tracking-label">
-              components.json
-            </CardTitle>
-            <CardDescription>Registry namespace for this host</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+        <div className="border border-border">
+          <div
+            className="border-b border-border bg-primary px-4 py-2 font-mono text-xs font-medium uppercase tracking-label text-primary-foreground"
+            aria-hidden
+          >
+            Components.json
+          </div>
+          <div className="px-4 pt-3">
+            <p className="font-mono text-xs uppercase tracking-button text-muted-foreground">
+              Registry namespace for this host
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 p-4">
             <pre className="overflow-x-auto border border-border p-3 font-mono text-xs text-foreground">
 {`{
   "registries": {
@@ -143,28 +183,46 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
             <p className="font-mono text-xs uppercase tracking-button text-muted-foreground">
               Catalog → {origin}/r/registry.json
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </section>
 
-      <section id="tokens" className="flex scroll-mt-20 flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">01 · Tokens</Label>
-          <h2 className="text-lg font-semibold">Semantic palette</h2>
+      <SectionRule tone="amber" />
+
+      <section
+        id="tokens"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="orange">01 · Tokens</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Semantic palette
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Amber instrument board only — white, orange, amber, red, yellow.
+            No green, teal, or magenta.
+          </p>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
-          {colorGroups.map((group) => (
-            <Card key={group.title}>
-              <CardHeader>
-                <CardTitle className="text-xs uppercase tracking-label">
+        <div className="grid gap-0 border border-border md:grid-cols-2 lg:grid-cols-4">
+          {colorGroups.map((group, i) => (
+            <div
+              key={group.title}
+              className={cn(
+                "flex flex-col border-border",
+                i > 0 && "border-t md:border-t-0 md:border-l",
+              )}
+            >
+              <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+                <ColorSwatch tone={group.tone} />
+                <span className="font-mono text-xs uppercase tracking-label text-foreground">
                   {group.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2">
+                </span>
+              </div>
+              <div className="flex flex-col gap-2 p-4">
                 {group.entries.map(([name, value]) => (
                   <div key={name} className="flex items-center gap-3">
                     <span
-                      className="size-7 shrink-0 border border-border"
+                      className="size-6 shrink-0 border border-border"
                       style={{ background: value }}
                       aria-hidden
                     />
@@ -178,25 +236,33 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
                     </div>
                   </div>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
-      <section id="chrome" className="flex scroll-mt-20 flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">02 · Chrome</Label>
-          <h2 className="text-lg font-semibold">Registry atoms</h2>
+      <SectionRule tone="red" />
+
+      <section
+        id="chrome"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="amber">02 · Chrome</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Registry atoms
+          </h2>
         </div>
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xs uppercase tracking-label">
+        <div className="grid gap-0 border border-border lg:grid-cols-2">
+          <div className="border-b border-border lg:border-b-0 lg:border-r">
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+              <ColorSwatch tone="amber" />
+              <span className="font-mono text-xs uppercase tracking-label text-foreground">
                 Buttons
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2 p-4">
               <Button size="sm">Default</Button>
               <Button size="sm" variant="primary">
                 Primary
@@ -210,15 +276,16 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
               <Button size="sm" variant="primary" disabled>
                 Disabled
               </Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xs uppercase tracking-label">
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+              <ColorSwatch tone="orange" />
+              <span className="font-mono text-xs uppercase tracking-label text-foreground">
                 Field
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
+              </span>
+            </div>
+            <div className="flex flex-col gap-3 p-4">
               <div className="flex flex-col gap-1">
                 <Label htmlFor="gallery-channel">Channel</Label>
                 <Input id="gallery-channel" defaultValue="CH-A · -12.4 dB" />
@@ -229,15 +296,18 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
                 <Badge variant="warning">Warn</Badge>
                 <Badge variant="destructive">Fault</Badge>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-xs uppercase tracking-label">
+          <div className="flex items-center gap-2 border-b border-border px-4 py-2">
+            <ColorSwatch tone="yellow" />
+            <span className="font-mono text-xs uppercase tracking-label text-foreground">
               Demo strip
-            </CardTitle>
+            </span>
+          </div>
+          <CardHeader>
             <CardDescription>
               Interactive workstation strip — arm / mode / capture
             </CardDescription>
@@ -284,92 +354,122 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
         </Card>
       </section>
 
-      <section id="viz" className="flex scroll-mt-20 flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">03 · Visualization</Label>
-          <h2 className="text-lg font-semibold">Charts & instrument data</h2>
-          <p className="text-xs text-muted-foreground">
+      <SectionRule tone="yellow" />
+
+      <section
+        id="viz"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="red">03 · Visualization</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Charts & instrument data
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
             Hairline series strokes, small square marks, butt caps / miter
-            joins — white / orange / amber / red / yellow via `--chart-*`
-            (no green, teal, or magenta).
+            joins — white / orange / amber / red / yellow via `--chart-*`.
           </p>
         </div>
         <VizPanel />
       </section>
 
-      <section id="surfaces" className="flex scroll-mt-20 flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">04 · App surfaces</Label>
-          <h2 className="text-lg font-semibold">Same Next.js template</h2>
-          <p className="text-xs text-muted-foreground">
+      <SectionRule tone="white" />
+
+      <section
+        id="surfaces"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="yellow">04 · App surfaces</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Same Next.js template
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
             Jump into the product routes this live demo is built from.
           </p>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
-          {[
-            {
-              title: "Marketing / product",
-              href: "/",
-              body: "Public landing on HCI chrome.",
-            },
-            {
-              title: "Workspace",
-              href: "/workspace",
-              body: "Signed-in product home (sample auth available).",
-            },
-            {
-              title: "Console",
-              href: "/console",
-              body: "Dense ops panel with the same viz atoms.",
-            },
-          ].map((item) => (
+        <div className="grid gap-0 border border-border md:grid-cols-3">
+          {(
+            [
+              {
+                title: "Marketing / product",
+                href: "/",
+                body: "Public landing on HCI chrome.",
+                tone: "amber",
+              },
+              {
+                title: "Workspace",
+                href: "/workspace",
+                body: "Signed-in product home (sample auth available).",
+                tone: "orange",
+              },
+              {
+                title: "Console",
+                href: "/console",
+                body: "Dense ops panel with the same viz atoms.",
+                tone: "red",
+              },
+            ] as const
+          ).map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex flex-col gap-2 border border-border p-4 transition-colors hover:border-muted-foreground"
+              className={cn(
+                "flex flex-col gap-3 p-5 transition-colors hover:border-muted-foreground",
+                i > 0 && "border-t border-border md:border-t-0 md:border-l",
+              )}
             >
-              <h3 className="text-sm font-semibold uppercase tracking-label text-foreground">
-                {item.title}
-              </h3>
+              <div className="flex items-center gap-2">
+                <ColorSwatch tone={item.tone} />
+                <h3 className="text-sm font-medium uppercase tracking-label text-foreground">
+                  {item.title}
+                </h3>
+              </div>
               <p className="text-xs text-muted-foreground">{item.body}</p>
               <span
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "sm" }),
-                  "mt-auto w-fit",
+                  "mt-auto w-fit gap-1",
                 )}
               >
-                Open
+                Open <span aria-hidden>›</span>
               </span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section id="rules" className="flex scroll-mt-20 flex-col gap-4 pb-8">
-        <div className="flex flex-col gap-1">
-          <Label variant="signal">05 · Rules</Label>
-          <h2 className="text-lg font-semibold">Non-negotiables</h2>
+      <SectionRule tone="ink" />
+
+      <section
+        id="rules"
+        className="flex scroll-mt-20 flex-col gap-6 px-6 py-12 pb-16 md:px-12"
+      >
+        <div className="flex flex-col items-start gap-3">
+          <TagBox tone="ink">05 · Rules</TagBox>
+          <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+            Non-negotiables
+          </h2>
         </div>
-        <Card>
-          <CardContent className="grid gap-3 pt-4 sm:grid-cols-2">
-            {[
-              "Backgrounds stay #000000 — no gray fills",
-              "Border-radius is always 0",
-              "No decorative gradients",
-              "Geist sans + Geist Mono; Instrument Serif almost never",
-              "Separate regions with borders and amber signal",
-              "Chart marks are squares — never circles",
-            ].map((rule) => (
-              <div
-                key={rule}
-                className="border border-border px-3 py-2 font-mono text-xs uppercase tracking-button text-muted-foreground"
-              >
-                {rule}
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+        <ul className="grid gap-3 border border-border p-4 sm:grid-cols-2">
+          {(
+            [
+              ["Backgrounds stay #000000 — no gray fills", "white"],
+              ["Border-radius is always 0", "orange"],
+              ["No decorative gradients", "amber"],
+              ["Geist sans + Geist Mono; Instrument Serif almost never", "red"],
+              ["Separate regions with hairlines + amber signal", "yellow"],
+              ["Chart marks are squares — never circles", "ink"],
+              ["No green / teal / magenta in data series", "white"],
+              ["Swatch tabs + tag boxes for wayfinding chrome", "amber"],
+            ] as const
+          ).map(([rule, tone]) => (
+            <SquareBullet key={rule} tone={tone}>
+              {rule}
+            </SquareBullet>
+          ))}
+        </ul>
       </section>
-    </div>
+    </PageFrame>
   );
 }
