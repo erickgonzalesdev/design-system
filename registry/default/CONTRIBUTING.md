@@ -40,5 +40,5 @@ Location: `registry/default/blocks/` — multi-file or interactive compositions 
 ```bash
 npm run lint
 npm run registry
-npm run --workspace @hci/demo typecheck
+npm run typecheck
 ```

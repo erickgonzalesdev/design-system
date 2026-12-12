@@ -1,47 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Quiet instrument markers — use sparingly.
- * Prefer type + whitespace over colored swatches / boxed tags.
- */
-export const instrumentTones = [
-  "lime",
-  "cyan",
-  "amber",
-  "red",
-  "white",
-] as const;
-
-export type InstrumentTone = (typeof instrumentTones)[number];
-
-const toneInk: Record<InstrumentTone, string> = {
-  lime: "text-chart-1",
-  cyan: "text-chart-2",
-  amber: "text-chart-3",
-  red: "text-chart-4",
-  white: "text-chart-5",
-};
-
-/** Data/sample square — dim fill + full outline (never solid neon). */
-export function ColorSwatch({
-  tone,
-  className,
-  ...props
-}: React.ComponentProps<"span"> & { tone: InstrumentTone }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "inline-block size-2.5 shrink-0 border border-current bg-current/40",
-        toneInk[tone],
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
 /** Quiet mono eyebrow — no box, no swatch. */
 export function Eyebrow({
   className,
@@ -131,38 +90,5 @@ export function TextItem({
     >
       {children}
     </li>
-  );
-}
-
-/** @deprecated Prefer Eyebrow — kept as alias during cleanup. */
-export const TagBox = Eyebrow;
-
-/** @deprecated Prefer TextItem. */
-export function SquareBullet({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"li"> & { tone?: InstrumentTone }) {
-  return (
-    <TextItem className={className} {...props}>
-      {children}
-    </TextItem>
-  );
-}
-
-/** @deprecated Prefer TextNav. */
-export function SwatchTab({
-  active = false,
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"button"> & {
-  tone?: InstrumentTone;
-  active?: boolean;
-}) {
-  return (
-    <TextNav active={active} className={className} {...props}>
-      {children}
-    </TextNav>
   );
 }

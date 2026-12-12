@@ -1,7 +1,0 @@
-{{define "hci/panel"}}
-{{- $tag := .Tag -}}
-{{- if not $tag -}}{{ $tag = "section" }}{{- end -}}
-{{- $class := hciClasses "hci-panel" .Classes -}}
-{{- if .Flush -}}{{ $class = hciClasses $class "hci-panel--flush" }}{{- end -}}
-<{{ $tag }} class="{{ $class }}">{{ .Body }}</{{ $tag }}>
-{{end}}

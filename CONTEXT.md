@@ -10,20 +10,18 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.
 5. **Implement through shadcn/ui patterns**: CSS variables (`--background`, `--primary`, …), Tailwind utilities, copyable registry components (`cn` + `cva`). Interactive atoms use `@base-ui/react` (coss-aligned); keep expanding the registry toward the coss ui surface.
 6. Backgrounds are pure black (`#000000`) only. No gray fills. No gradient backgrounds. Separate regions with borders and signal color.
-7. Edit `DESIGN.md` and/or `tokens/hci.tokens.json`, then run `npm run tokens` / `npm run registry`.
+7. Edit `DESIGN.md` and/or `tokens/hci.tokens.json` + `registry/default/globals.css`, then run `npm run registry`.
 
 ## Source of truth
 
 | Artifact | Role |
 | --- | --- |
 | `DESIGN.md` | AI-readable system (prose + YAML tokens) |
-| `tokens/hci.tokens.json` | Canonical values for multi-stack generators |
+| `tokens/hci.tokens.json` | Canonical token values (reference for theme sync) |
 | `registry/default/` | shadcn-style theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
 | `templates/hci-web` | Next.js live demo + web app (site, `/gallery`, app, console) for Cloudflare |
 | `AGENTS.md` / `.oxlintrc.json` | Agent rules + `@shadcn/lint` |
-| `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
-| `qt/` | Qt QSS + palette |
 
 ## Implementation model (shadcn)
 
@@ -50,5 +48,6 @@ Or point a namespace at the published `/r/{name}.json` URL.
 - Gradient backgrounds
 - Light theme
 - Routine use of Instrument Serif
+- Parallel multi-stack UI packages (Rails / Laravel / Go / Rust / Qt / Vite demo) — registry + `templates/hci-web` only
 
 Update this file when tokens or implementation patterns change.

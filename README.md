@@ -2,12 +2,12 @@
 
 Brutalist / Swiss instrument language for dense HCI surfaces — implemented **like [shadcn’s design systems](https://www.shadcn.io/design/vercel)**: a machine-readable **`DESIGN.md`**, shadcn CSS variables, Tailwind-styled components, and an installable **registry**.
 
-Practices take cues from [cosscom/ui](https://github.com/cosscom/ui) (registry + particles + AGENTS) and enforce rules with [@shadcn/lint](https://github.com/shadcn-ui/lint).
+Practices take cues from [cosscom/ui](https://github.com/cosscom/ui) (registry + particles + AGENTS, Base UI for interactive atoms) and enforce rules with [@shadcn/lint](https://github.com/shadcn-ui/lint).
 
-Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, cyan CTA + Plasticity accents. No gray fills. No decorative gradients.
+Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, white primary CTAs, saturated hues for data/status only. No gray fills. No decorative gradients.
 
 <p align="center">
-  <img src="media/demo-gallery.png" alt="HCI demo gallery — tokens, chrome, and demo strip on a pure black canvas" width="100%" />
+  <img src="media/web-gallery.png" alt="HCI live design gallery" width="100%" />
 </p>
 
 <p align="center">
@@ -20,7 +20,6 @@ Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, cyan CTA + Plas
 npm install
 npm run registry   # build public/r/*.json
 npm run lint       # @shadcn/lint via oxlint
-npm run demo       # Vite gallery → http://localhost:5173
 npm run template   # Next.js live demo → http://localhost:3000
 npm run pages      # Cloudflare preview (OpenNext) of the same Next app
 ```
@@ -31,19 +30,17 @@ npm run pages      # Cloudflare preview (OpenNext) of the same Next app
 | --- | --- |
 | [`DESIGN.md`](DESIGN.md) | AI + human source of truth (Google Labs DESIGN.md format) |
 | [`AGENTS.md`](AGENTS.md) | Agent guidelines (lint, registry, aesthetics) |
-| `tokens/hci.tokens.json` | Token values for generators / multi-stack sync |
-| `registry/default/` | Theme CSS, UI atoms (incl. charts/viz), blocks, particles |
+| `tokens/hci.tokens.json` | Token values (reference for theme sync) |
+| `registry/default/` | Theme CSS, UI atoms (forms, overlays, charts/viz), blocks, particles |
 | `registry.json` | shadcn registry catalog |
 | `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
 | [`templates/hci-web`](templates/hci-web) | **Next.js** live demo + web app template (site, `/gallery`, auth, workspace, console) for **Cloudflare** |
-| `demo/` | Vite gallery on Tailwind v4 + registry components |
 | `media/` | README screenshots |
-| `packages/*` | Optional multi-stack consumers (Rails, Laravel, Go, Rust, …) |
 | `CONTEXT.md` | Short rules for implementers |
 
 ## Live demo (Next.js on Cloudflare)
 
-[`templates/hci-web`](templates/hci-web) **is** the design system demo — not a separate framework. Browse `/gallery` for tokens, chrome, viz, and deep-links into app surfaces; deploy the same app to Cloudflare via OpenNext.
+[`templates/hci-web`](templates/hci-web) **is** the design system demo. Browse `/gallery` for tokens, chrome, viz, and deep-links into app surfaces; deploy the same app to Cloudflare via OpenNext.
 
 | Landing | Gallery | Workspace |
 | --- | --- | --- |
@@ -71,11 +68,11 @@ See **[`CLOUDFLARE.md`](CLOUDFLARE.md)**. Short version:
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
-`npm run build` runs OpenNext for the template (not only `next build`), so `templates/hci-web/.open-next/worker.js` exists for Wrangler. Details: [`CLOUDFLARE.md`](CLOUDFLARE.md).
+`npm run build` runs OpenNext for the template, so `templates/hci-web/.open-next/worker.js` exists for Wrangler. Details: [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
-Deploy is via Cloudflare Workers Builds (Git connected) — see [`CLOUDFLARE.md`](CLOUDFLARE.md). No GitHub Actions deploy workflow; that path duplicated Workers Builds and failed on Node/undici.
+Deploy is via Cloudflare Workers Builds (Git connected) — see [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
-Also Vercel-compatible (`vercel.json`) if you prefer that host for the same template.
+Also Vercel-compatible (`templates/hci-web/vercel.json`) if you prefer that host for the same template.
 
 ## Use with shadcn
 
@@ -110,12 +107,12 @@ Configured in [`.oxlintrc.json`](.oxlintrc.json): `no-raw-colors`, `no-arbitrary
 | HCI | shadcn CSS var |
 | --- | --- |
 | Canvas `#000` | `--background`, `--card` |
-| Ink `#E6E9ED` | `--foreground` |
+| Ink `#FFFFFF` | `--foreground` |
 | White CTA `#FFFFFF` | `--primary`, `--ring`, `--accent` |
 | Border `#3D4650` | `--border`, `--input` |
-| Error `#FF1744` | `--destructive` |
+| Error `#FF3B30` | `--destructive` |
 | Radius `0` | `--radius` |
 
 ## Status
 
-v0.3 — shadcn registry + lint + Next.js live demo on Cloudflare (OpenNext) + viz atoms. Multi-stack packages remain as token consumers.
+Active path: **DESIGN.md + shadcn registry + `templates/hci-web`**.

@@ -4,9 +4,7 @@
     "**/node_modules/**",
     "**/dist/**",
     "**/.next/**",
-    "**/public/r/**",
-    "packages/**",
-    "qt/**"
+    "**/public/r/**"
   ],
   "jsPlugins": ["@shadcn/lint"],
   "settings": {
@@ -73,7 +71,7 @@
       }
     },
     {
-      "files": ["demo/**", "templates/**/gallery/**"],
+      "files": ["templates/**/gallery/**"],
       "rules": {
         "shadcn/no-inline-styles": "off",
         "shadcn/no-restyle": "off"

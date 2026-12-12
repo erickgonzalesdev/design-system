@@ -407,5 +407,5 @@ Install path: copy `DESIGN.md` into the agent context, add the `@hci` registry, 
 ## Known Gaps
 
 - Advanced interactive charts (brush zoom, live streaming sockets) are left to app code on top of these atoms
-- Multi-stack (Rails, Laravel, Go, Rust) packages remain token consumers; new UI work prefers the shadcn registry path
+- Remaining coss ui surface (menu, combobox, command, sheet, sidebar, toast, calendar, …) still expanding
 - Light theme is intentionally omitted

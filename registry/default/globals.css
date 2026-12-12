@@ -1,11 +1,10 @@
-/* HCI shadcn theme — pure black, radius 0, Geist, Plasticity cyan CTA */
+/* HCI shadcn theme — pure black, radius 0, Geist */
 /* Source of truth: DESIGN.md + tokens/hci.tokens.json */
 
 @import "tailwindcss";
 
-/* Scan registry + consumers so chart/viz utilities are generated */
+/* Scan registry + template so chart/viz utilities are generated */
 @source "./**/*.{ts,tsx}";
-@source "../../demo/src/**/*.{ts,tsx}";
 @source "../../templates/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));

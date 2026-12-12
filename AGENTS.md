@@ -39,6 +39,6 @@ See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/s
 
 ## Do / don't
 
-**Do:** edit `DESIGN.md` / tokens, extend registry atoms, add particles, regenerate with `npm run tokens` + `npm run registry`.
+**Do:** edit `DESIGN.md` / `tokens/hci.tokens.json` / `registry/default/globals.css`, extend registry atoms, add particles, regenerate with `npm run registry`, keep `templates/hci-web` in sync.
 
-**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, solid neon thick fills, or a second brand accent.
+**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, solid neon thick fills, a second brand accent, or revive removed multi-stack package trees.

@@ -5,22 +5,17 @@
   "description": "HCI design system — DESIGN.md + shadcn/ui registry (pure black, radius 0, Geist)",
   "type": "module",
   "scripts": {
-    "tokens": "node scripts/generate-tokens.mjs",
     "registry": "node scripts/build-registry.mjs",
     "lint": "oxlint .",
-    "demo": "npm run registry && npm run --workspace @hci/demo dev",
-    "demo:build": "npm run registry && npm run --workspace @hci/demo build",
     "template": "npm run --workspace @hci/template-web dev",
     "template:build": "npm run --workspace @hci/template-web build",
     "pages": "npm run registry && npm run --workspace @hci/template-web sync:registry && npm run --workspace @hci/template-web preview:cf",
     "pages:build": "npm run registry && npm run --workspace @hci/template-web build:cf",
     "pages:deploy": "npm run pages:build && npx wrangler deploy",
-    "build": "npm run tokens && npm run registry && npm run --workspace @hci/demo build && npm run --workspace @hci/template-web build:cf",
-    "typecheck": "npm run --workspace @hci/demo typecheck && npm run --workspace @hci/template-web typecheck"
+    "build": "npm run registry && npm run --workspace @hci/template-web build:cf",
+    "typecheck": "npm run --workspace @hci/template-web typecheck"
   },
   "workspaces": [
-    "packages/*",
-    "demo",
     "templates/*"
   ],
   "devDependencies": {
