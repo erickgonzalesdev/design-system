@@ -9,14 +9,14 @@ const buttonVariants = cva(
       variant: {
         default:
           "border-border bg-background text-foreground hover:border-muted-foreground",
-        /* Plasticity primary CTA — solid cyan, black mono label */
+        /* Quiet primary — solid white, black mono label */
         primary:
           "border-primary bg-primary text-primary-foreground hover:bg-primary/90",
-        /* Plasticity secondary CTA — solid white, black mono label */
+        /* Secondary — hairline outline, no fill */
         secondary:
-          "border-secondary bg-secondary text-secondary-foreground hover:bg-secondary/90",
+          "border-border bg-transparent text-foreground hover:border-muted-foreground",
         ghost:
-          "border-transparent bg-transparent text-muted-foreground hover:border-border hover:text-foreground",
+          "border-transparent bg-transparent text-muted-foreground hover:text-foreground",
         destructive:
           "border-destructive bg-background text-destructive hover:bg-destructive hover:text-primary-foreground",
         outline:

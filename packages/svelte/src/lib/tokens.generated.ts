@@ -25,26 +25,26 @@ export const hciTokens = {
       "subtle": "#2A3139",
       "default": "#3D4650",
       "strong": "#6B7785",
-      "focus": "#3FD2FB"
+      "focus": "#FFFFFF"
     },
     "foreground": {
       "primary": "#FFFFFF",
       "secondary": "#A1A1A1",
       "muted": "#A1A1A1",
       "inverse": "#000000",
-      "accent": "#3FD2FB"
+      "accent": "#FFFFFF"
     },
     "accent": {
-      "default": "#3FD2FB",
-      "strong": "#68FF21",
-      "soft": "#0A2A33",
+      "default": "#FFFFFF",
+      "strong": "#FFFFFF",
+      "soft": "#1A1A1A",
       "on": "#000000"
     },
     "status": {
       "success": "#68FF21",
       "warning": "#FF7121",
       "error": "#FF1744",
-      "info": "#3FD2FB"
+      "info": "#A1A1A1"
     },
     "data": {
       "1": "#68FF21",
@@ -149,20 +149,20 @@ export const hciCssVars: Record<string, string> = {
   "--hci-color-border-subtle": "#2A3139",
   "--hci-color-border-default": "#3D4650",
   "--hci-color-border-strong": "#6B7785",
-  "--hci-color-border-focus": "#3FD2FB",
+  "--hci-color-border-focus": "#FFFFFF",
   "--hci-color-foreground-primary": "#FFFFFF",
   "--hci-color-foreground-secondary": "#A1A1A1",
   "--hci-color-foreground-muted": "#A1A1A1",
   "--hci-color-foreground-inverse": "#000000",
-  "--hci-color-foreground-accent": "#3FD2FB",
-  "--hci-color-accent-default": "#3FD2FB",
-  "--hci-color-accent-strong": "#68FF21",
-  "--hci-color-accent-soft": "#0A2A33",
+  "--hci-color-foreground-accent": "#FFFFFF",
+  "--hci-color-accent-default": "#FFFFFF",
+  "--hci-color-accent-strong": "#FFFFFF",
+  "--hci-color-accent-soft": "#1A1A1A",
   "--hci-color-accent-on": "#000000",
   "--hci-color-status-success": "#68FF21",
   "--hci-color-status-warning": "#FF7121",
   "--hci-color-status-error": "#FF1744",
-  "--hci-color-status-info": "#3FD2FB",
+  "--hci-color-status-info": "#A1A1A1",
   "--hci-color-data-1": "#68FF21",
   "--hci-color-data-2": "#3FD2FB",
   "--hci-color-data-3": "#FFB801",

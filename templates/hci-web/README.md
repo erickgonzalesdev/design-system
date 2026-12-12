@@ -103,7 +103,7 @@ public/r/                       # synced registry (build-time)
 ## Design rules
 
 - Pure black canvas, `--radius: 0`
-- Cyan `#3FD2FB` primary CTA (Plasticity-matched)
+- White `#FFFFFF` primary CTA; minimal text-first chrome
 - Geist + Geist Mono
 - No gray fills, no decorative gradients
 - Chart marks are squares (never circles)

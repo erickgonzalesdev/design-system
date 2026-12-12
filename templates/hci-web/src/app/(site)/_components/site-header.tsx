@@ -1,20 +1,18 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { ColorSwatch } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/gallery", label: "Gallery", tone: "lime" },
-  { href: "/#surfaces", label: "Surfaces", tone: "magenta" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/#surfaces", label: "Surfaces" },
 ] as const;
 
 export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between gap-4 border-x border-border px-4">
-        <Link href="/" className="flex items-center gap-2">
-          <ColorSwatch tone="cyan" className="size-3" />
-          <span className="text-xs font-semibold uppercase tracking-brand text-foreground">
+      <div className="mx-auto flex h-12 w-full max-w-3xl items-center justify-between gap-6 px-6">
+        <Link href="/" className="flex items-baseline gap-2">
+          <span className="text-sm font-medium tracking-tight text-foreground">
             HCI
           </span>
           <span className="font-mono text-xs uppercase tracking-label text-muted-foreground">
@@ -22,14 +20,13 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-0" aria-label="Site">
+        <nav className="flex items-center gap-1" aria-label="Site">
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex items-center gap-2 border border-transparent px-3 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+              className="px-2 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ColorSwatch tone={item.tone} />
               {item.label}
             </Link>
           ))}
@@ -38,28 +35,27 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
               href="/workspace"
               className={cn(
                 buttonVariants({ variant: "primary", size: "sm" }),
-                "ml-1 gap-1",
+                "ml-2",
               )}
             >
-              Workspace <span aria-hidden>›</span>
+              Workspace
             </Link>
           ) : (
             <>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 border border-transparent px-3 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+                className="px-2 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors hover:text-foreground"
               >
-                <ColorSwatch tone="white" />
                 Sign in
               </Link>
               <Link
                 href="/signup"
                 className={cn(
                   buttonVariants({ variant: "primary", size: "sm" }),
-                  "ml-1 gap-1",
+                  "ml-2",
                 )}
               >
-                Get started <span aria-hidden>›</span>
+                Get started
               </Link>
             </>
           )}

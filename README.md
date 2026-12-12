@@ -111,7 +111,7 @@ Configured in [`.oxlintrc.json`](.oxlintrc.json): `no-raw-colors`, `no-arbitrary
 | --- | --- |
 | Canvas `#000` | `--background`, `--card` |
 | Ink `#E6E9ED` | `--foreground` |
-| Cyan CTA `#3FD2FB` | `--primary`, `--ring`, `--accent` |
+| White CTA `#FFFFFF` | `--primary`, `--ring`, `--accent` |
 | Border `#3D4650` | `--border`, `--input` |
 | Error `#FF1744` | `--destructive` |
 | Radius `0` | `--radius` |

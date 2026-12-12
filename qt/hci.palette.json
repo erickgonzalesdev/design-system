@@ -10,9 +10,9 @@
     "Button": "#000000",
     "ButtonText": "#FFFFFF",
     "BrightText": "#FFFFFF",
-    "Highlight": "#3FD2FB",
+    "Highlight": "#FFFFFF",
     "HighlightedText": "#000000",
-    "Link": "#3FD2FB",
+    "Link": "#A1A1A1",
     "LinkVisited": "#F365FF",
     "ToolTipBase": "#000000",
     "ToolTipText": "#FFFFFF",
@@ -25,16 +25,16 @@
   },
   "custom": {
     "accent": {
-      "default": "#3FD2FB",
-      "strong": "#68FF21",
-      "soft": "#0A2A33",
+      "default": "#FFFFFF",
+      "strong": "#FFFFFF",
+      "soft": "#1A1A1A",
       "on": "#000000"
     },
     "status": {
       "success": "#68FF21",
       "warning": "#FF7121",
       "error": "#FF1744",
-      "info": "#3FD2FB"
+      "info": "#A1A1A1"
     },
     "data": {
       "1": "#68FF21",
@@ -48,7 +48,7 @@
       "subtle": "#2A3139",
       "default": "#3D4650",
       "strong": "#6B7785",
-      "focus": "#3FD2FB"
+      "focus": "#FFFFFF"
     },
     "surface": {
       "0": "#000000",

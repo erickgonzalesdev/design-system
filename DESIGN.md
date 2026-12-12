@@ -6,39 +6,37 @@ description: Brutalist / Swiss instrument design system for dense HCI surfaces. 
 
 # HCI Design System
 
-HCI is a workstation language — modal keyboard + mouse chording, dense inspectors, and high-contrast signal. The page is pure black (`{colors.canvas}` `#000000`). Regions are separated with hairline borders and saturated accents, never with gray fills or decorative gradients. Geometry is sharp: every corner is `{rounded.none}` `0px`.
+HCI is a workstation language — modal keyboard + mouse chording, dense inspectors, and high-contrast signal. The page is pure black (`{colors.canvas}` `#000000`). Geometry is sharp: every corner is `{rounded.none}` `0px`. Composition is **minimal and text-first**: prefer type, whitespace, and hierarchy over boxed chrome, icon rows, accent swatches, and outline clusters.
 
-Type is the second decisive voice. **Geist** carries display and body. **Geist Mono** carries buttons, labels, data, and technical captions (Plasticity-style mono chrome). **Instrument Serif** is almost never used.
+Type is the decisive voice. **Geist** carries display and body. **Geist Mono** carries buttons, labels, data, and technical captions. **Instrument Serif** is almost never used.
 
-Primary voltage matches [Plasticity](https://www.plasticity.xyz/) CTAs: cyan (`{colors.primary}` `#3FD2FB`) solid fill with black ink. Secondary CTAs are solid white with black ink. Wayfinding uses Plasticity’s multi-accent board (lime / cyan / magenta / orange / amber) as tiny squares and tag borders — not soft Material neons.
+Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Secondary actions are outline or ghost — no neon billboard fills. Saturated hues stay in **data series and status**, not wayfinding.
 
 ## Key Characteristics
 
 - Pure black canvas only — no gray fills, no elevated panel fills, no gradient backgrounds
-- Radius 0 everywhere — sharp geometry is non-negotiable (Plasticity’s ~6px CTA radius is **not** copied)
-- Cyan solid primary CTAs + white solid secondary CTAs (Plasticity)
-- Uppercase mono labels; swatch tabs and tag boxes for wayfinding
+- Radius 0 everywhere — sharp geometry is non-negotiable
+- Minimal / text-centric layouts — hairlines only when structure needs them
+- White primary CTAs; quiet secondary / ghost actions
+- Uppercase mono labels used sparingly as eyebrows, not boxed tags
 - Same tokens expressible as shadcn CSS variables (`--background`, `--primary`, …) and as `@hci/*` consumers
 
-### Marketing chrome (Plasticity — matched directly)
+### Marketing / gallery composition
 
-From [Plasticity](https://www.plasticity.xyz/) / [product](https://www.plasticity.xyz/product):
-
-- **Swatch tabs** — tiny solid accent square before mono uppercase nav / section labels
-- **Tag boxes** — 1px accent-outline mono tags (“THE CASE FOR…”) with a leading swatch
-- **Page frame** — centered column with vertical hairline side rules
-- **Section rules** — horizontal hairlines capped with small colored end squares
 - **Headline weight** — large display at weight 400
-- **CTA fills** — cyan primary, white secondary, black mono labels, trailing `›`
-- **Accent hexes** — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, orange `#FF7121`, magenta `#F365FF`
+- **Eyebrows** — plain mono uppercase, no outline box, no leading swatch
+- **Nav** — text links; no colored square markers
+- **Section breaks** — plain hairlines or whitespace; no colored end caps
+- **CTAs** — white primary, outline/ghost secondary; no trailing `›` decoration
+- **Data accents** (charts only) — lime `#68FF21`, cyan `#3FD2FB`, amber `#FFB801`, orange `#FF7121`, magenta `#F365FF`
 
 ## Colors
 
 ### Brand & Accent
 
-- Primary (`{colors.primary}` — `#3FD2FB`): Plasticity cyan CTAs, focus rings.
-- Primary Strong (`{colors.primary-strong}` — `#68FF21`): Lime accent / strong confirm.
-- On Primary (`{colors.on-primary}` — `#000000`): Ink on cyan / white fills.
+- Primary (`{colors.primary}` — `#FFFFFF`): Quiet white CTAs and focus rings.
+- Primary Strong (`{colors.primary-strong}` — `#FFFFFF`): Same family; avoid neon confirm fills in chrome.
+- On Primary (`{colors.on-primary}` — `#000000`): Ink on white fills.
 
 ### Surface
 
@@ -46,24 +44,24 @@ From [Plasticity](https://www.plasticity.xyz/) / [product](https://www.plasticit
 - Border (`{colors.border}` — `#3D4650`): Default hairline rules and control chrome.
 - Border Subtle (`{colors.border-subtle}` — `#2A3139`): Quiet dividers.
 - Border Strong (`{colors.border-strong}` — `#6B7785`): Hover / emphasis borders.
-- Focus (`{colors.focus}` — `#3FD2FB`): Focus outlines (same as primary cyan).
+- Focus (`{colors.focus}` — `#FFFFFF`): Focus outlines (same as primary).
 
 ### Text
 
 - Ink (`{colors.ink}` — `#FFFFFF`): Primary readable text on black.
-- Body (`{colors.body}` — `#A1A1A1`): Secondary copy (Plasticity grey).
+- Body (`{colors.body}` — `#A1A1A1`): Secondary copy.
 - Mute (`{colors.mute}` — `#A1A1A1`): Labels, placeholders, de-emphasized chrome.
 
 ### Semantic
 
-- Success (`{colors.success}` — `#68FF21`): Plasticity lime.
-- Warning (`{colors.warning}` — `#FF7121`): Plasticity orange.
+- Success (`{colors.success}` — `#68FF21`)
+- Warning (`{colors.warning}` — `#FF7121`)
 - Error (`{colors.error}` — `#FF1744`)
-- Info (`{colors.info}` — `#3FD2FB`): Plasticity cyan.
+- Info (`{colors.info}` — `#A1A1A1`)
 
 ### Data
 
-Chart series are the Plasticity accent board. Prefer hairline (`1px`) strokes and small square marks.
+Chart series may use saturated accents. Prefer hairline (`1px`) strokes and small square marks. Do not reuse series colors as marketing chrome.
 
 ```yaml
 colors:
@@ -74,14 +72,14 @@ colors:
   border: "#3D4650"
   border-subtle: "#2A3139"
   border-strong: "#6B7785"
-  focus: "#3FD2FB"
-  primary: "#3FD2FB"
-  primary-strong: "#68FF21"
+  focus: "#FFFFFF"
+  primary: "#FFFFFF"
+  primary-strong: "#FFFFFF"
   on-primary: "#000000"
   success: "#68FF21"
   warning: "#FF7121"
   error: "#FF1744"
-  info: "#3FD2FB"
+  info: "#A1A1A1"
   data-1: "#68FF21"
   data-2: "#3FD2FB"
   data-3: "#FFB801"
@@ -201,7 +199,7 @@ spacing:
 
 ### Whitespace Philosophy
 
-Tight interiors, hard borders. Prefer information density over breathing room. Separate regions with `{colors.border}`, never with gray surface steps.
+Prefer type hierarchy and whitespace over nested boxes. Use `{colors.border}` sparingly for true structure (header rule, section break, interactive control). Never separate regions with gray surface steps.
 
 ## Elevation & Depth
 
@@ -212,7 +210,7 @@ Tight interiors, hard borders. Prefer information density over breathing room. S
 | 2 — Strong hairline | 1px `{colors.border-strong}` | Hover chrome |
 | 3 — Focus ring | 2px `{colors.focus}` outline | Keyboard focus |
 
-No drop shadows. No soft elevation. Depth is border + signal color only.
+No drop shadows. No soft elevation. Depth is typography and occasional hairlines — not nested outline cages.
 
 ## Shapes
 
@@ -228,15 +226,15 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Buttons
 
-`button-primary` — cyan fill (`#3FD2FB`), black ink, uppercase mono.
+`button-primary` — white fill (`#FFFFFF`), black ink, uppercase mono.
 
 - Background `{colors.primary}`, text `{colors.on-primary}`, shape `{rounded.none}`, label `{typography.button}`.
 
-`button-secondary` — black fill, ink text, hairline border.
+`button-secondary` — transparent fill, ink text, hairline border.
 
-- Background `{colors.canvas}`, text `{colors.ink}`, border `{colors.border}`, shape `{rounded.none}`.
+- Background transparent, text `{colors.ink}`, border `{colors.border}`, shape `{rounded.none}`.
 
-`button-ghost` — transparent, secondary ink; gains border on hover.
+`button-ghost` — transparent, secondary ink; brightens text on hover (no hover outline box).
 
 ### Cards & Panels
 
@@ -244,7 +242,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Form
 
-`input` — black fill, mono type, hairline border, cyan focus ring. Height ~24–28px for dense HCI.
+`input` — black fill, mono type, hairline border, white focus ring. Height ~24–28px for dense HCI.
 
 ### Labels
 
@@ -367,15 +365,15 @@ Install path: copy `DESIGN.md` into the agent context, add the `@hci` registry, 
 **Do**
 
 - Keep backgrounds `#000000`
-- Use borders and Plasticity accent markers to separate regions
-- Prefer uppercase instrument labels and mono data
-- Compose denser blocks from the registry atoms
+- Lead with type and whitespace; hairlines only when structure needs them
+- Prefer uppercase instrument labels and mono data (sparingly)
+- Keep saturated color in data/status, not marketing chrome
 
 **Don't**
 
 - Add gray fills, soft elevation, or gradient backgrounds
 - Round corners
-- Introduce a second brand accent
+- Cage content in nested outline boxes, tag boxes, or accent-swatch wayfinding
 - Default to Instrument Serif
 
 ## Known Gaps

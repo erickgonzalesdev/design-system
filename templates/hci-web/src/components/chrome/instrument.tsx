@@ -2,8 +2,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Plasticity accent tones — measured from https://www.plasticity.xyz/
- * lime #68FF21 · cyan #3FD2FB · amber #FFB801 · orange #FF7121 · magenta #F365FF
+ * Quiet instrument markers — use sparingly.
+ * Prefer type + whitespace over colored swatches / boxed tags.
  */
 export const instrumentTones = [
   "lime",
@@ -25,16 +25,7 @@ const toneFill: Record<InstrumentTone, string> = {
   white: "bg-secondary",
 };
 
-const toneBorder: Record<InstrumentTone, string> = {
-  lime: "border-chart-1",
-  cyan: "border-chart-2",
-  amber: "border-chart-3",
-  orange: "border-chart-4",
-  magenta: "border-chart-5",
-  white: "border-secondary",
-};
-
-/** Tiny solid square — Plasticity nav / section marker. */
+/** Tiny solid square — only for actual color samples / data marks. */
 export function ColorSwatch({
   tone,
   className,
@@ -49,54 +40,38 @@ export function ColorSwatch({
   );
 }
 
-/**
- * Mono uppercase outline tag — Plasticity “THE CASE FOR…” style.
- * Accent border + leading swatch; fill stays pure black.
- */
-export function TagBox({
-  tone = "magenta",
+/** Quiet mono eyebrow — no box, no swatch. */
+export function Eyebrow({
   className,
   children,
   ...props
-}: React.ComponentProps<"span"> & { tone?: InstrumentTone }) {
+}: React.ComponentProps<"p">) {
   return (
-    <span
-      data-slot="tag-box"
+    <p
+      data-slot="eyebrow"
       className={cn(
-        "inline-flex w-fit items-center gap-2 border px-2.5 py-1.5 font-mono text-xs font-medium uppercase tracking-label text-foreground",
-        toneBorder[tone],
+        "font-mono text-xs uppercase tracking-label text-muted-foreground",
         className,
       )}
       {...props}
     >
-      <ColorSwatch tone={tone} className="size-2" />
       {children}
-    </span>
+    </p>
   );
 }
 
-/** Hairline section rule with colored end squares. */
-export function SectionRule({
-  tone = "orange",
-  className,
-}: {
-  tone?: InstrumentTone;
-  className?: string;
-}) {
+/** Plain hairline — no colored end caps. */
+export function SectionRule({ className }: { className?: string }) {
   return (
     <div
       data-slot="section-rule"
-      className={cn("flex w-full items-center gap-0", className)}
+      className={cn("h-px w-full bg-border", className)}
       aria-hidden
-    >
-      <ColorSwatch tone={tone} className="size-1.5" />
-      <div className="h-px flex-1 bg-border" />
-      <ColorSwatch tone={tone} className="size-1.5" />
-    </div>
+    />
   );
 }
 
-/** Centered column with vertical hairline frame. */
+/** Content column — no side frame borders. */
 export function PageFrame({
   className,
   children,
@@ -105,10 +80,7 @@ export function PageFrame({
   return (
     <div
       data-slot="page-frame"
-      className={cn(
-        "relative mx-auto w-full max-w-5xl border-x border-border",
-        className,
-      )}
+      className={cn("relative mx-auto w-full max-w-3xl", className)}
       {...props}
     >
       {children}
@@ -116,53 +88,79 @@ export function PageFrame({
   );
 }
 
-/** Tab / nav cell with leading Plasticity color square. */
-export function SwatchTab({
-  tone,
+/** Plain text nav control — no swatch, no outline hover box. */
+export function TextNav({
   active = false,
   className,
   children,
   ...props
-}: React.ComponentProps<"button"> & {
-  tone: InstrumentTone;
-  active?: boolean;
-}) {
+}: React.ComponentProps<"button"> & { active?: boolean }) {
   return (
     <button
       type="button"
-      data-slot="swatch-tab"
+      data-slot="text-nav"
       data-active={active ? "true" : undefined}
       className={cn(
-        "inline-flex items-center gap-2 border border-transparent px-3 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors",
-        "hover:border-border hover:text-foreground",
-        active && cn(toneBorder[tone], "text-foreground"),
+        "px-2 py-2 font-mono text-xs uppercase tracking-label text-muted-foreground transition-colors",
+        "hover:text-foreground",
+        active && "text-foreground",
         className,
       )}
       {...props}
     >
-      <ColorSwatch tone={tone} />
       {children}
     </button>
   );
 }
 
-/** Square bullet list item. */
+/** Minimal list item — muted dash, no color square. */
+export function TextItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"li">) {
+  return (
+    <li
+      className={cn(
+        "font-mono text-xs uppercase tracking-button text-muted-foreground",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </li>
+  );
+}
+
+/** @deprecated Prefer Eyebrow — kept as alias during cleanup. */
+export const TagBox = Eyebrow;
+
+/** @deprecated Prefer TextItem. */
 export function SquareBullet({
-  tone = "cyan",
   className,
   children,
   ...props
 }: React.ComponentProps<"li"> & { tone?: InstrumentTone }) {
   return (
-    <li
-      className={cn(
-        "flex items-start gap-2 font-mono text-xs uppercase tracking-button text-muted-foreground",
-        className,
-      )}
-      {...props}
-    >
-      <ColorSwatch tone={tone} className="mt-0.5 size-2" />
-      <span>{children}</span>
-    </li>
+    <TextItem className={className} {...props}>
+      {children}
+    </TextItem>
+  );
+}
+
+/** @deprecated Prefer TextNav. */
+export function SwatchTab({
+  active = false,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"button"> & {
+  tone?: InstrumentTone;
+  active?: boolean;
+}) {
+  return (
+    <TextNav active={active} className={className} {...props}>
+      {children}
+    </TextNav>
   );
 }
