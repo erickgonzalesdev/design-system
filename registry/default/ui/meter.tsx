@@ -1,6 +1,7 @@
 import * as React from "react";
 import {
   chartSeriesClass,
+  chartThickBandProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -30,8 +31,7 @@ function Meter({
   className,
   ...props
 }: MeterProps) {
-  const token =
-    typeof series === "string" ? series : seriesToken(series);
+  const token = typeof series === "string" ? series : seriesToken(series);
   const clamped = Math.min(max, Math.max(min, value));
   const pct = max === min ? 0 : ((clamped - min) / (max - min)) * 100;
 
@@ -59,22 +59,26 @@ function Meter({
       )}
       <svg
         data-slot="meter-track"
-        viewBox="0 0 100 8"
+        viewBox="0 0 100 10"
         preserveAspectRatio="none"
         role="meter"
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={clamped}
         aria-label={label}
-        className="h-1.5 w-full overflow-hidden bg-border"
+        className="h-2.5 w-full overflow-visible bg-border"
       >
+        {/* Dim fill + full outline (thick band treatment) */}
         <rect
-          x={0}
-          y={0}
-          width={pct}
-          height={8}
-          className={cn("fill-current", chartSeriesClass[token])}
-          shapeRendering="crispEdges"
+          x={0.5}
+          y={0.5}
+          width={Math.max(0, pct - 1)}
+          height={9}
+          className={cn(
+            "fill-current stroke-current",
+            chartSeriesClass[token],
+          )}
+          {...chartThickBandProps}
         />
         {ticks.map((t) => (
           <line
@@ -82,7 +86,7 @@ function Meter({
             x1={t * 100}
             x2={t * 100}
             y1={0}
-            y2={8}
+            y2={10}
             className="stroke-border"
             strokeWidth={1}
             strokeLinecap="butt"

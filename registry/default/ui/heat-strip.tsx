@@ -6,6 +6,7 @@ import {
   ChartHeader,
   ChartTitle,
   chartSeriesClass,
+  chartThickBandProps,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
 import { cn } from "@/registry/default/lib/utils";
@@ -79,13 +80,15 @@ function HeatStrip({
             return (
               <g key={i}>
                 <rect
-                  x={x}
-                  y={0}
-                  width={cellW}
-                  height={h}
-                  className={cn("fill-current", chartSeriesClass[token])}
-                  opacity={1}
-                  shapeRendering="crispEdges"
+                  x={x + 0.5}
+                  y={0.5}
+                  width={cellW - 1}
+                  height={h - 1}
+                  className={cn(
+                    "fill-current stroke-current",
+                    chartSeriesClass[token],
+                  )}
+                  {...chartThickBandProps}
                 />
                 {labels?.[i] ? (
                   <text

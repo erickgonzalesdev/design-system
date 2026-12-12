@@ -254,7 +254,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Visualization
 
-Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome, no soft area gradients (sparklines may use a low-opacity series wash only). **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
+Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome. **Thick bands** (meters, bars, heat cells) use a Plasticity-style treatment: **dim series fill (~22% opacity) + full-chroma 1px outline** — never a solid neon slab. Thin polylines and tiny square marks stay solid full chroma. Sparklines may use a low-opacity area wash under the line. **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
 
 | Atom | Role |
 | --- | --- |
@@ -321,11 +321,12 @@ components:
     rounded: "{rounded.none}"
   meter:
     trackBorder: "{colors.border}"
-    fill: "{colors.data-3}"
+    fill: "dim {colors.data-*} (~22%)"
+    stroke: "full {colors.data-*}"
     rounded: "{rounded.none}"
   bar-chart:
-    fill: "{colors.data-1}"
-    borderColor: "{colors.border}"
+    fill: "dim {colors.data-*} (~22%)"
+    stroke: "full {colors.data-*}"
     rounded: "{rounded.none}"
   line-chart:
     stroke: "{colors.data-1}"
@@ -336,7 +337,8 @@ components:
     borderColor: "{colors.border}"
   heat-strip:
     cells: "{colors.data-1} → {colors.data-3} → {colors.data-4}"
-    borderColor: "{colors.border}"
+    fill: "dim series (~22%)"
+    stroke: "full series"
     rounded: "{rounded.none}"
 ```
 

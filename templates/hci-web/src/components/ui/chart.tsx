@@ -177,7 +177,20 @@ export const chartStrokeProps = {
   vectorEffect: "non-scaling-stroke" as const,
 };
 
-/** Square plot mark — never circles (radius 0). Keep small; thick marks read soft. */
+/**
+ * Thick band / cell geometry (meters, bars, heat cells):
+ * dim series fill + full-chroma outline — Plasticity-style.
+ * Pair with `fill-current stroke-current` + `chartSeriesClass[token]`.
+ * Thin strokes/marks stay solid; do not use this on 1px polylines.
+ */
+export const chartThickBandProps = {
+  fillOpacity: 0.22,
+  strokeWidth: 1,
+  vectorEffect: "non-scaling-stroke" as const,
+  shapeRendering: "crispEdges" as const,
+};
+
+/** Square plot mark — never circles (radius 0). Keep small and solid. */
 export function ChartMark({
   x,
   y,

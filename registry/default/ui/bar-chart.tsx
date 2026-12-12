@@ -7,6 +7,7 @@ import {
   ChartLegend,
   ChartTitle,
   chartSeriesClass,
+  chartThickBandProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -67,21 +68,21 @@ function BarChart({
                 </span>
               </div>
               <svg
-                viewBox="0 0 100 12"
+                viewBox="0 0 100 10"
                 preserveAspectRatio="none"
-                className="h-1.5 w-full bg-border"
+                className="h-2.5 w-full overflow-visible bg-border"
                 aria-hidden
               >
                 <rect
-                  x={0}
-                  y={0}
-                  width={pct}
-                  height={12}
+                  x={0.5}
+                  y={0.5}
+                  width={Math.max(0, pct - 1)}
+                  height={9}
                   className={cn(
-                    "fill-current transition-[width] duration-300",
+                    "fill-current stroke-current transition-[width] duration-300",
                     chartSeriesClass[token],
                   )}
-                  shapeRendering="crispEdges"
+                  {...chartThickBandProps}
                 />
               </svg>
             </div>
