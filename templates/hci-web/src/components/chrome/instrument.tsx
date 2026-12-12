@@ -15,15 +15,15 @@ export const instrumentTones = [
 
 export type InstrumentTone = (typeof instrumentTones)[number];
 
-const toneFill: Record<InstrumentTone, string> = {
-  lime: "bg-chart-1",
-  cyan: "bg-chart-2",
-  amber: "bg-chart-3",
-  red: "bg-chart-4",
-  white: "bg-chart-5",
+const toneInk: Record<InstrumentTone, string> = {
+  lime: "text-chart-1",
+  cyan: "text-chart-2",
+  amber: "text-chart-3",
+  red: "text-chart-4",
+  white: "text-chart-5",
 };
 
-/** Tiny solid square — only for actual color samples / data marks. */
+/** Data/sample square — dim fill + full outline (never solid neon). */
 export function ColorSwatch({
   tone,
   className,
@@ -32,7 +32,11 @@ export function ColorSwatch({
   return (
     <span
       aria-hidden
-      className={cn("inline-block size-2.5 shrink-0", toneFill[tone], className)}
+      className={cn(
+        "inline-block size-2.5 shrink-0 border border-current bg-current/40",
+        toneInk[tone],
+        className,
+      )}
       {...props}
     />
   );

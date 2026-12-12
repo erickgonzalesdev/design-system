@@ -189,6 +189,7 @@ export function App() {
               "Geist sans + Geist Mono",
               "Prefer type and whitespace over boxes and accent markers",
               "Chart marks are squares — never circles",
+              "Thick filled marks: dim fill + full outline",
             ].map((rule) => (
               <li key={rule}>{rule}</li>
             ))}

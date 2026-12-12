@@ -307,7 +307,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
             Charts & instrument data
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Hairline series strokes, small square marks, butt caps / miter
+            Hairline strokes; thick squares use dim fill + outline; butt caps / miter
             joins. Color lives in the series — not the chrome around them.
           </p>
         </div>
@@ -379,6 +379,7 @@ npx shadcn@latest add @hci/button @hci/sparkline @hci/viz-panel`}
             "Geist sans + Geist Mono; Instrument Serif almost never",
             "Prefer type and whitespace over boxes, icons, and accent markers",
             "Chart marks are squares — never circles",
+            "Thick filled marks: dim fill + full outline",
             "White primary CTAs; color reserved for data and status",
           ].map((rule) => (
             <TextItem key={rule}>{rule}</TextItem>

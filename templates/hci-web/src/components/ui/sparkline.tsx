@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   chartSeriesClass,
   chartStrokeProps,
+  chartThickMarkClass,
   extent,
   scaleLinear,
   seriesToken,
@@ -88,7 +89,10 @@ function Sparkline({
         <span
           data-slot="chart-mark"
           aria-hidden
-          className="pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2 bg-current"
+          className={cn(
+            "pointer-events-none absolute size-1.5 -translate-x-1/2 -translate-y-1/2",
+            chartThickMarkClass,
+          )}
           style={{ left: markLeft, top: markTop }}
         />
       ) : null}

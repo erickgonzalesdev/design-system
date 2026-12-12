@@ -6,6 +6,7 @@ import {
   ChartHeader,
   ChartTitle,
   chartSeriesClass,
+  chartThickMarkClass,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -58,7 +59,8 @@ function Timeline({
                 <div className="relative flex flex-col items-center">
                   <span
                     className={cn(
-                      "mt-1 size-1.5 shrink-0 bg-current",
+                      "mt-1 size-1.5 shrink-0",
+                      chartThickMarkClass,
                       chartSeriesClass[token],
                     )}
                     aria-hidden

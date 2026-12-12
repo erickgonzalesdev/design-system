@@ -134,12 +134,7 @@ function LineChart({
                   const x = scaleLinear(i, xDomain, xRange);
                   const y = scaleLinear(v, yDomain, yRange);
                   return (
-                    <ChartMark
-                      key={`${s.id}-${i}`}
-                      x={x}
-                      y={y}
-                      size={3}
-                    />
+                    <ChartMark key={`${s.id}-${i}`} x={x} y={y} />
                   );
                 })}
               </g>

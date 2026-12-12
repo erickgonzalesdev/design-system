@@ -7,6 +7,7 @@ import {
   ChartTitle,
   chartSeriesClass,
   chartThickBandProps,
+  chartThickMarkClass,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
 import { cn } from "@/registry/default/lib/utils";
@@ -111,7 +112,11 @@ function HeatStrip({
               className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-button text-muted-foreground"
             >
               <span
-                className={cn("size-1.5 bg-current", chartSeriesClass[token])}
+                className={cn(
+                  "size-1.5",
+                  chartThickMarkClass,
+                  chartSeriesClass[token],
+                )}
                 aria-hidden
               />
               {bandLabels[i]}

@@ -106,6 +106,6 @@ public/r/                       # synced registry (build-time)
 - White `#FFFFFF` primary CTA; minimal text-first chrome
 - Geist + Geist Mono
 - No gray fills, no decorative gradients
-- Chart marks are squares (never circles)
+- Chart marks are squares (never circles); thick fills use dim fill + outline
 
 See root [`AGENTS.md`](../../AGENTS.md) and run `npm run lint` after UI edits.

@@ -128,7 +128,8 @@ export function ChartLegend({
           >
             <span
               className={cn(
-                "size-1.5 shrink-0 bg-current",
+                "size-1.5 shrink-0",
+                chartThickMarkClass,
                 chartSeriesClass[token],
               )}
               aria-hidden
@@ -178,11 +179,12 @@ export const chartStrokeProps = {
 };
 
 /**
- * Thick band / cell geometry (meters, bars, heat cells):
- * dim series fill + full-chroma outline — Plasticity-style.
- * Pair with `fill-current stroke-current` + `chartSeriesClass[token]`.
- * Thin strokes/marks stay solid; do not use this on 1px polylines.
- * Progress meters/bars show the value band only — no empty unfinished track.
+ * Thick filled geometry — system rule for every filled square/rect thicker
+ * than a hairline stroke (meters, bars, heat cells, plot marks, legend
+ * swatches, timeline markers): dim series fill (~40%) + full-chroma 1px
+ * outline. Pair SVG use with `fill-current stroke-current` + series class.
+ * Do not use on 1px polylines (solid stroke, fill none). Progress meters/bars
+ * show the value band only — no empty unfinished track.
  */
 export const chartThickBandProps = {
   fillOpacity: 0.4,
@@ -191,11 +193,14 @@ export const chartThickBandProps = {
   shapeRendering: "crispEdges" as const,
 };
 
-/** Square plot mark — never circles (radius 0). Keep small and solid. */
+/** HTML twin of `chartThickBandProps` — dim fill + full-chroma border. */
+export const chartThickMarkClass = "border border-current bg-current/40";
+
+/** Square plot mark — never circles. Thick outline + dim fill. */
 export function ChartMark({
   x,
   y,
-  size = 3,
+  size = 4,
   className,
 }: {
   x: number;
@@ -211,8 +216,8 @@ export function ChartMark({
       y={y - half}
       width={size}
       height={size}
-      className={cn("fill-current", className)}
-      shapeRendering="crispEdges"
+      className={cn("fill-current stroke-current", className)}
+      {...chartThickBandProps}
     />
   );
 }

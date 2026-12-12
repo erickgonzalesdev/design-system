@@ -4,7 +4,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 
 ## Core Rules
 
-1. No rounded corners. All geometry is sharp (`border-radius: 0` / `--radius: 0`). Chart marks are squares, never circles.
+1. No rounded corners. All geometry is sharp (`border-radius: 0` / `--radius: 0`). Chart marks are squares, never circles. Thick filled marks use dim series fill (~40%) + full-chroma outline — never solid neon.
 2. No soft, pastel, or low-saturation colors. Use saturated, high-contrast colors.
 3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** only when strictly necessary — default UI never uses it.
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.

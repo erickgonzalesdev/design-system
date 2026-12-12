@@ -6,7 +6,7 @@ Guidelines for AI agents working in this repository.
 
 1. Read [`DESIGN.md`](DESIGN.md) before changing UI.
 2. Prefer the **shadcn registry** path: `registry/default/ui`, `registry/default/blocks`, `registry/default/particles`.
-3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono. Minimal and text-centric — prefer type/whitespace over borders, icon rows, boxed tags, and accent swatches. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles.
+3. Keep HCI aesthetics: pure black `#000`, `--radius: 0`, Geist / Geist Mono. Minimal and text-centric — prefer type/whitespace over borders, icon rows, boxed tags, and accent swatches. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles. **Thick filled marks** (bars, meters, heat cells, plot/legend/timeline squares) use **dim fill (~40%) + full-chroma outline** — never solid neon slabs.
 
 ## Registry practices (inspired by [cosscom/ui](https://github.com/cosscom/ui))
 
@@ -15,6 +15,7 @@ Guidelines for AI agents working in this repository.
 - Small pattern examples (**particles**) live in `registry/default/particles/p-{component}-{N}.tsx` and default-export `Particle`.
 - Import UI as `@/registry/default/ui/{name}` — never invent a parallel component tree.
 - Chart series use `--chart-1` … `--chart-5` / `{colors.data-*}` only — no raw palette strokes.
+- Thick filled geometry uses `chartThickBandProps` (SVG) or `chartThickMarkClass` (HTML); thin polylines stay solid stroke.
 - Set `data-slot` on root elements.
 - Own spacing inside atoms via `size` / `variant`; consumers should use layout (`gap`, `mt-*`, `w-full`) instead of restyling padding.
 
@@ -38,4 +39,4 @@ See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/s
 
 **Do:** edit `DESIGN.md` / tokens, extend registry atoms, add particles, regenerate with `npm run tokens` + `npm run registry`.
 
-**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, or a second brand accent.
+**Don't:** add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, solid neon thick fills, or a second brand accent.
