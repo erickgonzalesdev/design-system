@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "@/registry/default/lib/utils";
+import { cn } from "@/lib/utils";
 
 /** Theme series tokens — map to --chart-1 … --chart-5 */
 export const chartSeries = [
@@ -170,10 +170,10 @@ export function scaleLinear(
 }
 
 /**
- * Sharp series polyline stroke — fine (0.75px), butt caps, miter joins.
- * Between chrome 1px rules and a too-faint 0.5 hairline.
+ * Sharp series polyline stroke — fine (0.85px), butt caps, miter joins.
+ * Just under chrome 1px rules — readable without a neon tube.
  */
-export const chartSeriesStrokeWidth = 0.75;
+export const chartSeriesStrokeWidth = 0.85;
 
 export const chartStrokeProps = {
   fill: "none" as const,

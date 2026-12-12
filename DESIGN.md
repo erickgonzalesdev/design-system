@@ -61,7 +61,7 @@ Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Second
 
 ### Data
 
-Chart series use a balanced set readable on black: lime / cyan / amber / red / white. Prefer **fine series strokes** (`0.75px` via `chartStrokeProps`) and small square marks — colored polylines sit just under chrome hairlines. **Every thick filled mark** (bars, meters, heat cells, plot squares, legend/timeline swatches) uses **dim series fill (~40%) + full-chroma 1px outline** — never a solid neon slab. Only thin polylines stay solid stroke. Intensity scales (heat strips, level ramps) should be sequential green → amber → red — do not use the full categorical set as a heat map. Do not reuse series colors as marketing chrome.
+Chart series use a balanced set readable on black: lime / cyan / amber / red / white. Prefer **fine series strokes** (`0.85px` via `chartStrokeProps`) and small square marks — colored polylines sit just under chrome hairlines. **Every thick filled mark** (bars, meters, heat cells, plot squares, legend/timeline swatches) uses **dim series fill (~40%) + full-chroma 1px outline** — never a solid neon slab. Only thin polylines stay solid stroke. Intensity scales (heat strips, level ramps) should be sequential green → amber → red — do not use the full categorical set as a heat map. Do not reuse series colors as marketing chrome.
 
 ```yaml
 colors:
@@ -273,7 +273,7 @@ HCI mirrors the [coss ui](https://coss.com/ui) registry shape (ui / particles / 
 
 ### Visualization
 
-Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome. **System rule — thick fill + outline:** any filled square/rect thicker than a hairline stroke (meters, bars, heat cells, line/sparkline plot marks, legend chips, timeline markers, color swatches) uses **dim series fill (~40% opacity) + full-chroma 1px outline** via `chartThickBandProps` / `chartThickMarkClass` — never a solid neon slab. Progress meters/bars show the **value band only** — no empty or unfinished track. Thin polylines stay solid full-chroma stroke with no fill at **`0.75px`** (`chartSeriesStrokeWidth`) — not a heavy neon tube, not a vanishing hairline. Sparklines may use a low-opacity area wash under the line. **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
+Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome. **System rule — thick fill + outline:** any filled square/rect thicker than a hairline stroke (meters, bars, heat cells, line/sparkline plot marks, legend chips, timeline markers, color swatches) uses **dim series fill (~40% opacity) + full-chroma 1px outline** via `chartThickBandProps` / `chartThickMarkClass` — never a solid neon slab. Progress meters/bars show the **value band only** — no empty or unfinished track. Thin polylines stay solid full-chroma stroke with no fill at **`0.85px`** (`chartSeriesStrokeWidth`) — not a heavy neon tube, not a vanishing hairline. Sparklines may use a low-opacity area wash under the line. **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
 
 | Atom | Role |
 | --- | --- |
@@ -337,7 +337,7 @@ components:
     rounded: "{rounded.none}"
   sparkline:
     stroke: "{colors.data-3}"
-    strokeWidth: "0.75px"
+    strokeWidth: "0.85px"
     marker: "dim fill (~40%) + full outline"
     rounded: "{rounded.none}"
   meter:
@@ -352,7 +352,7 @@ components:
     rounded: "{rounded.none}"
   line-chart:
     stroke: "{colors.data-1}"
-    strokeWidth: "0.75px"
+    strokeWidth: "0.85px"
     mark: "square · dim fill (~40%) + full outline"
     grid: "{colors.border}"
     rounded: "{rounded.none}"
