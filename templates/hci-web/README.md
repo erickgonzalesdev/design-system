@@ -46,8 +46,8 @@ Open [http://localhost:3000/gallery](http://localhost:3000/gallery).
 
 ```bash
 # from repo root
-npm run pages:build     # OpenNext build
-npm run pages:deploy    # requires `npx wrangler login`
+npm run pages:build     # OpenNext build → templates/hci-web/.open-next
+npm run pages:deploy    # wrangler deploy (requires `npx wrangler login`)
 ```
 
 Or from this package:
@@ -55,8 +55,20 @@ Or from this package:
 ```bash
 npm run sync:registry
 npm run build:cf
-npm run deploy:cf
+npx wrangler deploy
 ```
+
+#### Git-connected Worker (dashboard)
+
+Because this repo is an npm **workspace**, Wrangler must run against this app — not the monorepo root:
+
+| Setting | Value |
+| --- | --- |
+| **Root directory** | `templates/hci-web` |
+| **Build command** | `node ../../scripts/build-registry.mjs && node scripts/sync-registry.mjs && npx opennextjs-cloudflare build` |
+| **Deploy command** | `npx wrangler deploy` |
+
+Full notes: [`CLOUDFLARE.md`](../../CLOUDFLARE.md).
 
 `wrangler.jsonc` names the Worker `hci-design-system`. Set `NEXT_PUBLIC_SITE_URL` to the public hostname so install snippets resolve correctly.
 

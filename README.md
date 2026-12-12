@@ -55,11 +55,23 @@ npm run pages:build              # OpenNext Cloudflare build
 npm run pages:deploy             # wrangler deploy (requires login)
 ```
 
-Cloudflare is the host for the **Next.js** app (OpenNext Workers adapter — Cloudflare’s supported path for Next 15). The live site serves:
+Cloudflare hosts the **Next.js** app via OpenNext (Workers — Cloudflare’s supported Next 15 path). The live site serves:
 
 - `/gallery` — full visual demo of DS changes
 - `/`, `/workspace`, `/console`, auth — product surfaces
 - `/r/*.json` — installable shadcn registry
+
+### Cloudflare Git settings (monorepo)
+
+See **[`CLOUDFLARE.md`](CLOUDFLARE.md)**. Short version:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `templates/hci-web` |
+| Build command | `node ../../scripts/build-registry.mjs && node scripts/sync-registry.mjs && npx opennextjs-cloudflare build` |
+| Deploy command | `npx wrangler deploy` |
+
+If Root directory is the repo root, use build `npm ci && npm run pages:build` and deploy `npx wrangler deploy` (root [`wrangler.jsonc`](wrangler.jsonc) points at the OpenNext output). Bare `npx wrangler deploy` at the workspace root **without** that config fails with a workspace detection error.
 
 Optional GitHub Action: [`.github/workflows/cloudflare-pages.yml`](.github/workflows/cloudflare-pages.yml) (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
 
