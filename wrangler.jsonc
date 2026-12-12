@@ -1,0 +1,25 @@
+/**
+ * Root Wrangler config for Cloudflare Workers Builds when Root directory = `/`.
+ * Paths point at the OpenNext output under templates/hci-web.
+ *
+ * Preferred monorepo setting is still Root directory = `templates/hci-web`
+ * (see CLOUDFLARE.md). This file exists so a default `npx wrangler deploy`
+ * from the repo root does not hit workspace auto-detection errors.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hci-design-system",
+  "main": "templates/hci-web/.open-next/worker.js",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": "templates/hci-web/.open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "hci-design-system"
+    }
+  ]
+}

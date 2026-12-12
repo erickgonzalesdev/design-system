@@ -60,18 +60,20 @@
       "files": ["registry/default/ui/**", "registry/default/blocks/**", "registry/default/particles/**"],
       "rules": {
         "shadcn/no-restyle": "off",
-        "shadcn/no-arbitrary-values": "off"
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-inline-styles": "off"
       }
     },
     {
-      "files": ["templates/**/src/components/ui/**"],
+      "files": ["templates/**/src/components/ui/**", "templates/**/src/components/viz-panel.tsx"],
       "rules": {
         "shadcn/no-restyle": "off",
-        "shadcn/no-arbitrary-values": "off"
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-inline-styles": "off"
       }
     },
     {
-      "files": ["demo/**"],
+      "files": ["demo/**", "templates/**/gallery/**"],
       "rules": {
         "shadcn/no-inline-styles": "off"
       }

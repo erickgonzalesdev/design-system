@@ -4,7 +4,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 
 ## Core Rules
 
-1. No rounded corners. All geometry is sharp (`border-radius: 0` / `--radius: 0`).
+1. No rounded corners. All geometry is sharp (`border-radius: 0` / `--radius: 0`). Chart marks are squares, never circles.
 2. No soft, pastel, or low-saturation colors. Use saturated, high-contrast colors.
 3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** only when strictly necessary — default UI never uses it.
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.
@@ -20,7 +20,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 | `tokens/hci.tokens.json` | Canonical values for multi-stack generators |
 | `registry/default/` | shadcn-style theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
-| `templates/hci-web` | Next.js + Supabase + Vercel web app template (site + app + console) |
+| `templates/hci-web` | Next.js live demo + web app (site, `/gallery`, app, console) for Cloudflare |
 | `AGENTS.md` / `.oxlintrc.json` | Agent rules + `@shadcn/lint` |
 | `packages/*` | Legacy / multi-stack token consumers (Rails, Laravel, Go, Rust, …) |
 | `qt/` | Qt QSS + palette |
@@ -32,13 +32,13 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 3. **Blocks / particles** → `blocks/*` (`demo-strip`, `viz-panel`), `particles/p-{name}-{N}.tsx` (cosscom/ui-style)
 4. **Distribute** → `registry.json` + `npm run registry` → `public/r/*.json`
 5. **Enforce** → `npm run lint` (`@shadcn/lint`)
-6. **Ship apps** → start from `templates/hci-web`
+6. **Ship / demo live** → `templates/hci-web` on Cloudflare (`npm run pages:build`)
 
 ```bash
 # From a consuming app with components.json:
-npx shadcn@latest add http://localhost:5173/r/theme.json
-npx shadcn@latest add http://localhost:5173/r/button.json
-npx shadcn@latest add http://localhost:5173/r/demo-strip.json
+npx shadcn@latest add https://your-cloudflare-host/r/theme.json
+npx shadcn@latest add https://your-cloudflare-host/r/button.json
+npx shadcn@latest add https://your-cloudflare-host/r/viz-panel.json
 ```
 
 Or point a namespace at the published `/r/{name}.json` URL.

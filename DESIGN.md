@@ -244,7 +244,7 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Visualization
 
-Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome, no soft area gradients (sparklines may use a low-opacity series wash only).
+Instrument data viz stays on the pure-black canvas: hairline frames, mono captions, and saturated `{colors.data-*}` / `--chart-*` series. No gray plot fills, no rounded chart chrome, no soft area gradients (sparklines may use a low-opacity series wash only). **Marks are squares, never circles.** Strokes use butt caps and miter joins — no round linecaps/linejoins.
 
 | Atom | Role |
 | --- | --- |

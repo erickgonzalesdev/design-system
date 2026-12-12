@@ -83,6 +83,7 @@ function HeatStrip({
                     chartSeriesClass[token],
                   )}
                   opacity={0.35 + t * 0.65}
+                  shapeRendering="crispEdges"
                 />
                 {labels?.[i] ? (
                   <text

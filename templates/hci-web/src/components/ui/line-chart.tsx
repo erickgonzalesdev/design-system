@@ -5,8 +5,10 @@ import {
   ChartFrame,
   ChartHeader,
   ChartLegend,
+  ChartMark,
   ChartTitle,
   chartSeriesClass,
+  chartStrokeProps,
   extent,
   scaleLinear,
   seriesToken,
@@ -124,21 +126,19 @@ function LineChart({
               <g key={s.id} className={chartSeriesClass[token]}>
                 <polyline
                   points={pts.join(" ")}
-                  fill="none"
                   className="stroke-current"
-                  strokeWidth={1.5}
-                  vectorEffect="non-scaling-stroke"
+                  strokeWidth={2}
+                  {...chartStrokeProps}
                 />
                 {s.data.map((v, i) => {
                   const x = scaleLinear(i, xDomain, xRange);
                   const y = scaleLinear(v, yDomain, yRange);
                   return (
-                    <circle
+                    <ChartMark
                       key={`${s.id}-${i}`}
-                      cx={x}
-                      cy={y}
-                      r={2}
-                      className="fill-current"
+                      x={x}
+                      y={y}
+                      size={5}
                     />
                   );
                 })}

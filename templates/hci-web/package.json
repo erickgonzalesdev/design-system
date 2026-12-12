@@ -2,15 +2,20 @@
   "name": "@hci/template-web",
   "version": "0.1.0",
   "private": true,
-  "description": "HCI web app template — Next.js + Supabase + Vercel + shadcn (site + signed-in app + optional console)",
+  "description": "HCI web app template — Next.js + Supabase + Cloudflare/Vercel + shadcn (site + gallery + signed-in app + optional console)",
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "oxlint -c ../../.oxlintrc.json .",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "sync:registry": "node ./scripts/sync-registry.mjs",
+    "build:cf": "npm run sync:registry && opennextjs-cloudflare build",
+    "preview:cf": "npm run sync:registry && opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy:cf": "npm run sync:registry && opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
     "class-variance-authority": "^0.7.1",
@@ -29,6 +34,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "wrangler": "^4.173.1"
   }
 }

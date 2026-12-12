@@ -57,6 +57,12 @@ export default async function LandingPage() {
               </>
             )}
             <Link
+              href="/gallery"
+              className={cn(buttonVariants({ variant: "secondary" }))}
+            >
+              Open gallery
+            </Link>
+            <Link
               href="/console"
               className={cn(buttonVariants({ variant: "ghost" }))}
             >
@@ -72,25 +78,29 @@ export default async function LandingPage() {
             {
               title: "Marketing / product",
               body: "Public landing and content pages that stay on HCI chrome — borders, signal color, dense type.",
+              href: "/",
             },
             {
-              title: "Authenticated app",
-              body: "Workspace shell after sign-in. Colocated routes for features — not locked to an admin-only layout.",
+              title: "Design gallery",
+              body: "Live visual demo of tokens, chrome, viz, and app surfaces — the design system representing itself.",
+              href: "/gallery",
             },
             {
               title: "Ops console",
               body: "Optional dense console surfaces (sessions, metrics) when you need instrument-panel UI.",
+              href: "/console",
             },
           ].map((item) => (
-            <div
+            <Link
               key={item.title}
-              className="flex flex-col gap-2 border border-border p-4"
+              href={item.href}
+              className="flex flex-col gap-2 border border-border p-4 transition-colors hover:border-muted-foreground"
             >
               <h2 className="text-sm font-semibold uppercase tracking-label text-foreground">
                 {item.title}
               </h2>
               <p className="text-xs text-muted-foreground">{item.body}</p>
-            </div>
+            </Link>
           ))}
         </section>
       </main>

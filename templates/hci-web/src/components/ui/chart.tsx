@@ -170,3 +170,38 @@ export function scaleLinear(
   if (d1 === d0) return (r0 + r1) / 2;
   return r0 + ((value - d0) / (d1 - d0)) * (r1 - r0);
 }
+
+/** Sharp series stroke — butt caps, miter joins (no round/soft geometry). */
+export const chartStrokeProps = {
+  fill: "none" as const,
+  strokeLinecap: "butt" as const,
+  strokeLinejoin: "miter" as const,
+  strokeMiterlimit: 2,
+  vectorEffect: "non-scaling-stroke" as const,
+};
+
+/** Square plot mark — never circles (radius 0). */
+export function ChartMark({
+  x,
+  y,
+  size = 4,
+  className,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+  className?: string;
+}) {
+  const half = size / 2;
+  return (
+    <rect
+      data-slot="chart-mark"
+      x={x - half}
+      y={y - half}
+      width={size}
+      height={size}
+      className={cn("fill-current", className)}
+      shapeRendering="crispEdges"
+    />
+  );
+}
