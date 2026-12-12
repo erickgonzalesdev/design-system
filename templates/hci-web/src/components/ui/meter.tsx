@@ -2,7 +2,6 @@ import * as React from "react";
 import {
   chartSeriesClass,
   chartThickBandProps,
-  chartTrackOutlineProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/components/ui/chart";
@@ -12,8 +11,6 @@ export type MeterProps = React.ComponentProps<"div"> & {
   value: number;
   min?: number;
   max?: number;
-  /** Optional threshold bands drawn as tick marks (0–1 of track) */
-  ticks?: number[];
   series?: ChartSeriesToken | number;
   label?: string;
   showValue?: boolean;
@@ -24,7 +21,6 @@ function Meter({
   value,
   min = 0,
   max = 100,
-  ticks = [0.25, 0.5, 0.75],
   series = 2,
   label,
   showValue = true,
@@ -59,7 +55,7 @@ function Meter({
         </div>
       )}
       <svg
-        data-slot="meter-track"
+        data-slot="meter-value"
         viewBox="0 0 100 10"
         preserveAspectRatio="none"
         role="meter"
@@ -69,16 +65,7 @@ function Meter({
         aria-label={label}
         className="h-2.5 w-full overflow-visible"
       >
-        {/* Full track: outline only — no gray empty fill */}
-        <rect
-          x={0.5}
-          y={0.5}
-          width={99}
-          height={9}
-          className="stroke-border"
-          {...chartTrackOutlineProps}
-        />
-        {/* Value: brighter dim fill + full series outline */}
+        {/* Value band only — no empty/unfinished track */}
         {pct > 0 ? (
           <rect
             x={0.5}
@@ -92,20 +79,6 @@ function Meter({
             {...chartThickBandProps}
           />
         ) : null}
-        {ticks.map((t) => (
-          <line
-            key={t}
-            x1={t * 100}
-            x2={t * 100}
-            y1={0}
-            y2={10}
-            className="stroke-border"
-            strokeWidth={1}
-            strokeLinecap="butt"
-            vectorEffect="non-scaling-stroke"
-            shapeRendering="crispEdges"
-          />
-        ))}
       </svg>
     </div>
   );

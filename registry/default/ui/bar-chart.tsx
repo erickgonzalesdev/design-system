@@ -8,7 +8,6 @@ import {
   ChartTitle,
   chartSeriesClass,
   chartThickBandProps,
-  chartTrackOutlineProps,
   seriesToken,
   type ChartSeriesToken,
 } from "@/registry/default/ui/chart";
@@ -74,15 +73,7 @@ function BarChart({
                 className="h-2.5 w-full overflow-visible"
                 aria-hidden
               >
-                {/* Full track outline only — no gray empty fill */}
-                <rect
-                  x={0.5}
-                  y={0.5}
-                  width={99}
-                  height={9}
-                  className="stroke-border"
-                  {...chartTrackOutlineProps}
-                />
+                {/* Value band only — no empty/unfinished track */}
                 {pct > 0 ? (
                   <rect
                     x={0.5}
