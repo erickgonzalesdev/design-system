@@ -13,7 +13,7 @@
     "shadcn": {
       "ui": "@/registry/default/ui",
       "componentImports": ["^@/registry/default/(ui|blocks)(/|$)", "^@/components/ui(/|$)"],
-      "note": "See DESIGN.md for HCI rules: pure black, radius 0, Geist, amber signal only."
+      "note": "See DESIGN.md for HCI rules: pure black, radius 0, Geist, white primary, data accents only; Base UI for interactive atoms."
     }
   },
   "rules": {
@@ -75,7 +75,8 @@
     {
       "files": ["demo/**", "templates/**/gallery/**"],
       "rules": {
-        "shadcn/no-inline-styles": "off"
+        "shadcn/no-inline-styles": "off",
+        "shadcn/no-restyle": "off"
       }
     }
   ]

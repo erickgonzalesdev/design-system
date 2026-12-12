@@ -242,15 +242,34 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 ### Form
 
-`input` — black fill, mono type, hairline border, white focus ring. Height ~24–28px for dense HCI.
+`input` / `textarea` / `select` — black fill, mono type, hairline border, white focus ring. Dense heights (~24–28px for single-line).
+
+`checkbox` / `radio-group` / `switch` / `toggle` — Base UI primitives, **sharp geometry** (no pills). Checked / pressed states use white primary.
+
+`field` — label + control + description / error stack.
 
 ### Labels
 
 `label` — uppercase, wide tracking, secondary or accent ink.
 
+### Feedback & chrome
+
+`alert` — hairline status callout (default / destructive / success / warning).  
+`skeleton` — bordered pulse placeholder (no gray fill wash).  
+`empty` — centered empty-state composition.  
+`kbd` — mono key chrome.  
+`avatar` — square identity mark.  
+`breadcrumb` — path hierarchy.  
+`table` — dense mono data grid.  
+`tabs` — underline Base UI tabs (text-first, no segmented pill bar).  
+`progress` — value-band only (dim fill + outline); no empty track.  
+`dialog` / `tooltip` / `collapsible` — Base UI overlays and disclosure, sharp popups.
+
 ### Demo Strip
 
 `demo-strip` — interactive workstation strip: mode tabs, arm/disarm, capture counter. Composes button + label + mono data.
+
+HCI mirrors the [coss ui](https://coss.com/ui) registry shape (ui / particles / blocks) and Base UI foundation for interactive atoms, with HCI aesthetics instead of soft/rounded chrome.
 
 ### Visualization
 

@@ -15,6 +15,7 @@
     "deploy:cf": "npm run sync:registry && opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@opennextjs/cloudflare": "^1.21.0",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",

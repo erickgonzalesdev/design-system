@@ -8,7 +8,7 @@ Primary context for AI and human implementers. Prefer **`DESIGN.md`** as the mac
 2. No soft, pastel, or low-saturation colors. Use saturated, high-contrast colors.
 3. Sans-serif: **Geist**. Mono: **Geist Mono**. Serif: **Instrument Serif** only when strictly necessary — default UI never uses it.
 4. Prefer visible state, direct manipulation, and high information density over progressive disclosure.
-5. **Implement through shadcn/ui patterns**: CSS variables (`--background`, `--primary`, …), Tailwind utilities, copyable registry components (`cn` + `cva`).
+5. **Implement through shadcn/ui patterns**: CSS variables (`--background`, `--primary`, …), Tailwind utilities, copyable registry components (`cn` + `cva`). Interactive atoms use `@base-ui/react` (coss-aligned); keep expanding the registry toward the coss ui surface.
 6. Backgrounds are pure black (`#000000`) only. No gray fills. No gradient backgrounds. Separate regions with borders and signal color.
 7. Edit `DESIGN.md` and/or `tokens/hci.tokens.json`, then run `npm run tokens` / `npm run registry`.
 

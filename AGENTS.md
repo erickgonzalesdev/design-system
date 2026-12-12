@@ -10,12 +10,14 @@ Guidelines for AI agents working in this repository.
 
 ## Registry practices (inspired by [cosscom/ui](https://github.com/cosscom/ui))
 
-- UI atoms live in `registry/default/ui/{name}.tsx` (including visualization: `chart`, `sparkline`, `meter`, `bar-chart`, `line-chart`, `timeline`, `heat-strip`).
+- UI atoms live in `registry/default/ui/{name}.tsx` (forms, feedback, overlays, and visualization: `chart`, `sparkline`, `meter`, `bar-chart`, `line-chart`, `timeline`, `heat-strip`).
+- Interactive atoms that need a11y (checkbox, switch, tabs, dialog, tooltip, …) use **`@base-ui/react`** — same foundation as [coss ui](https://coss.com/ui) — styled for HCI (radius 0, mono labels, no pills).
 - Composed demos / blocks live in `registry/default/blocks/` (`demo-strip`, `viz-panel`).
 - Small pattern examples (**particles**) live in `registry/default/particles/p-{component}-{N}.tsx` and default-export `Particle`.
 - Import UI as `@/registry/default/ui/{name}` — never invent a parallel component tree.
 - Chart series use `--chart-1` … `--chart-5` / `{colors.data-*}` only — no raw palette strokes.
 - Thick filled geometry uses `chartThickBandProps` (SVG) or `chartThickMarkClass` (HTML); thin polylines stay solid stroke.
+- Keep expanding toward the coss ui surface area; prefer Base UI primitives over reinventing focus/keyboard behavior.
 - Set `data-slot` on root elements.
 - Own spacing inside atoms via `size` / `variant`; consumers should use layout (`gap`, `mt-*`, `w-full`) instead of restyling padding.
 
