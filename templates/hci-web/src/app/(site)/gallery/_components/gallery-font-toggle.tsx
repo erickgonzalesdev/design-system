@@ -48,8 +48,8 @@ export function GalleryFontToggle() {
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
           Demo defaults to Iosevka. Switch the entire UI — headlines, body,
-          labels, buttons, charts — to Geist or Terminus. Choice sticks across
-          routes.
+          labels, buttons, charts — to Geist, Terminus, or Spleen. Choice
+          sticks across routes.
         </p>
       </div>
 

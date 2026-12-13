@@ -9,6 +9,7 @@ export const demoFontOptions = [
   { id: "iosevka", label: "Iosevka", sample: "Iosevka · demo default" },
   { id: "geist", label: "Geist", sample: "Geist · opt-in" },
   { id: "terminus", label: "Terminus", sample: "Terminus · opt-in" },
+  { id: "spleen", label: "Spleen", sample: "Spleen · bitmap" },
 ] as const;
 
 export type DemoFontId = (typeof demoFontOptions)[number]["id"];
