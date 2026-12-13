@@ -37,6 +37,25 @@
   --tracking-body-sm: -0.28px;
 }
 
+/*
+  Root bleed: html/body stay on Cockpit dark by default. When an embed
+  wrapper is present, paint the document chrome to match so overscroll /
+  gutters don't flash pure black around cream/Normie surfaces.
+*/
+html:has(.hci-utopia),
+html:has(.hci-utopia) body {
+  background: #fffff8 !important;
+  color: #111111;
+  color-scheme: light;
+}
+
+html:has(.hci-normie),
+html:has(.hci-normie) body {
+  background: oklch(0.145 0 0) !important;
+  color: oklch(0.985 0 0);
+  color-scheme: dark;
+}
+
 /* ── Utopia (light Tufte paper) ───────────────────────────────────── */
 .hci-utopia {
   --radius: 0;
