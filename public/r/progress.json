@@ -14,9 +14,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/ui/progress.tsx",
+      "path": "registry/cockpit/ui/progress.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\n/**\n * Task progress — value band only (dim fill + outline), matching meter.\n * Track is structurally present for a11y but visually transparent.\n */\nfunction Progress({\n  className,\n  value = 0,\n  ...props\n}: ProgressPrimitive.Root.Props) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      value={value}\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n      {...props}\n    >\n      <ProgressPrimitive.Track\n        data-slot=\"progress-track\"\n        className=\"relative h-2.5 w-full overflow-hidden bg-transparent\"\n      >\n        <ProgressPrimitive.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"h-full border border-primary bg-primary/40 transition-[width]\"\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  );\n}\n\nexport { Progress };\n"
+      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\n/**\n * Task progress — value band only (dim fill + outline), matching meter.\n * Track is structurally present for a11y but visually transparent.\n */\nfunction Progress({\n  className,\n  value = 0,\n  ...props\n}: ProgressPrimitive.Root.Props) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      value={value}\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n      {...props}\n    >\n      <ProgressPrimitive.Track\n        data-slot=\"progress-track\"\n        className=\"relative h-2.5 w-full overflow-hidden bg-transparent\"\n      >\n        <ProgressPrimitive.Indicator\n          data-slot=\"progress-indicator\"\n          className=\"h-full border border-primary bg-primary/40 transition-[width]\"\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  );\n}\n\nexport { Progress };\n"
     }
   ]
 }

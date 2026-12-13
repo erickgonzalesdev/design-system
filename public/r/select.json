@@ -3,7 +3,7 @@
   "name": "select",
   "type": "registry:ui",
   "title": "Select",
-  "description": "Native select with HCI chrome.",
+  "description": "Native select with Cockpit chrome.",
   "dependencies": [
     "clsx",
     "tailwind-merge"
@@ -14,9 +14,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/ui/select.tsx",
+      "path": "registry/cockpit/ui/select.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/default/lib/control\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\n/** Native select styled as HCI — dense mono, sharp edges. */\nfunction Select({ className, ...props }: React.ComponentProps<\"select\">) {\n  return (\n    <select\n      data-slot=\"select\"\n      className={cn(\n        \"flex h-7 appearance-none py-1\",\n        hciFieldControlClass,\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Select };\n"
+      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/cockpit/lib/control\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\n/** Native select styled as HCI — dense mono, sharp edges. */\nfunction Select({ className, ...props }: React.ComponentProps<\"select\">) {\n  return (\n    <select\n      data-slot=\"select\"\n      className={cn(\n        \"flex h-7 appearance-none py-1\",\n        hciFieldControlClass,\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Select };\n"
     }
   ]
 }

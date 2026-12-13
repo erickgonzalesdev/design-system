@@ -1,17 +1,17 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "hci",
+  "name": "cockpit",
   "homepage": "https://github.com/erickgonzalesdev/design-system",
   "items": [
     {
       "name": "theme",
       "type": "registry:theme",
-      "title": "HCI Theme",
-      "description": "Pure black, radius 0, Geist, minimal text-first — mapped to shadcn CSS variables.",
+      "title": "Cockpit Theme",
+      "description": "Pure black, radius 0, Terminus, minimal text-first — mapped to shadcn CSS variables.",
       "cssVars": {
         "theme": {
-          "font-sans": "Geist, \"Geist-Variable\", ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "\"Geist Mono\", \"GeistMono-Variable\", ui-monospace, monospace",
+          "font-sans": "Terminus, ui-monospace, monospace",
+          "font-mono": "Terminus, ui-monospace, monospace",
           "radius": "0"
         },
         "light": {
@@ -85,12 +85,12 @@
       },
       "files": [
         {
-          "path": "registry/default/globals.css",
+          "path": "registry/cockpit/globals.css",
           "type": "registry:style",
           "target": "app/globals.css"
         },
         {
-          "path": "registry/default/lib/utils.ts",
+          "path": "registry/cockpit/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/utils.ts"
         }
@@ -100,14 +100,14 @@
       "name": "utils",
       "type": "registry:lib",
       "title": "cn helper",
-      "description": "clsx + tailwind-merge utility used by HCI components.",
+      "description": "clsx + tailwind-merge utility used by Cockpit components.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "files": [
         {
-          "path": "registry/default/lib/utils.ts",
+          "path": "registry/cockpit/lib/utils.ts",
           "type": "registry:lib"
         }
       ]
@@ -119,7 +119,7 @@
       "description": "clamp / toPercent helpers for meters and scales.",
       "files": [
         {
-          "path": "registry/default/lib/math.ts",
+          "path": "registry/cockpit/lib/math.ts",
           "type": "registry:lib",
           "target": "lib/math.ts"
         }
@@ -129,10 +129,10 @@
       "name": "control",
       "type": "registry:lib",
       "title": "Control chrome",
-      "description": "Shared HCI focus/field/label class strings.",
+      "description": "Shared Cockpit focus/field/label class strings.",
       "files": [
         {
-          "path": "registry/default/lib/control.ts",
+          "path": "registry/cockpit/lib/control.ts",
           "type": "registry:lib",
           "target": "lib/control.ts"
         }
@@ -142,7 +142,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Sharp, uppercase HCI button with default / primary / ghost variants.",
+      "description": "Sharp, uppercase Cockpit button with default / primary / ghost variants.",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -154,7 +154,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/button.tsx",
+          "path": "registry/cockpit/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -174,7 +174,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/badge.tsx",
+          "path": "registry/cockpit/ui/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -193,7 +193,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/card.tsx",
+          "path": "registry/cockpit/ui/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -213,7 +213,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/input.tsx",
+          "path": "registry/cockpit/ui/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -233,7 +233,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/label.tsx",
+          "path": "registry/cockpit/ui/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -252,7 +252,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/separator.tsx",
+          "path": "registry/cockpit/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -261,7 +261,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart primitives",
-      "description": "Shared HCI chart frame, legend, series tokens, and scale helpers.",
+      "description": "Shared Cockpit chart frame, legend, series tokens, and scale helpers.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -271,7 +271,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/chart.tsx",
+          "path": "registry/cockpit/ui/chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -291,7 +291,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/sparkline.tsx",
+          "path": "registry/cockpit/ui/sparkline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -312,7 +312,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/meter.tsx",
+          "path": "registry/cockpit/ui/meter.tsx",
           "type": "registry:ui"
         }
       ]
@@ -321,7 +321,7 @@
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "Bar chart",
-      "description": "Horizontal bar chart framed with HCI chrome.",
+      "description": "Horizontal bar chart framed with Cockpit chrome.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -332,7 +332,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/bar-chart.tsx",
+          "path": "registry/cockpit/ui/bar-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -352,7 +352,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/line-chart.tsx",
+          "path": "registry/cockpit/ui/line-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -372,7 +372,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/timeline.tsx",
+          "path": "registry/cockpit/ui/timeline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -392,7 +392,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/heat-strip.tsx",
+          "path": "registry/cockpit/ui/heat-strip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -417,7 +417,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/blocks/demo-strip.tsx",
+          "path": "registry/cockpit/blocks/demo-strip.tsx",
           "type": "registry:component"
         }
       ]
@@ -445,7 +445,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/blocks/viz-panel.tsx",
+          "path": "registry/cockpit/blocks/viz-panel.tsx",
           "type": "registry:component"
         }
       ]
@@ -460,7 +460,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-button-1.tsx",
+          "path": "registry/cockpit/particles/p-button-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -478,7 +478,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-card-1.tsx",
+          "path": "registry/cockpit/particles/p-card-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -494,7 +494,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-input-1.tsx",
+          "path": "registry/cockpit/particles/p-input-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -510,7 +510,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-line-chart-1.tsx",
+          "path": "registry/cockpit/particles/p-line-chart-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -530,7 +530,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/textarea.tsx",
+          "path": "registry/cockpit/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -551,7 +551,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/checkbox.tsx",
+          "path": "registry/cockpit/ui/checkbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -571,7 +571,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/switch.tsx",
+          "path": "registry/cockpit/ui/switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -591,7 +591,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/radio-group.tsx",
+          "path": "registry/cockpit/ui/radio-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -600,7 +600,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Native select with HCI chrome.",
+      "description": "Native select with Cockpit chrome.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -611,7 +611,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/select.tsx",
+          "path": "registry/cockpit/ui/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -631,7 +631,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/field.tsx",
+          "path": "registry/cockpit/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -651,7 +651,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/alert.tsx",
+          "path": "registry/cockpit/ui/alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -670,7 +670,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/skeleton.tsx",
+          "path": "registry/cockpit/ui/skeleton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -689,7 +689,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/empty.tsx",
+          "path": "registry/cockpit/ui/empty.tsx",
           "type": "registry:ui"
         }
       ]
@@ -708,7 +708,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/kbd.tsx",
+          "path": "registry/cockpit/ui/kbd.tsx",
           "type": "registry:ui"
         }
       ]
@@ -727,7 +727,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/avatar.tsx",
+          "path": "registry/cockpit/ui/avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -746,7 +746,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/breadcrumb.tsx",
+          "path": "registry/cockpit/ui/breadcrumb.tsx",
           "type": "registry:ui"
         }
       ]
@@ -765,7 +765,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/table.tsx",
+          "path": "registry/cockpit/ui/table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -785,7 +785,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/tabs.tsx",
+          "path": "registry/cockpit/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -807,7 +807,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/toggle.tsx",
+          "path": "registry/cockpit/ui/toggle.tsx",
           "type": "registry:ui"
         }
       ]
@@ -827,7 +827,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/progress.tsx",
+          "path": "registry/cockpit/ui/progress.tsx",
           "type": "registry:ui"
         }
       ]
@@ -847,7 +847,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/dialog.tsx",
+          "path": "registry/cockpit/ui/dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -867,7 +867,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/tooltip.tsx",
+          "path": "registry/cockpit/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -887,7 +887,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui/collapsible.tsx",
+          "path": "registry/cockpit/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -902,7 +902,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-alert-1.tsx",
+          "path": "registry/cockpit/particles/p-alert-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -917,7 +917,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-tabs-1.tsx",
+          "path": "registry/cockpit/particles/p-tabs-1.tsx",
           "type": "registry:block"
         }
       ]
@@ -932,7 +932,7 @@
       ],
       "files": [
         {
-          "path": "registry/default/particles/p-table-1.tsx",
+          "path": "registry/cockpit/particles/p-table-1.tsx",
           "type": "registry:block"
         }
       ]

@@ -6,7 +6,7 @@
   "description": "clamp / toPercent helpers for meters and scales.",
   "files": [
     {
-      "path": "registry/default/lib/math.ts",
+      "path": "registry/cockpit/lib/math.ts",
       "type": "registry:lib",
       "target": "lib/math.ts",
       "content": "/** Clamp a number into [min, max]. */\nexport function clamp(value: number, min: number, max: number): number {\n  return Math.min(max, Math.max(min, value));\n}\n\n/** Map value in [min, max] to a 0–100 percentage. */\nexport function toPercent(value: number, min = 0, max = 100): number {\n  if (max === min) return 0;\n  return ((clamp(value, min, max) - min) / (max - min)) * 100;\n}\n"

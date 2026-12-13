@@ -10,9 +10,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/particles/p-input-1.tsx",
+      "path": "registry/cockpit/particles/p-input-1.tsx",
       "type": "registry:block",
-      "content": "import { Input } from \"@/registry/default/ui/input\";\nimport { Label } from \"@/registry/default/ui/label\";\n\nexport default function Particle() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-1\">\n      <Label htmlFor=\"hci-particle-channel\">Channel ID</Label>\n      <Input id=\"hci-particle-channel\" defaultValue=\"CH-A · -12.4 dB\" />\n    </div>\n  );\n}\n"
+      "content": "import { Input } from \"@/registry/cockpit/ui/input\";\nimport { Label } from \"@/registry/cockpit/ui/label\";\n\nexport default function Particle() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-1\">\n      <Label htmlFor=\"hci-particle-channel\">Channel ID</Label>\n      <Input id=\"hci-particle-channel\" defaultValue=\"CH-A · -12.4 dB\" />\n    </div>\n  );\n}\n"
     }
   ]
 }

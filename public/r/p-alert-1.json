@@ -9,9 +9,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/particles/p-alert-1.tsx",
+      "path": "registry/cockpit/particles/p-alert-1.tsx",
       "type": "registry:block",
-      "content": "import { Alert, AlertDescription, AlertTitle } from \"@/registry/default/ui/alert\";\n\nexport default function Particle() {\n  return (\n    <Alert variant=\"warning\">\n      <AlertTitle>Thermal warn</AlertTitle>\n      <AlertDescription>Channel C approaching limit · 38°</AlertDescription>\n    </Alert>\n  );\n}\n"
+      "content": "import { Alert, AlertDescription, AlertTitle } from \"@/registry/cockpit/ui/alert\";\n\nexport default function Particle() {\n  return (\n    <Alert variant=\"warning\">\n      <AlertTitle>Thermal warn</AlertTitle>\n      <AlertDescription>Channel C approaching limit · 38°</AlertDescription>\n    </Alert>\n  );\n}\n"
     }
   ]
 }

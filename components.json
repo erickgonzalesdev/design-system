@@ -5,15 +5,15 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "registry/default/globals.css",
+    "css": "registry/cockpit/globals.css",
     "baseColor": "neutral",
     "cssVariables": true
   },
   "aliases": {
-    "components": "@/registry/default/ui",
-    "utils": "@/registry/default/lib/utils",
-    "ui": "@/registry/default/ui",
-    "lib": "@/registry/default/lib",
+    "components": "@/registry/cockpit/ui",
+    "utils": "@/registry/cockpit/lib/utils",
+    "ui": "@/registry/cockpit/ui",
+    "lib": "@/registry/cockpit/lib",
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide"

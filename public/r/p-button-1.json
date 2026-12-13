@@ -9,9 +9,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/particles/p-button-1.tsx",
+      "path": "registry/cockpit/particles/p-button-1.tsx",
       "type": "registry:block",
-      "content": "import { Button } from \"@/registry/default/ui/button\";\n\nexport default function Particle() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Button size=\"sm\">Default</Button>\n      <Button size=\"sm\" variant=\"primary\">\n        Primary\n      </Button>\n      <Button size=\"sm\" variant=\"ghost\">\n        Ghost\n      </Button>\n      <Button size=\"sm\" variant=\"destructive\">\n        Destroy\n      </Button>\n    </div>\n  );\n}\n"
+      "content": "import { Button } from \"@/registry/cockpit/ui/button\";\n\nexport default function Particle() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <Button size=\"sm\">Default</Button>\n      <Button size=\"sm\" variant=\"primary\">\n        Primary\n      </Button>\n      <Button size=\"sm\" variant=\"ghost\">\n        Ghost\n      </Button>\n      <Button size=\"sm\" variant=\"destructive\">\n        Destroy\n      </Button>\n    </div>\n  );\n}\n"
     }
   ]
 }

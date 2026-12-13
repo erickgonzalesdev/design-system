@@ -1,6 +1,6 @@
 # Deploy HCI live demo to Cloudflare
 
-The live demo **is** [`templates/hci-web`](templates/hci-web) (Next.js + OpenNext).  
+The live demo **is** [`templates/cockpit-web`](templates/cockpit-web) (Next.js + OpenNext).  
 Do **not** run bare `npx wrangler deploy` from the monorepo root without a config — Wrangler will fail with a workspace detection error.
 
 ## Cloudflare dashboard (Git connected)
@@ -18,17 +18,17 @@ Use a **Worker** connected to this repo (OpenNext targets Workers; this replaces
 | **Deploy command** | `npx wrangler deploy` | `npx wrangler preview` |
 | **Branch** | `main` | feature / PR branches |
 
-Root [`wrangler.jsonc`](wrangler.jsonc) points at `templates/hci-web/.open-next/*` and includes `"previews": {}` so `wrangler preview` works.
+Root [`wrangler.jsonc`](wrangler.jsonc) points at `templates/cockpit-web/.open-next/*` and includes `"previews": {}` so `wrangler preview` works.
 
 ### Alternate: Root directory = app
 
 | Setting | Value |
 | --- | --- |
-| **Root directory** | `templates/hci-web` |
+| **Root directory** | `templates/cockpit-web` |
 | **Build command** | `node ../../scripts/build-registry.mjs && node scripts/sync-registry.mjs && npx opennextjs-cloudflare build` |
 | **Deploy command** | `npx wrangler deploy` |
 
-Cloudflare installs dependencies from `templates/hci-web/package.json` (includes `wrangler` + `@opennextjs/cloudflare`).
+Cloudflare installs dependencies from `templates/cockpit-web/package.json` (includes `wrangler` + `@opennextjs/cloudflare`).
 
 ## Local
 
@@ -41,5 +41,5 @@ npm run pages:deploy   # opennextjs-cloudflare deploy (wrangler login required)
 
 1. **`worker.js` was not found** — Build never ran OpenNext. Use `npm run build` (or `npm run pages:build`); do not deploy after a plain `next build` only.
 2. **`previews` block required** — PR builds use `npx wrangler preview`. Root + template `wrangler.jsonc` must include `"previews": {}`.
-3. **Workspace error** — Root directory must be `templates/hci-web`, *or* Root = `/` with the root `wrangler.jsonc`.
+3. **Workspace error** — Root directory must be `templates/cockpit-web`, *or* Root = `/` with the root `wrangler.jsonc`.
 4. **Secrets** — Optional: `NEXT_PUBLIC_SITE_URL=https://<your-worker>.workers.dev` for install snippets.
