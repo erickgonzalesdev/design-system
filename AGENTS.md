@@ -12,7 +12,7 @@ Read [`SYSTEMS.md`](SYSTEMS.md) first. Systems: **Cockpit** (primary/complete), 
 
 1. Read [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) before changing Cockpit UI.
 2. Prefer the **shadcn registry** path: `registry/cockpit/ui`, `registry/cockpit/blocks`, `registry/cockpit/particles`.
-3. Cockpit aesthetics: pure black `#000`, `--radius: 0`, **Terminus** for UI type. Minimal and text-centric — prefer type/whitespace over borders, icon rows, boxed tags, and accent swatches. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles. **Thick filled marks** (bars, meters, heat cells, plot/legend/timeline squares) use **dim fill (~40%) + full-chroma outline** — never solid neon slabs.
+3. Cockpit aesthetics: pure black `#000`, `--radius: 0`, **Terminus** for UI type. Minimal and text-centric — prefer type/whitespace over borders, icon rows, boxed tags, and accent swatches. When an icon is necessary, use **Terminus Unicode** (`Icon` / `cockpitGlyphs`) — not Lucide, Phosphor, or SVG pictograms. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles. **Thick filled marks** (bars, meters, heat cells, plot/legend/timeline squares) use **dim fill (~40%) + full-chroma outline** — never solid neon slabs.
 
 ## Registry practices (shadcn)
 

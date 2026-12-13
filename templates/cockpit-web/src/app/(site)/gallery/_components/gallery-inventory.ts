@@ -18,6 +18,7 @@ export const galleryUiAtoms = [
   "empty",
   "field",
   "heat-strip",
+  "icon",
   "input",
   "kbd",
   "label",
