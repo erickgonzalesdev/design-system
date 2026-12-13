@@ -39,7 +39,7 @@ export default async function LandingPage() {
               Product sites and signed-in apps without soft chrome
             </h1>
             <p className="max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
-              Next.js, Supabase, Cloudflare, shadcn. Pure black, radius 0, Geist.
+              Next.js, Supabase, Cloudflare, shadcn. Pure black, radius 0, Terminus.
               Type leads; borders and color stay quiet.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-2">
