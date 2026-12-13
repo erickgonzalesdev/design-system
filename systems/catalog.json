@@ -1,0 +1,28 @@
+{
+  "systems": [
+    {
+      "id": "cockpit",
+      "label": "Cockpit",
+      "blurb": "HUD · Terminus",
+      "demoPath": "/",
+      "galleryPath": "/gallery",
+      "devPort": 3000
+    },
+    {
+      "id": "utopia",
+      "label": "Utopia",
+      "blurb": "Tufte · scholastic",
+      "demoPath": "/utopia",
+      "galleryPath": "/utopia/gallery",
+      "devPort": 3001
+    },
+    {
+      "id": "normie",
+      "label": "Normie",
+      "blurb": "Lyra · Geist",
+      "demoPath": "/normie",
+      "galleryPath": "/normie/gallery",
+      "devPort": 3002
+    }
+  ]
+}
