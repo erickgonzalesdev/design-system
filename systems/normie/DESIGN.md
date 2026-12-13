@@ -1,76 +1,85 @@
 ---
 version: alpha
 name: Normie
-description: Slightly altered default web-app UI — Geist/Vercel colors, Geist Mono type, radius 0 (Lyra/Sera-sharp). Shipped as shadcn theme + registry + finished Next.js template.
+description: Default product UI based on shadcn preset buFzo9A — Lyra (sharp), Neutral, Geist, Phosphor. Shipped as shadcn theme + registry + finished Next.js template.
+preset: buFzo9A
 ---
 
 # Normie
 
-Normie is a finished **UI system** for ordinary product apps: settings, dashboards, auth, tables — the “default good web app” look, deliberately boring in a useful way. It tracks **shadcn default** structure, **Geist / Vercel** color language, and **Geist Mono** as the UI face, with **radius 0** (sharp, like shadcn Lyra/Sera — no soft pills).
+Normie is a finished **UI system** for ordinary product apps: settings, dashboards, auth, tables — the “default good web app” look. It is based on shadcn preset **`buFzo9A`**:
+
+| Field | Value |
+| --- | --- |
+| Style | **Lyra** (boxy / sharp) |
+| Base / theme / charts | **Neutral** |
+| Font | **Geist** (heading inherits) |
+| Radius | **0** (none — force sharp) |
+| Icons | **Phosphor** |
+| Menu | Default / Bold |
+
+Source: [ui.shadcn.com/create?preset=buFzo9A](https://ui.shadcn.com/create?preset=buFzo9A). Re-apply with `npx shadcn@latest init --preset buFzo9A` (or `apply`) when expanding the registry.
 
 ## Key characteristics
 
-- Light-first with a proper dark theme (not dark-only)
-- Vercel-ish neutrals: `#fafafa` paper, `#171717` ink / primary, soft borders `#ebebeb`
-- Focus / signal blue `#006bff` (light) / `#47a8ff` (dark) for rings and selected emphasis
-- **Geist Mono** for UI type (buttons, labels, body in the template) — technical but approachable
-- **`--radius: 0`** everywhere — no rounded corners
-- Familiar shadcn component shapes and density — only slightly altered from stock
-- Cards and panels may use subtle surface lifts (`#ffffff` on `#fafafa`) — still sharp edges
+- Light + dark Neutral oklch surfaces (shadcn stock, not custom Vercel blues)
+- **Geist** sans for UI; Geist Mono only for code / `font-mono`
+- **`--radius: 0`** + Lyra `rounded-none` atoms — no soft corners
+- Primary near-black (light) / near-white (dark); accent mirrors primary
+- Charts are gray sequential (no hue)
+- Familiar shadcn density and variants
 
 ## Typography
 
 | Role | Face |
 | --- | --- |
-| Sans / UI / body | `"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace` |
-| Mono / code | same stack |
+| Sans / UI / body / heading | `"Geist", ui-sans-serif, system-ui, sans-serif` |
+| Mono / code | `"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace` |
 
-Tracking slightly tight on larger sizes (`-0.01em`–`-0.02em`). Weights 400–600 only.
+Weights 400–600. Tracking slightly tight on larger sizes.
 
-## Color (Geist / Vercel–inspired)
+## Color (shadcn Neutral / buFzo9A)
+
+CSS uses **oklch** from the preset. Approximate intent:
 
 ### Light
 
-- Background `#fafafa` · Foreground `#171717`
-- Card `#ffffff` · Muted `#f2f2f2` · Muted fg `#666666`
-- Primary `#171717` · Primary fg `#ffffff`
-- Border `#ebebeb` · Input `#e0e0e0` · Ring `#006bff`
-- Destructive `#dc2626`
+- Background `oklch(1 0 0)` · Foreground `oklch(0.145 0 0)`
+- Card / popover white · Muted / secondary `oklch(0.97 0 0)` · Muted fg `oklch(0.556 0 0)`
+- Primary / accent `oklch(0.205 0 0)` · on-primary `oklch(0.985 0 0)`
+- Border / input `oklch(0.922 0 0)` · Ring `oklch(0.708 0 0)`
+- Destructive `oklch(0.577 0.245 27.325)`
+- Charts: gray ladder `0.87` → `0.269`
 
 ### Dark
 
-- Background `#0a0a0a` · Foreground `#ededed`
-- Card `#111111` · Muted `#1a1a1a` · Muted fg `#a1a1a1`
-- Primary `#ededed` · Primary fg `#0a0a0a`
-- Border `#2e2e2e` · Input `#3d3d3d` · Ring `#47a8ff`
-
-### Charts
-
-Neutral sequential / categorical OK — prefer muted blues/grays over Cockpit neon. Example: `#171717`, `#666666`, `#006bff`, `#47a8ff`, `#a1a1a1`.
+- Background `oklch(0.145 0 0)` · Foreground `oklch(0.985 0 0)`
+- Card / popover `oklch(0.205 0 0)` · Muted / secondary `oklch(0.269 0 0)`
+- Primary / accent `oklch(0.922 0 0)` · on-primary `oklch(0.205 0 0)`
+- Border `oklch(1 0 0 / 10%)` · Input `oklch(1 0 0 / 15%)` · Ring `oklch(0.556 0 0)`
+- Destructive `oklch(0.704 0.191 22.216)`
 
 ```yaml
-colors:
-  canvas: "#fafafa"
-  canvas-dark: "#0a0a0a"
-  ink: "#171717"
-  ink-dark: "#ededed"
-  primary: "#171717"
-  ring: "#006bff"
-  border: "#ebebeb"
+preset: buFzo9A
+style: lyra
+baseColor: neutral
+font: geist
+radius: 0
+iconLibrary: phosphor
 ```
 
 ## Layout & composition
 
 - Standard app shells: sidebar or top nav, content column, settings forms
-- Default shadcn density; prefer clear hierarchy over instrument density
-- Sharp separators; no soft shadow stacks — one quiet shadow max if needed for overlays
+- Lyra density (compact controls, `text-xs` buttons)
+- Sharp separators; quiet borders — no soft shadow stacks
 
 ## Components (shadcn)
 
-Stock shadcn patterns under `registry/normie/`, restyled with Normie tokens and `radius: 0`. Prefer familiar variants (`default`, `secondary`, `outline`, `ghost`, `destructive`) so the system feels “normal.”
+Lyra-shaped atoms under `registry/normie/` with Normie Neutral tokens. Prefer stock variants (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`). Icons from **Phosphor** when adding chrome.
 
 ## Do / don’t
 
-**Do:** light+dark, Geist Mono, Vercel neutrals + blue ring, sharp corners, ordinary app IA.
+**Do:** stay on `buFzo9A` Neutral/Lyra/Geist, radius 0, Phosphor, light+dark, ordinary app IA.
 
-**Don’t:** Cockpit neons, Tufte cream/serif, large border-radius, playful marketing gradients, purple-on-white AI cliché themes.
+**Don’t:** Cockpit neons, Utopia cream/serif, blue focus rings from older Normie drafts, Geist Mono as the UI face, large border-radius.

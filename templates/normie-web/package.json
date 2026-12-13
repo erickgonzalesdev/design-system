@@ -2,7 +2,7 @@
   "name": "@hci/normie-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Normie finished web template — Geist Mono + Vercel colors, radius 0",
+  "description": "Normie finished web template — shadcn preset buFzo9A (Lyra, Neutral, Geist, radius 0)",
   "scripts": {
     "dev": "next dev --port 3002",
     "build": "next build",

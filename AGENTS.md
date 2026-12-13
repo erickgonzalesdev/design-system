@@ -30,7 +30,7 @@ Read [`SYSTEMS.md`](SYSTEMS.md) first. Systems: **Cockpit** (primary/complete), 
 ## Utopia & Normie (scaffolds)
 
 - Utopia: `systems/utopia/DESIGN.md`, `registry/utopia/`, `templates/utopia-web` — Tufte paper/serif/margin notes; gray-first charts.
-- Normie: `systems/normie/DESIGN.md`, `registry/normie/`, `templates/normie-web` — Geist Mono, Vercel neutrals, radius 0.
+- Normie: `systems/normie/DESIGN.md`, `registry/normie/`, `templates/normie-web` — shadcn preset `buFzo9A` (Lyra, Neutral, Geist, radius 0, Phosphor).
 - Grow each registry in place; keep `/gallery` honest as atoms land.
 
 ## Lint

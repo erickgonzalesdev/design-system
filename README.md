@@ -8,7 +8,7 @@ See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model.
 | --- | --- |
 | **Cockpit** | Dense HUD / instrument (most complete) |
 | **Utopia** | Tufte + scholastic calm (scaffold) |
-| **Normie** | Sharp default product UI (scaffold) |
+| **Normie** | shadcn `buFzo9A` Lyra/Neutral/Geist (scaffold) |
 
 ## Cockpit (active)
 

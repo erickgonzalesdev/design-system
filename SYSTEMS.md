@@ -18,7 +18,7 @@ Systems are **built on [shadcn/ui](https://ui.shadcn.com)** (CSS variables, regi
 | --- | --- | --- | --- | --- | --- |
 | **cockpit** | Active | Dense HUD / instrument — pure black, radius 0, Terminus | [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) | [`registry/cockpit`](registry/cockpit) | [`templates/cockpit-web`](templates/cockpit-web) |
 | **utopia** | Scaffold | Tufte + scholastic calm — cream paper, serif, margin notes, high data-ink | [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) | [`registry/utopia`](registry/utopia) | [`templates/utopia-web`](templates/utopia-web) |
-| **normie** | Scaffold | Default product app — Geist Mono, Vercel/Geist colors, radius 0 | [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) | [`registry/normie`](registry/normie) | [`templates/normie-web`](templates/normie-web) |
+| **normie** | Scaffold | Default product app — shadcn `buFzo9A` (Lyra, Neutral, Geist, radius 0, Phosphor) | [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) | [`registry/normie`](registry/normie) | [`templates/normie-web`](templates/normie-web) |
 
 Root [`DESIGN.md`](DESIGN.md) points at the **primary** system (Cockpit) for tooling that expects a root design file.
 
