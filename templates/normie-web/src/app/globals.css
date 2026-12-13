@@ -46,6 +46,35 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-sans);
+  /* Additive Geist craft — does not override Neutral theme keys */
+  --color-normie-link: var(--normie-link);
+  --color-normie-link-deep: var(--normie-link-deep);
+  --color-normie-warning: var(--normie-warning);
+  --color-normie-error: var(--normie-error);
+  --spacing-normie-xxs: var(--normie-space-xxs);
+  --spacing-normie-xs: var(--normie-space-xs);
+  --spacing-normie-sm: var(--normie-space-sm);
+  --spacing-normie-md: var(--normie-space-md);
+  --spacing-normie-lg: var(--normie-space-lg);
+  --spacing-normie-xl: var(--normie-space-xl);
+  --spacing-normie-2xl: var(--normie-space-2xl);
+  --spacing-normie-3xl: var(--normie-space-3xl);
+  --spacing-normie-4xl: var(--normie-space-4xl);
+  --spacing-normie-5xl: var(--normie-space-5xl);
+  --spacing-normie-section: var(--normie-space-section);
+  --text-display-xl: 48px;
+  --text-display-xl--line-height: 1;
+  --text-display-lg: 32px;
+  --text-display-lg--line-height: 40px;
+  --text-display-md: 24px;
+  --text-display-md--line-height: 32px;
+  --text-display-sm: 20px;
+  --text-display-sm--line-height: 28px;
+  --tracking-display-xl: -2.4px;
+  --tracking-display-lg: -1.28px;
+  --tracking-display-md: -0.96px;
+  --tracking-display-sm: -0.6px;
+  --tracking-body-sm: -0.28px;
 }
 
 :root {
@@ -81,6 +110,24 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Geist / Vercel craft (additive) */
+  --normie-link: #0070f3;
+  --normie-link-deep: #0761d1;
+  --normie-link-soft: #d3e5ff;
+  --normie-warning: #f5a623;
+  --normie-error: #ee0000;
+  --normie-space-xxs: 4px;
+  --normie-space-xs: 8px;
+  --normie-space-sm: 12px;
+  --normie-space-md: 16px;
+  --normie-space-lg: 24px;
+  --normie-space-xl: 32px;
+  --normie-space-2xl: 40px;
+  --normie-space-3xl: 48px;
+  --normie-space-4xl: 64px;
+  --normie-space-5xl: 96px;
+  --normie-space-section: 192px;
 }
 
 .dark {

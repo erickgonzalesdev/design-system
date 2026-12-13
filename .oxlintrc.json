@@ -109,11 +109,14 @@
     {
       "files": [
         "templates/**/gallery/**",
-        "templates/utopia-web/src/app/**"
+        "templates/utopia-web/src/app/**",
+        "templates/normie-web/src/app/**"
       ],
       "rules": {
         "shadcn/no-inline-styles": "off",
-        "shadcn/no-restyle": "off"
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-raw-colors": "off"
       }
     },
     {
