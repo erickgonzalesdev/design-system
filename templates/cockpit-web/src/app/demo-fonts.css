@@ -1,4 +1,4 @@
-/* Demo type — Terminus for the whole template UI. */
+/* Demo type — Terminus for Cockpit surfaces only (not Utopia / Normie embeds). */
 @font-face {
   font-family: "Terminus";
   src: url("/fonts/TerminusTTF-4.49.3.ttf") format("truetype");
@@ -15,20 +15,21 @@
   font-display: swap;
 }
 
-/*
-  Keep Terminus on the whole demo stack (beats any leftover theme defaults).
-*/
 :root {
   --hci-font-sans: "Terminus", ui-monospace, monospace;
   --hci-font-mono: "Terminus", ui-monospace, monospace;
 }
 
-html,
-html body,
-html .font-sans {
+/*
+  Terminus on Cockpit chrome. Utopia/Normie wrappers (.hci-utopia / .hci-normie)
+  set their own faces with !important in systems-themes.css.
+*/
+html:not(:has(.hci-utopia)):not(:has(.hci-normie)),
+html:not(:has(.hci-utopia)):not(:has(.hci-normie)) body,
+html:not(:has(.hci-utopia)):not(:has(.hci-normie)) .font-sans {
   font-family: var(--hci-font-sans) !important;
 }
 
-html .font-mono {
+html:not(:has(.hci-utopia)):not(:has(.hci-normie)) .font-mono {
   font-family: var(--hci-font-mono) !important;
 }

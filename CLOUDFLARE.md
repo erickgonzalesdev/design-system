@@ -1,6 +1,7 @@
 # Deploy HCI live demo to Cloudflare
 
 The live demo **is** [`templates/cockpit-web`](templates/cockpit-web) (Next.js + OpenNext).  
+It hosts all three systems: Cockpit `/`, Utopia `/utopia`, Normie `/normie` (scoped theme embeds + System switcher).  
 Do **not** run bare `npx wrangler deploy` from the monorepo root without a config — Wrangler will fail with a workspace detection error.
 
 ## Cloudflare dashboard (Git connected)

@@ -22,13 +22,27 @@ Systems are **built on [shadcn/ui](https://ui.shadcn.com)** (CSS variables, regi
 
 Root [`DESIGN.md`](DESIGN.md) points at the **primary** system (Cockpit) for tooling that expects a root design file.
 
-## Ports
+## Ports (standalone apps)
 
 | System | Dev command | Port |
 | --- | --- | --- |
 | Cockpit | `npm run template` | 3000 |
 | Utopia | `npm run template:utopia` | 3001 |
 | Normie | `npm run template:normie` | 3002 |
+
+## Demo site switcher
+
+The **deployed demo** is [`templates/cockpit-web`](templates/cockpit-web). Utopia and Normie are **embedded** there with scoped theme wrappers so aesthetics stay isolated:
+
+| System | Demo path |
+| --- | --- |
+| Cockpit | `/` · `/gallery` |
+| Utopia | `/utopia` · `/utopia/gallery` |
+| Normie | `/normie` · `/normie/gallery` |
+
+A **System** switcher in each shell hard-navigates between those paths. Catalog: [`systems/catalog.json`](systems/catalog.json).
+
+Standalone Utopia/Normie apps keep the same switcher, linking to sibling ports (`:3000` / `:3001` / `:3002`) or `NEXT_PUBLIC_COCKPIT_URL` / `NEXT_PUBLIC_UTOPIA_URL` / `NEXT_PUBLIC_NORMIE_URL`.
 
 ## Adding / expanding a system
 

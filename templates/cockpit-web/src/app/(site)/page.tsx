@@ -8,19 +8,24 @@ import { SiteHeader } from "./_components/site-header";
 
 const features = [
   {
-    title: "Marketing / product",
-    body: "Public landing and content pages on a pure black canvas with dense mono labels.",
+    title: "Cockpit",
+    body: "Dense HUD — pure black, Terminus, Plasticity data hues. This page.",
     href: "/",
   },
   {
-    title: "Design gallery",
-    body: "Live visual demo of tokens, controls, viz, and app surfaces.",
-    href: "/gallery",
+    title: "Utopia",
+    body: "Tufte / scholastic calm — cream paper, serif, margin notes.",
+    href: "/utopia",
   },
   {
-    title: "Ops console",
-    body: "Optional dense console surfaces when you need instrument-panel UI.",
-    href: "/console",
+    title: "Normie",
+    body: "shadcn Lyra + Neutral + Geist — ordinary product chrome, radius 0.",
+    href: "/normie",
+  },
+  {
+    title: "Design gallery",
+    body: "Live Cockpit visual demo of tokens, controls, viz, and app surfaces.",
+    href: "/gallery",
   },
 ] as const;
 
@@ -84,11 +89,11 @@ export default async function LandingPage() {
             <div className="flex flex-col gap-3">
               <Eyebrow>Surfaces</Eyebrow>
               <h2 className="max-w-xl text-2xl font-normal tracking-tight text-foreground md:text-3xl">
-                One system for marketing, product, and ops
+                Three systems on one demo
               </h2>
               <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-                Minimal composition. Prefer whitespace and hierarchy over boxed
-                chrome, icon rows, and accent markers.
+                Use the System switcher in the header to jump between Cockpit,
+                Utopia, and Normie — each keeps its own tokens and type.
               </p>
             </div>
 
