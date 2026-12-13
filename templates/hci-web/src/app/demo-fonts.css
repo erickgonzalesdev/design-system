@@ -1,0 +1,50 @@
+/* Demo type faces — loaded after globals so we can beat @theme inline stacks. */
+@import "@fontsource/iosevka/400.css";
+@import "@fontsource/iosevka/500.css";
+
+@font-face {
+  font-family: "Terminus";
+  src: url("/fonts/TerminusTTF-4.49.3.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Terminus";
+  src: url("/fonts/TerminusTTF-Bold-4.49.3.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+  Tailwind @theme inline hardcodes Geist into .font-sans / .font-mono.
+  Drive the whole demo through --hci-font-* so the toggle actually works.
+  Iosevka is the demo default; Geist / Terminus are opt-in.
+*/
+:root {
+  --hci-font-sans: "Iosevka", ui-monospace, monospace;
+  --hci-font-mono: "Iosevka", ui-monospace, monospace;
+}
+
+html[data-demo-font="geist"] {
+  --hci-font-sans: var(--font-geist-sans), GeistSans, ui-sans-serif, system-ui,
+    sans-serif;
+  --hci-font-mono: var(--font-geist-mono), GeistMono, ui-monospace, monospace;
+}
+
+html[data-demo-font="terminus"] {
+  --hci-font-sans: "Terminus", ui-monospace, monospace;
+  --hci-font-mono: "Terminus", ui-monospace, monospace;
+}
+
+html,
+html body,
+html .font-sans {
+  font-family: var(--hci-font-sans) !important;
+}
+
+html .font-mono {
+  font-family: var(--hci-font-mono) !important;
+}

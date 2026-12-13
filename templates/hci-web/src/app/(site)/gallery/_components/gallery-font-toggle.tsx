@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/chrome/instrument";
 import { hciLabelClass } from "@/lib/control";
 import {
+  DEFAULT_DEMO_FONT,
   DEMO_FONT_STORAGE_KEY,
   applyDemoFont,
   demoFontOptions,
@@ -13,11 +14,16 @@ import {
 } from "@/components/demo-font-provider";
 
 export function GalleryFontToggle() {
-  const [active, setActive] = useState<DemoFontId>("geist");
+  const [active, setActive] = useState<DemoFontId>(DEFAULT_DEMO_FONT);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(DEMO_FONT_STORAGE_KEY);
-    const next = isDemoFontId(saved) ? saved : "geist";
+    const raw = window.localStorage.getItem(DEMO_FONT_STORAGE_KEY);
+    const next =
+      raw === "jetbrains"
+        ? DEFAULT_DEMO_FONT
+        : isDemoFontId(raw)
+          ? raw
+          : DEFAULT_DEMO_FONT;
     setActive(next);
     applyDemoFont(next);
   }, []);
@@ -41,9 +47,9 @@ export function GalleryFontToggle() {
           Font preview
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-          Swaps the entire demo UI — headlines, body, labels, buttons, tables,
-          charts — to the face you pick. Choice sticks across routes until you
-          reset to Geist.
+          Demo defaults to Iosevka. Switch the entire UI — headlines, body,
+          labels, buttons, charts — to Geist or Terminus. Choice sticks across
+          routes.
         </p>
       </div>
 
@@ -66,7 +72,7 @@ export function GalleryFontToggle() {
           The quick brown fox jumps over the lazy dog · 0123456789
         </p>
         <p className="font-mono text-xs uppercase tracking-label text-muted-foreground">
-          ABCDEFGHIJKLMNOPQRSTUVWXYZ · labels · buttons · captions
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ · Il1 O0 · labels · buttons
         </p>
       </div>
     </section>
