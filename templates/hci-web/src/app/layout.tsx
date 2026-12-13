@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "HCI design system web app template — Next.js, Supabase, Vercel, shadcn",
 };
 
-const demoFontBootScript = `(function(){try{var k='hci-demo-font';var f=localStorage.getItem(k)||localStorage.getItem('hci-gallery-mono-font');if(f==='jetbrains'||f==='geist'||f==='spleen'){f='iosevka';localStorage.setItem(k,f)}if(f==='terminus'){document.documentElement.setAttribute('data-demo-font','terminus')}else{document.documentElement.removeAttribute('data-demo-font')}}catch(e){}})();`;
+const demoFontBootScript = `(function(){try{var k='hci-demo-font';var f=localStorage.getItem(k)||localStorage.getItem('hci-gallery-mono-font');if(f==='jetbrains'||f==='geist'||f==='spleen'){f='iosevka';localStorage.setItem(k,f)}if(f==='terminus'||f==='terminus-iosevka'){document.documentElement.setAttribute('data-demo-font',f)}else{document.documentElement.removeAttribute('data-demo-font')}}catch(e){}})();`;
 
 export default function RootLayout({
   children,

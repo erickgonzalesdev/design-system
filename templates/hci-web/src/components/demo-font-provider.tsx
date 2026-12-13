@@ -14,7 +14,12 @@ const RETIRED_DEMO_FONTS = new Set([
 
 export const demoFontOptions = [
   { id: "iosevka", label: "Iosevka", sample: "Iosevka · demo default" },
-  { id: "terminus", label: "Terminus", sample: "Terminus · opt-in" },
+  { id: "terminus", label: "Terminus", sample: "Terminus · full UI" },
+  {
+    id: "terminus-iosevka",
+    label: "Terminus + Iosevka",
+    sample: "Terminus UI · Iosevka titles",
+  },
 ] as const;
 
 export type DemoFontId = (typeof demoFontOptions)[number]["id"];
@@ -25,7 +30,7 @@ export function isDemoFontId(value: string | null): value is DemoFontId {
 
 export function applyDemoFont(id: DemoFontId) {
   const root = document.documentElement;
-  // Iosevka is CSS default — only set an attribute for Terminus.
+  // Iosevka is CSS default — only set an attribute for Terminus variants.
   if (id === DEFAULT_DEMO_FONT) {
     root.removeAttribute("data-demo-font");
   } else {

@@ -53,7 +53,7 @@ export const galleryRules = [
   "Backgrounds stay #000000 — no gray fills",
   "Border-radius is always 0",
   "No decorative gradients",
-  "Demo defaults to Iosevka; gallery can switch the whole UI to Terminus",
+  "Demo defaults to Iosevka; gallery can switch to Terminus, or Terminus with Iosevka titles",
   "Prefer type and whitespace over boxes, icons, and accent markers",
   "Chart marks are squares — never circles",
   "Thick filled marks: dim fill + full outline",
