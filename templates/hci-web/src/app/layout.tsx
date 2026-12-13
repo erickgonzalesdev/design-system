@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { DemoFontProvider } from "@/components/demo-font-provider";
 import "./globals.css";
 import "./demo-fonts.css";
@@ -11,7 +9,7 @@ export const metadata: Metadata = {
     "HCI design system web app template — Next.js, Supabase, Vercel, shadcn",
 };
 
-const demoFontBootScript = `(function(){try{var k='hci-demo-font';var f=localStorage.getItem(k)||localStorage.getItem('hci-gallery-mono-font');if(f==='jetbrains'){f='iosevka';localStorage.setItem(k,f)}if(f==='geist'||f==='terminus'||f==='spleen'){document.documentElement.setAttribute('data-demo-font',f)}else{document.documentElement.removeAttribute('data-demo-font')}}catch(e){}})();`;
+const demoFontBootScript = `(function(){try{var k='hci-demo-font';var f=localStorage.getItem(k)||localStorage.getItem('hci-gallery-mono-font');if(f==='jetbrains'||f==='geist'||f==='spleen'){f='iosevka';localStorage.setItem(k,f)}if(f==='terminus'){document.documentElement.setAttribute('data-demo-font','terminus')}else{document.documentElement.removeAttribute('data-demo-font')}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -19,11 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} dark`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: demoFontBootScript }} />
       </head>

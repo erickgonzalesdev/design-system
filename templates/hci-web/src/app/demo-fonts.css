@@ -18,42 +18,19 @@
   font-display: swap;
 }
 
-/* Spleen — Frederic Cambus bitmap (BSD); 8×16 WOFF2 for the demo UI */
-@font-face {
-  font-family: "Spleen";
-  src: url("/fonts/spleen-8x16.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 /*
   Tailwind @theme inline hardcodes Geist into .font-sans / .font-mono.
   Drive the whole demo through --hci-font-* so the toggle actually works.
-  Iosevka is the demo default; Geist / Terminus / Spleen are opt-in.
+  Iosevka is the demo default; Terminus is the opt-in alternate.
 */
 :root {
   --hci-font-sans: "Iosevka", ui-monospace, monospace;
   --hci-font-mono: "Iosevka", ui-monospace, monospace;
 }
 
-html[data-demo-font="geist"] {
-  --hci-font-sans: var(--font-geist-sans), GeistSans, ui-sans-serif, system-ui,
-    sans-serif;
-  --hci-font-mono: var(--font-geist-mono), GeistMono, ui-monospace, monospace;
-}
-
 html[data-demo-font="terminus"] {
   --hci-font-sans: "Terminus", ui-monospace, monospace;
   --hci-font-mono: "Terminus", ui-monospace, monospace;
-}
-
-html[data-demo-font="spleen"] {
-  --hci-font-sans: "Spleen", ui-monospace, monospace;
-  --hci-font-mono: "Spleen", ui-monospace, monospace;
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: unset;
-  font-smooth: never;
 }
 
 html,

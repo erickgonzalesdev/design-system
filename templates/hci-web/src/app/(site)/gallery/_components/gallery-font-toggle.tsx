@@ -18,12 +18,7 @@ export function GalleryFontToggle() {
 
   useEffect(() => {
     const raw = window.localStorage.getItem(DEMO_FONT_STORAGE_KEY);
-    const next =
-      raw === "jetbrains"
-        ? DEFAULT_DEMO_FONT
-        : isDemoFontId(raw)
-          ? raw
-          : DEFAULT_DEMO_FONT;
+    const next = isDemoFontId(raw) ? raw : DEFAULT_DEMO_FONT;
     setActive(next);
     applyDemoFont(next);
   }, []);
@@ -48,8 +43,7 @@ export function GalleryFontToggle() {
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
           Demo defaults to Iosevka. Switch the entire UI — headlines, body,
-          labels, buttons, charts — to Geist, Terminus, or Spleen. Choice
-          sticks across routes.
+          labels, buttons, charts — to Terminus. Choice sticks across routes.
         </p>
       </div>
 
