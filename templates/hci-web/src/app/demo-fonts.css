@@ -21,16 +21,22 @@
 /*
   Tailwind @theme inline hardcodes Geist into .font-sans / .font-mono.
   Drive the whole demo through --hci-font-* so the toggle actually works.
-  Iosevka is the demo default; Terminus is the opt-in alternate.
+  Iosevka is the demo default; Terminus (+ optional Iosevka titles) are opt-in.
 */
 :root {
   --hci-font-sans: "Iosevka", ui-monospace, monospace;
   --hci-font-mono: "Iosevka", ui-monospace, monospace;
+  --hci-font-display: var(--hci-font-sans);
 }
 
-html[data-demo-font="terminus"] {
+html[data-demo-font="terminus"],
+html[data-demo-font="terminus-iosevka"] {
   --hci-font-sans: "Terminus", ui-monospace, monospace;
   --hci-font-mono: "Terminus", ui-monospace, monospace;
+}
+
+html[data-demo-font="terminus-iosevka"] {
+  --hci-font-display: "Iosevka", ui-monospace, monospace;
 }
 
 html,
@@ -41,4 +47,19 @@ html .font-sans {
 
 html .font-mono {
   font-family: var(--hci-font-mono) !important;
+}
+
+/* Mixed mode: Terminus UI, Iosevka for titles / headers only */
+html[data-demo-font="terminus-iosevka"] h1,
+html[data-demo-font="terminus-iosevka"] h2,
+html[data-demo-font="terminus-iosevka"] h3,
+html[data-demo-font="terminus-iosevka"] h4,
+html[data-demo-font="terminus-iosevka"] h5,
+html[data-demo-font="terminus-iosevka"] h6,
+html[data-demo-font="terminus-iosevka"] [data-slot="card-title"],
+html[data-demo-font="terminus-iosevka"] [data-slot="chart-title"],
+html[data-demo-font="terminus-iosevka"] [data-slot="dialog-title"],
+html[data-demo-font="terminus-iosevka"] [data-slot="empty-title"],
+html[data-demo-font="terminus-iosevka"] [data-slot="alert-title"] {
+  font-family: var(--hci-font-display) !important;
 }

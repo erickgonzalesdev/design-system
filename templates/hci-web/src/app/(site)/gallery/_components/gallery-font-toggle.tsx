@@ -42,8 +42,9 @@ export function GalleryFontToggle() {
           Font preview
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-          Demo defaults to Iosevka. Switch the entire UI — headlines, body,
-          labels, buttons, charts — to Terminus. Choice sticks across routes.
+          Demo defaults to Iosevka. Use Terminus for the full UI, or Terminus +
+          Iosevka so titles and headers stay on Iosevka. Choice sticks across
+          routes.
         </p>
       </div>
 
@@ -61,7 +62,9 @@ export function GalleryFontToggle() {
             </Button>
           ))}
         </div>
-        <p className="text-base tracking-tight text-foreground">{sample}</p>
+        <h3 className="text-xl font-normal tracking-tight text-foreground">
+          {sample}
+        </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
           The quick brown fox jumps over the lazy dog · 0123456789
         </p>
