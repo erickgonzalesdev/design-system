@@ -4,7 +4,7 @@ import { MarginNote } from "@/systems/utopia/ui/margin-note";
 
 export default function UtopiaHomePage() {
   return (
-    <main className="mx-auto max-w-5xl px-8 py-16 md:px-16">
+    <main className="mx-auto max-w-5xl px-8 py-16 md:px-16 md:py-24">
       <p className="font-sans text-xs tracking-wide text-muted-foreground">
         Utopia · UI system
       </p>
@@ -23,9 +23,9 @@ export default function UtopiaHomePage() {
         <Link href="/utopia/gallery">
           <Button type="button">Open gallery</Button>
         </Link>
-        <Link href="/utopia/gallery">
+        <Link href="/utopia/gallery#workspace">
           <Button type="button" variant="ghost">
-            Tokens & atoms
+            Workspace demo
           </Button>
         </Link>
       </div>

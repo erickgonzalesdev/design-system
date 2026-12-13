@@ -42,6 +42,8 @@ The **deployed demo** is [`templates/cockpit-web`](templates/cockpit-web). Utopi
 
 A **System** switcher in each shell hard-navigates between those paths. Catalog: [`systems/catalog.json`](systems/catalog.json).
 
+Each system gallery is a **live demo** of that system (tokens, controls, forms, sample workspace) — not a token dump. Cockpit remains the deepest; Utopia/Normie galleries grow as their registries expand.
+
 Standalone Utopia/Normie apps keep the same switcher, linking to sibling ports (`:3000` / `:3001` / `:3002`) or `NEXT_PUBLIC_COCKPIT_URL` / `NEXT_PUBLIC_UTOPIA_URL` / `NEXT_PUBLIC_NORMIE_URL`.
 
 ## Adding / expanding a system

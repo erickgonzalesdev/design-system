@@ -14,7 +14,7 @@ export default function NormieLayout({
   return (
     <div className="hci-normie">
       <header className="border-b border-border">
-        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-normie-lg py-normie-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-3 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/normie" className="flex items-baseline gap-2">
             <span className="text-sm font-medium tracking-tight text-foreground">
               Normie
@@ -23,7 +23,7 @@ export default function NormieLayout({
               buFzo9A
             </span>
           </Link>
-          <div className="flex flex-wrap items-center gap-normie-md">
+          <div className="flex flex-wrap items-center gap-4">
             <SystemSwitcher current="normie" tone="normie" />
             <Link
               href="/normie/gallery"

@@ -11,7 +11,8 @@ const buttonVariants = cva(
           "border-transparent bg-primary text-primary-foreground hover:opacity-90",
         outline:
           "border-border bg-background text-foreground hover:border-foreground",
-        ghost: "border-transparent bg-transparent text-foreground underline-offset-2 hover:underline",
+        ghost:
+          "border-transparent bg-transparent text-foreground underline-offset-2 hover:underline",
         destructive:
           "border-transparent bg-destructive text-primary-foreground hover:opacity-90",
       },

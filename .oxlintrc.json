@@ -129,7 +129,9 @@
         "registry/normie/particles/**",
         "templates/cockpit-web/src/systems/**",
         "templates/cockpit-web/src/app/utopia/**",
-        "templates/cockpit-web/src/app/normie/**"
+        "templates/cockpit-web/src/app/normie/**",
+        "templates/utopia-web/src/**",
+        "templates/normie-web/src/**"
       ],
       "rules": {
         "shadcn/no-restyle": "off",

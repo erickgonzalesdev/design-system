@@ -23,9 +23,9 @@ export default function HomePage() {
         <Link href="/gallery">
           <Button type="button">Open gallery</Button>
         </Link>
-        <Link href="/gallery">
+        <Link href="/gallery#workspace">
           <Button type="button" variant="ghost">
-            Tokens & atoms
+            Workspace demo
           </Button>
         </Link>
       </div>
