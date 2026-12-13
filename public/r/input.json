@@ -14,9 +14,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/ui/input.tsx",
+      "path": "registry/cockpit/ui/input.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/default/lib/control\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\nfunction Input({ className, type = \"text\", ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\"flex h-7 py-1\", hciFieldControlClass, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n"
+      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/cockpit/lib/control\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\nfunction Input({ className, type = \"text\", ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\"flex h-7 py-1\", hciFieldControlClass, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n"
     }
   ]
 }

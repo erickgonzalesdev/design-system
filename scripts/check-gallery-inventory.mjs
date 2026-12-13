@@ -8,11 +8,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const uiDir = join(root, "registry/default/ui");
-const blocksDir = join(root, "registry/default/blocks");
+const uiDir = join(root, "registry/cockpit/ui");
+const blocksDir = join(root, "registry/cockpit/blocks");
 const inventoryPath = join(
   root,
-  "templates/hci-web/src/app/(site)/gallery/_components/gallery-inventory.ts",
+  "templates/cockpit-web/src/app/(site)/gallery/_components/gallery-inventory.ts",
 );
 
 function stemNames(dir) {

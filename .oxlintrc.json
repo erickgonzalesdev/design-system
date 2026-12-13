@@ -9,9 +9,9 @@
   "jsPlugins": ["@shadcn/lint"],
   "settings": {
     "shadcn": {
-      "ui": "@/registry/default/ui",
-      "componentImports": ["^@/registry/default/(ui|blocks)(/|$)", "^@/components/ui(/|$)"],
-      "note": "See DESIGN.md for HCI rules: pure black, radius 0, Geist, white primary, data accents only; Base UI for interactive atoms."
+      "ui": "@/registry/cockpit/ui",
+      "componentImports": ["^@/registry/cockpit/(ui|blocks)(/|$)", "^@/components/ui(/|$)"],
+      "note": "See systems/cockpit/DESIGN.md for Cockpit rules: pure black, radius 0, Terminus, white primary, data accents only; Base UI for interactive atoms."
     }
   },
   "rules": {
@@ -47,15 +47,15 @@
         ],
         "message": {
           "spacing": "Use a {{component}} size ({{sizes}}) instead of padding classes.",
-          "color": "Use theme tokens from registry/default/globals.css — not raw palette colors.",
-          "shape": "HCI forbids rounded corners. Keep --radius at 0."
+          "color": "Use theme tokens from registry/cockpit/globals.css — not raw palette colors.",
+          "shape": "Cockpit forbids rounded corners. Keep --radius at 0."
         }
       }
     ]
   },
   "overrides": [
     {
-      "files": ["registry/default/ui/**", "registry/default/blocks/**", "registry/default/particles/**"],
+      "files": ["registry/cockpit/ui/**", "registry/cockpit/blocks/**", "registry/cockpit/particles/**"],
       "rules": {
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",

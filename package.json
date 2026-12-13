@@ -1,20 +1,20 @@
 {
-  "name": "hci-design-system",
+  "name": "hci-ui-systems",
   "private": true,
   "version": "0.3.0",
-  "description": "HCI design system — DESIGN.md + shadcn/ui registry (pure black, radius 0, Geist)",
+  "description": "HCI UI systems \u2014 opinionated shadcn registries + finished Next.js templates (Cockpit first)",
   "type": "module",
   "scripts": {
     "registry": "node scripts/build-registry.mjs && node scripts/sync-template-ui.mjs && node scripts/check-gallery-inventory.mjs",
     "sync:ui": "node scripts/sync-template-ui.mjs",
     "lint": "oxlint . && node scripts/check-gallery-inventory.mjs",
-    "template": "npm run --workspace @hci/template-web dev",
-    "template:build": "npm run --workspace @hci/template-web build",
-    "pages": "npm run registry && npm run --workspace @hci/template-web sync:registry && npm run --workspace @hci/template-web preview:cf",
-    "pages:build": "npm run registry && npm run --workspace @hci/template-web build:cf",
+    "template": "npm run --workspace @hci/cockpit-web dev",
+    "template:build": "npm run --workspace @hci/cockpit-web build",
+    "pages": "npm run registry && npm run --workspace @hci/cockpit-web sync:registry && npm run --workspace @hci/cockpit-web preview:cf",
+    "pages:build": "npm run registry && npm run --workspace @hci/cockpit-web build:cf",
     "pages:deploy": "npm run pages:build && npx wrangler deploy",
-    "build": "npm run registry && npm run --workspace @hci/template-web build:cf",
-    "typecheck": "npm run --workspace @hci/template-web typecheck"
+    "build": "npm run registry && npm run --workspace @hci/cockpit-web build:cf",
+    "typecheck": "npm run --workspace @hci/cockpit-web typecheck"
   },
   "workspaces": [
     "templates/*"

@@ -1,98 +1,76 @@
-# HCI Design System
+# HCI UI Systems
 
-Brutalist / Swiss instrument language for dense HCI surfaces — implemented **like [shadcn’s design systems](https://www.shadcn.io/design/vercel)**: a machine-readable **`DESIGN.md`**, shadcn CSS variables, Tailwind-styled components, and an installable **registry**.
+Opinionated, **ready-to-use UI systems** for web apps — each one is a **design language + [shadcn/ui](https://ui.shadcn.com) component library + finished Next.js template**. Not a loose token kit. Not a [coss ui](https://coss.com/ui) port.
 
-Practices take cues from [cosscom/ui](https://github.com/cosscom/ui) (registry + particles + AGENTS, Base UI for interactive atoms) and enforce rules with [@shadcn/lint](https://github.com/shadcn-ui/lint).
+See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model. Two more systems will join Cockpit once defined.
 
-Aesthetics stay HCI: pure black, radius `0`, Geist / Geist Mono, white primary CTAs, saturated hues for data/status only. No gray fills. No decorative gradients.
+## Cockpit (active)
+
+Dense HUD / instrument UI: pure black, radius `0`, Terminus, white primary CTAs, saturated hues for data/status only. No gray fills. No decorative gradients.
+
+| Layer | Path |
+| --- | --- |
+| Design | [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) |
+| Tokens | [`systems/cockpit/tokens.json`](systems/cockpit/tokens.json) |
+| Registry | [`registry/cockpit`](registry/cockpit) |
+| Template | [`templates/cockpit-web`](templates/cockpit-web) |
 
 <p align="center">
-  <img src="media/web-gallery.png" alt="HCI live design gallery" width="100%" />
+  <img src="media/web-gallery.png" alt="Cockpit live gallery" width="100%" />
 </p>
 
-<p align="center">
-  <img src="media/demo-viz.png" alt="HCI visualization panel — sparklines, meters, charts, timeline, heat strip" width="100%" />
-</p>
-
-## Quick start
+### Quick start (Cockpit)
 
 ```bash
 npm install
-npm run registry   # build public/r/*.json
+npm run registry   # build public/r/*.json + sync template UI
 npm run lint       # @shadcn/lint via oxlint
-npm run template   # Next.js live demo → http://localhost:3000
-npm run pages      # Cloudflare preview (OpenNext) of the same Next app
+npm run template   # Next.js → http://localhost:3000
+npm run pages      # Cloudflare preview (OpenNext)
 ```
 
-## How it’s structured
+### Live template
 
-| Path | Purpose |
-| --- | --- |
-| [`DESIGN.md`](DESIGN.md) | AI + human source of truth (Google Labs DESIGN.md format) |
-| [`AGENTS.md`](AGENTS.md) | Agent guidelines (lint, registry, aesthetics) |
-| `tokens/hci.tokens.json` | Token values (reference for theme sync) |
-| `registry/default/` | Theme CSS, UI atoms (forms, overlays, charts/viz), blocks, particles |
-| `registry.json` | shadcn registry catalog |
-| `public/r/` | Built registry items (`theme.json`, `button.json`, …) |
-| [`templates/hci-web`](templates/hci-web) | **Next.js** live demo + web app template (site, `/gallery`, auth, workspace, console) for **Cloudflare** |
-| `media/` | README screenshots |
-| `CONTEXT.md` | Short rules for implementers |
-
-## Live demo (Next.js on Cloudflare)
-
-[`templates/hci-web`](templates/hci-web) **is** the design system demo. Browse `/gallery` for tokens, chrome, viz, and deep-links into app surfaces; deploy the same app to Cloudflare via OpenNext.
-
-| Landing | Gallery | Workspace |
-| --- | --- | --- |
-| <img src="media/web-landing.png" alt="HCI Web marketing landing" /> | <img src="media/web-gallery.png" alt="HCI live design gallery" /> | <img src="media/web-workspace.png" alt="HCI Web signed-in workspace" /> |
+[`templates/cockpit-web`](templates/cockpit-web) **is** the finished Cockpit app: `/gallery`, marketing, auth, workspace, console — plus `/r/*.json` for the installable registry.
 
 ```bash
-npm run template                 # next dev → http://localhost:3000/gallery
+npm run template                 # next dev
 npm run pages:build              # OpenNext Cloudflare build
-npm run pages:deploy             # wrangler deploy (requires login)
+npm run pages:deploy             # wrangler deploy
 ```
 
-Cloudflare hosts the **Next.js** app via OpenNext (Workers — Cloudflare’s supported Next 15 path). The live site serves:
+Cloudflare settings: [`CLOUDFLARE.md`](CLOUDFLARE.md). Root directory should be `/` or `templates/cockpit-web` as documented there.
 
-- `/gallery` — full visual demo of DS changes
-- `/`, `/workspace`, `/console`, auth — product surfaces
-- `/r/*.json` — installable shadcn registry
+### Use with shadcn
 
-### Cloudflare Git settings (monorepo)
-
-See **[`CLOUDFLARE.md`](CLOUDFLARE.md)**. Short version:
-
-| Setting | Value |
-| --- | --- |
-| Root directory | `/` (repo root) |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-
-`npm run build` runs OpenNext for the template, so `templates/hci-web/.open-next/worker.js` exists for Wrangler. Details: [`CLOUDFLARE.md`](CLOUDFLARE.md).
-
-Deploy is via Cloudflare Workers Builds (Git connected) — see [`CLOUDFLARE.md`](CLOUDFLARE.md).
-
-Also Vercel-compatible (`templates/hci-web/vercel.json`) if you prefer that host for the same template.
-
-## Use with shadcn
-
-1. Drop [`DESIGN.md`](DESIGN.md) into agent context.
-2. Add the registry namespace (after deploying the live demo or otherwise hosting `public/r`):
+1. Put [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) in agent context.
+2. Point a registry namespace at the hosted `/r/{name}.json` (after deploy):
 
 ```json
 {
   "registries": {
-    "@hci": "https://your-cloudflare-host/r/{name}.json"
+    "@cockpit": "https://your-host/r/{name}.json"
   }
 }
 ```
 
-3. Install:
-
 ```bash
-npx shadcn@latest add @hci/theme
-npx shadcn@latest add @hci/button @hci/card @hci/viz-panel
+npx shadcn@latest add @cockpit/theme
+npx shadcn@latest add @cockpit/button @cockpit/tabs @cockpit/viz-panel
 ```
+
+## Repo map
+
+| Path | Purpose |
+| --- | --- |
+| [`SYSTEMS.md`](SYSTEMS.md) | Multi-system product map |
+| [`DESIGN.md`](DESIGN.md) | Pointer to the primary system design file |
+| [`AGENTS.md`](AGENTS.md) | Agent guidelines |
+| `systems/cockpit/` | Cockpit design + tokens |
+| `registry/cockpit/` | Cockpit shadcn theme, atoms, blocks, particles |
+| `registry.json` / `public/r/` | Built installable registry |
+| `templates/cockpit-web/` | Finished Cockpit Next.js app |
+| `media/` | Screenshots |
 
 ## Lint
 
@@ -100,19 +78,4 @@ npx shadcn@latest add @hci/button @hci/card @hci/viz-panel
 npm run lint
 ```
 
-Configured in [`.oxlintrc.json`](.oxlintrc.json): `no-raw-colors`, `no-arbitrary-values`, `no-inline-styles`, `no-restyle` with HCI contracts. Registry authoring folders are exempt from `no-restyle`.
-
-## Token → shadcn map
-
-| HCI | shadcn CSS var |
-| --- | --- |
-| Canvas `#000` | `--background`, `--card` |
-| Ink `#FFFFFF` | `--foreground` |
-| White CTA `#FFFFFF` | `--primary`, `--ring`, `--accent` |
-| Border `#3D4650` | `--border`, `--input` |
-| Error `#FF3B30` | `--destructive` |
-| Radius `0` | `--radius` |
-
-## Status
-
-Active path: **DESIGN.md + shadcn registry + `templates/hci-web`**.
+Enforced with [@shadcn/lint](https://github.com/shadcn-ui/lint) via oxlint.

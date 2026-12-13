@@ -13,9 +13,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/ui/skeleton.tsx",
+      "path": "registry/cockpit/ui/skeleton.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\n/** Loading placeholder — hairline border, no soft pulse wash. */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\n        \"animate-pulse border border-border bg-transparent\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n"
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\n/** Loading placeholder — hairline border, no soft pulse wash. */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\n        \"animate-pulse border border-border bg-transparent\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n"
     }
   ]
 }

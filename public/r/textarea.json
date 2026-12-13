@@ -14,9 +14,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/ui/textarea.tsx",
+      "path": "registry/cockpit/ui/textarea.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/default/lib/control\";\nimport { cn } from \"@/registry/default/lib/utils\";\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\"flex min-h-20 py-1.5\", hciFieldControlClass, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Textarea };\n"
+      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/cockpit/lib/control\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\"flex min-h-20 py-1.5\", hciFieldControlClass, className)}\n      {...props}\n    />\n  );\n}\n\nexport { Textarea };\n"
     }
   ]
 }

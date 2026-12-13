@@ -9,9 +9,9 @@
   ],
   "files": [
     {
-      "path": "registry/default/particles/p-tabs-1.tsx",
+      "path": "registry/cockpit/particles/p-tabs-1.tsx",
       "type": "registry:block",
-      "content": "\"use client\";\n\nimport {\n  Tabs,\n  TabsContent,\n  TabsList,\n  TabsTrigger,\n} from \"@/registry/default/ui/tabs\";\n\nexport default function Particle() {\n  return (\n    <Tabs defaultValue=\"hold\">\n      <TabsList>\n        <TabsTrigger value=\"hold\">Hold</TabsTrigger>\n        <TabsTrigger value=\"stream\">Stream</TabsTrigger>\n        <TabsTrigger value=\"arm\">Arm</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"hold\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Hold mode · buffered capture\n        </p>\n      </TabsContent>\n      <TabsContent value=\"stream\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Stream mode · continuous out\n        </p>\n      </TabsContent>\n      <TabsContent value=\"arm\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Arm · wait for trigger\n        </p>\n      </TabsContent>\n    </Tabs>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport {\n  Tabs,\n  TabsContent,\n  TabsList,\n  TabsTrigger,\n} from \"@/registry/cockpit/ui/tabs\";\n\nexport default function Particle() {\n  return (\n    <Tabs defaultValue=\"hold\">\n      <TabsList>\n        <TabsTrigger value=\"hold\">Hold</TabsTrigger>\n        <TabsTrigger value=\"stream\">Stream</TabsTrigger>\n        <TabsTrigger value=\"arm\">Arm</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"hold\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Hold mode · buffered capture\n        </p>\n      </TabsContent>\n      <TabsContent value=\"stream\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Stream mode · continuous out\n        </p>\n      </TabsContent>\n      <TabsContent value=\"arm\">\n        <p className=\"font-mono text-xs uppercase tracking-button text-muted-foreground\">\n          Arm · wait for trigger\n        </p>\n      </TabsContent>\n    </Tabs>\n  );\n}\n"
     }
   ]
 }
