@@ -45,9 +45,9 @@ Fix every `@shadcn/lint` error. Rules encode this system (theme colors only, no 
 
 See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/shadcn-ui/lint).
 
-## Template / live demo (Cockpit)
+## Template / live demo
 
-[`templates/cockpit-web`](templates/cockpit-web) is the **finished Next.js product shell** for Cockpit (public site, `/gallery`, auth, workspace, console). Host on **Cloudflare** via OpenNext (`npm run pages:build` / `pages:deploy`). Keep template `src/components/ui` in sync when registry atoms change.
+[`templates/cockpit-web`](templates/cockpit-web) is the **deployed demo**. Cockpit lives at `/`; Utopia and Normie are **embedded** at `/utopia` and `/normie` with scoped `.hci-*` theme wrappers (do not merge their CSS into Cockpit `:root`). The **System** switcher hard-navigates between them. Host on **Cloudflare** via OpenNext (`npm run pages:build` / `pages:deploy`). Keep Cockpit `src/components/ui` in sync when registry atoms change.
 
 **Gallery completeness (required):** `/gallery` must demonstrate every Cockpit registry UI atom and every block. When you add or rename an atom/block under `registry/cockpit/ui` or `registry/cockpit/blocks`, update `templates/cockpit-web/src/app/(site)/gallery/_components/gallery-inventory.ts` and ship a live demo of it in the gallery in the same change.
 

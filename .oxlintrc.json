@@ -126,12 +126,16 @@
         "registry/utopia/particles/**",
         "registry/normie/ui/**",
         "registry/normie/blocks/**",
-        "registry/normie/particles/**"
+        "registry/normie/particles/**",
+        "templates/cockpit-web/src/systems/**",
+        "templates/cockpit-web/src/app/utopia/**",
+        "templates/cockpit-web/src/app/normie/**"
       ],
       "rules": {
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",
-        "shadcn/no-inline-styles": "off"
+        "shadcn/no-inline-styles": "off",
+        "shadcn/no-raw-colors": "off"
       }
     }
   ]
