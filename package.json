@@ -2,7 +2,7 @@
   "name": "hci-ui-systems",
   "private": true,
   "version": "0.3.0",
-  "description": "HCI UI systems \u2014 opinionated shadcn registries + finished Next.js templates (Cockpit first)",
+  "description": "HCI UI systems \u2014 Cockpit, Utopia, Normie (shadcn registries + finished Next templates)",
   "type": "module",
   "scripts": {
     "registry": "node scripts/build-registry.mjs && node scripts/sync-template-ui.mjs && node scripts/check-gallery-inventory.mjs",
@@ -14,7 +14,9 @@
     "pages:build": "npm run registry && npm run --workspace @hci/cockpit-web build:cf",
     "pages:deploy": "npm run pages:build && npx wrangler deploy",
     "build": "npm run registry && npm run --workspace @hci/cockpit-web build:cf",
-    "typecheck": "npm run --workspace @hci/cockpit-web typecheck"
+    "typecheck": "npm run --workspace @hci/cockpit-web typecheck && npm run --workspace @hci/utopia-web typecheck && npm run --workspace @hci/normie-web typecheck",
+    "template:utopia": "npm run --workspace @hci/utopia-web dev",
+    "template:normie": "npm run --workspace @hci/normie-web dev"
   },
   "workspaces": [
     "templates/*"

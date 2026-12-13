@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "normie",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Normie Theme"
+    }
+  ]
+}

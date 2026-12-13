@@ -2,7 +2,13 @@
 
 Opinionated, **ready-to-use UI systems** for web apps — each one is a **design language + [shadcn/ui](https://ui.shadcn.com) component library + finished Next.js template**. Not a loose token kit. Not a [coss ui](https://coss.com/ui) port.
 
-See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model. Two more systems will join Cockpit once defined.
+See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model.
+
+| System | Role |
+| --- | --- |
+| **Cockpit** | Dense HUD / instrument (most complete) |
+| **Utopia** | Tufte + scholastic calm (scaffold) |
+| **Normie** | shadcn `buFzo9A` Lyra/Neutral/Geist (scaffold) |
 
 ## Cockpit (active)
 
@@ -71,6 +77,16 @@ npx shadcn@latest add @cockpit/button @cockpit/tabs @cockpit/viz-panel
 | `registry.json` / `public/r/` | Built installable registry |
 | `templates/cockpit-web/` | Finished Cockpit Next.js app |
 | `media/` | Screenshots |
+
+## Utopia & Normie (scaffolds)
+
+```bash
+npm run template:utopia   # http://localhost:3001
+npm run template:normie   # http://localhost:3002
+```
+
+- Utopia: [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) · [`templates/utopia-web`](templates/utopia-web)
+- Normie: [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) · [`templates/normie-web`](templates/normie-web)
 
 ## Lint
 

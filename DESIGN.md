@@ -1,9 +1,11 @@
 # DESIGN.md
 
-This repository contains multiple **finished UI systems**. The primary system is **Cockpit**.
+This repository contains three **finished UI systems**:
 
-→ **[`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md)** — source of truth for Cockpit (HUD / instrument UI).
+| System | Design file |
+| --- | --- |
+| **Cockpit** (primary) | [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) |
+| **Utopia** | [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) |
+| **Normie** | [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) |
 
-→ **[`SYSTEMS.md`](SYSTEMS.md)** — how systems, registries, and templates fit together.
-
-Two additional systems will be added under `systems/<id>/` when defined.
+→ [`SYSTEMS.md`](SYSTEMS.md) — product model and layout.
