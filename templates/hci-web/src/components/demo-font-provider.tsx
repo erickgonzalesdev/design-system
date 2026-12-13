@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import "@/app/(site)/gallery/_components/gallery-fonts.css";
 
 export const DEMO_FONT_STORAGE_KEY = "hci-demo-font";
+export const DEFAULT_DEMO_FONT = "iosevka" as const;
 
 export const demoFontOptions = [
-  { id: "geist", label: "Geist", sample: "Geist · default (sans + mono)" },
-  { id: "iosevka", label: "Iosevka", sample: "Iosevka · whole demo" },
-  { id: "jetbrains", label: "JetBrains Mono", sample: "JetBrains Mono · whole demo" },
-  { id: "terminus", label: "Terminus", sample: "Terminus · whole demo" },
+  { id: "iosevka", label: "Iosevka", sample: "Iosevka · demo default" },
+  { id: "geist", label: "Geist", sample: "Geist · opt-in" },
+  { id: "terminus", label: "Terminus", sample: "Terminus · opt-in" },
 ] as const;
 
 export type DemoFontId = (typeof demoFontOptions)[number]["id"];
@@ -20,28 +19,29 @@ export function isDemoFontId(value: string | null): value is DemoFontId {
 
 export function applyDemoFont(id: DemoFontId) {
   const root = document.documentElement;
-  if (id === "geist") {
+  // Iosevka is CSS default — only set an attribute for non-default faces.
+  if (id === DEFAULT_DEMO_FONT) {
     root.removeAttribute("data-demo-font");
   } else {
     root.setAttribute("data-demo-font", id);
   }
 }
 
-function readSavedDemoFont(): DemoFontId | null {
+function readSavedDemoFont(): DemoFontId {
   const saved =
     window.localStorage.getItem(DEMO_FONT_STORAGE_KEY) ??
     window.localStorage.getItem("hci-gallery-mono-font");
-  return isDemoFontId(saved) ? saved : null;
+  // Drop removed JetBrains option; fall back to Iosevka.
+  if (saved === "jetbrains") return DEFAULT_DEMO_FONT;
+  return isDemoFontId(saved) ? saved : DEFAULT_DEMO_FONT;
 }
 
 /** Restores the gallery font choice across the whole demo site. */
 export function DemoFontProvider() {
   useEffect(() => {
     const saved = readSavedDemoFont();
-    if (saved) {
-      applyDemoFont(saved);
-      window.localStorage.setItem(DEMO_FONT_STORAGE_KEY, saved);
-    }
+    applyDemoFont(saved);
+    window.localStorage.setItem(DEMO_FONT_STORAGE_KEY, saved);
   }, []);
 
   return null;
