@@ -13,7 +13,6 @@ import {
 } from "@/components/chrome/instrument";
 import { cn } from "@/lib/utils";
 import { GalleryControls } from "./gallery-controls";
-import { GalleryFontToggle } from "./gallery-font-toggle";
 import {
   appSurfaces,
   colorGroups,
@@ -56,7 +55,7 @@ export function DesignGallery({ registryBase }: { registryBase: string }) {
         </h1>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
           The template representing itself — same atoms, same viz, hosted on
-          Cloudflare. Pure black, radius 0, Geist. Minimal and text-first.
+          Cloudflare. Pure black, radius 0, Terminus. Minimal and text-first.
         </p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Link href="#viz" className={cn(buttonVariants({ variant: "primary" }))}>
@@ -150,10 +149,6 @@ npx shadcn@latest add @hci/button @hci/tabs @hci/dialog @hci/table @hci/viz-pane
           ))}
         </div>
       </section>
-
-      <SectionRule />
-
-      <GalleryFontToggle />
 
       <SectionRule />
 

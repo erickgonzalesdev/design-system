@@ -42,7 +42,6 @@ export const colorGroups: {
 export const galleryNav = [
   { href: "#install", label: "Install" },
   { href: "#tokens", label: "Tokens" },
-  { href: "#fonts", label: "Fonts" },
   { href: "#chrome", label: "Controls" },
   { href: "#viz", label: "Viz" },
   { href: "#surfaces", label: "App" },
@@ -53,7 +52,7 @@ export const galleryRules = [
   "Backgrounds stay #000000 — no gray fills",
   "Border-radius is always 0",
   "No decorative gradients",
-  "Demo defaults to Iosevka; gallery can switch to Terminus, or Terminus with Iosevka titles",
+  "Demo UI uses Terminus for sans and mono",
   "Prefer type and whitespace over boxes, icons, and accent markers",
   "Chart marks are squares — never circles",
   "Thick filled marks: dim fill + full outline",
