@@ -16,7 +16,7 @@
     {
       "path": "registry/cockpit/ui/select.tsx",
       "type": "registry:ui",
-      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/cockpit/lib/control\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\n/** Native select styled as HCI — dense mono, sharp edges. */\nfunction Select({ className, ...props }: React.ComponentProps<\"select\">) {\n  return (\n    <select\n      data-slot=\"select\"\n      className={cn(\n        \"flex h-7 appearance-none py-1\",\n        hciFieldControlClass,\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Select };\n"
+      "content": "import * as React from \"react\";\nimport { hciFieldControlClass } from \"@/registry/cockpit/lib/control\";\nimport { cockpitGlyph } from \"@/registry/cockpit/lib/glyphs\";\nimport { cn } from \"@/registry/cockpit/lib/utils\";\n\n/** Native select styled as HCI — dense mono, sharp edges, Terminus chevron. */\nfunction Select({ className, ...props }: React.ComponentProps<\"select\">) {\n  return (\n    <span className=\"relative inline-flex w-full min-w-0\">\n      <select\n        data-slot=\"select\"\n        className={cn(\n          \"flex h-7 w-full appearance-none py-1 pr-7\",\n          hciFieldControlClass,\n          className,\n        )}\n        {...props}\n      />\n      <span\n        aria-hidden\n        className=\"pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 font-mono text-[10px] leading-none text-muted-foreground\"\n      >\n        {cockpitGlyph(\"expand\")}\n      </span>\n    </span>\n  );\n}\n\nexport { Select };\n"
     }
   ]
 }

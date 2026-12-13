@@ -2,6 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { hciFocusRingClass } from "@/lib/control";
+import { cockpitGlyph } from "@/lib/glyphs";
 import { cn } from "@/lib/utils";
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
@@ -17,20 +18,9 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="flex items-center justify-center text-current data-unchecked:hidden"
+        className="flex items-center justify-center font-mono text-[10px] leading-none text-current data-unchecked:hidden"
       >
-        <svg
-          viewBox="0 0 12 12"
-          className="size-2.5"
-          aria-hidden
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="butt"
-          strokeLinejoin="miter"
-        >
-          <path d="M2 6.5 4.5 9 10 3" />
-        </svg>
+        {cockpitGlyph("check")}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

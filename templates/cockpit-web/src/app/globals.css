@@ -49,36 +49,9 @@
   --radius-4xl: 0;
   --font-sans: Terminus, ui-monospace, monospace;
   --font-mono: Terminus, ui-monospace, monospace;
-  --font-serif: "Source Serif 4", Palatino, Georgia, serif;
   --tracking-label: 0.08em;
   --tracking-button: 0.06em;
   --tracking-brand: 0.12em;
-  /* Normie demo embed — utilities resolve vars from .hci-normie */
-  --color-normie-link: var(--normie-link);
-  --spacing-normie-xxs: var(--normie-space-xxs);
-  --spacing-normie-xs: var(--normie-space-xs);
-  --spacing-normie-sm: var(--normie-space-sm);
-  --spacing-normie-md: var(--normie-space-md);
-  --spacing-normie-lg: var(--normie-space-lg);
-  --spacing-normie-xl: var(--normie-space-xl);
-  --spacing-normie-2xl: var(--normie-space-2xl);
-  --spacing-normie-3xl: var(--normie-space-3xl);
-  --spacing-normie-4xl: var(--normie-space-4xl);
-  --spacing-normie-5xl: var(--normie-space-5xl);
-  --spacing-normie-section: var(--normie-space-section);
-  --text-display-xl: 48px;
-  --text-display-xl--line-height: 1;
-  --text-display-lg: 32px;
-  --text-display-lg--line-height: 40px;
-  --text-display-md: 24px;
-  --text-display-md--line-height: 32px;
-  --text-display-sm: 20px;
-  --text-display-sm--line-height: 28px;
-  --tracking-display-xl: -2.4px;
-  --tracking-display-lg: -1.28px;
-  --tracking-display-md: -0.96px;
-  --tracking-display-sm: -0.6px;
-  --tracking-body-sm: -0.28px;
 }
 
 :root,

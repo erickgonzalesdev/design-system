@@ -2,6 +2,7 @@
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import * as React from "react";
+import { cockpitGlyph } from "@/lib/glyphs";
 import { cn } from "@/lib/utils";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -57,7 +58,7 @@ function DialogContent({
           )}
           aria-label="Close"
         >
-          ×
+          {cockpitGlyph("close")}
         </DialogPrimitive.Close>
       </DialogPrimitive.Popup>
     </DialogPortal>

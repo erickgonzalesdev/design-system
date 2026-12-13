@@ -10,6 +10,8 @@ Cockpit is a finished **UI system** (design + shadcn components + app template) 
 
 Type is the decisive voice. **Terminus** carries display, body, buttons, labels, data, and technical captions. **Instrument Serif** is almost never used.
 
+**Icons (when needed):** Cockpit does not use Lucide, Phosphor, or SVG pictograms for chrome. Prefer type alone. When a mark is truly necessary, use **Terminus Unicode glyphs** via `Icon` / `cockpitGlyphs` (`✓` `×` `▼` `→` `■` …) — the same face as the UI, never a second icon library. Data-viz geometry (chart polylines, meters) stays SVG; that is not “icons.”
+
 Primary CTA is quiet white (`{colors.primary}` `#FFFFFF`) with black ink. Secondary actions are outline or ghost — no neon billboard fills. Saturated hues stay in **data series and status**, not wayfinding.
 
 ## Key Characteristics
@@ -244,7 +246,9 @@ Every interactive and container edge is sharp. Do not introduce pills, soft card
 
 `input` / `textarea` / `select` — black fill, mono type, hairline border, white focus ring. Dense heights (~24–28px for single-line).
 
-`checkbox` / `radio-group` / `switch` / `toggle` — Base UI primitives, **sharp geometry** (no pills). Checked / pressed states use white primary.
+`checkbox` / `radio-group` / `switch` / `toggle` — Base UI primitives, **sharp geometry** (no pills). Checked / pressed states use white primary. Checkbox check uses Terminus `✓`.
+
+`icon` — Terminus Unicode glyph atom (`cockpitGlyphs`). Use sparingly; never Lucide/emoji.
 
 `field` — label + control + description / error stack.
 
