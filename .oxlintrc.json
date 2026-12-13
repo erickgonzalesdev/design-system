@@ -6,11 +6,16 @@
     "**/.next/**",
     "**/public/r/**"
   ],
-  "jsPlugins": ["@shadcn/lint"],
+  "jsPlugins": [
+    "@shadcn/lint"
+  ],
   "settings": {
     "shadcn": {
       "ui": "@/registry/cockpit/ui",
-      "componentImports": ["^@/registry/cockpit/(ui|blocks)(/|$)", "^@/components/ui(/|$)"],
+      "componentImports": [
+        "^@/registry/cockpit/(ui|blocks)(/|$)",
+        "^@/components/ui(/|$)"
+      ],
       "note": "See systems/cockpit/DESIGN.md for Cockpit rules: pure black, radius 0, Terminus, white primary, data accents only; Base UI for interactive atoms."
     }
   },
@@ -21,33 +26,57 @@
     "shadcn/no-restyle": [
       "error",
       {
-        "allow": ["layout"],
+        "allow": [
+          "layout"
+        ],
         "contracts": [
           {
             "pattern": "^Button$",
-            "allow": ["w-full", "mt-*", "mb-*", "ml-*", "mr-*", "mx-*", "my-*", "gap-*"]
+            "allow": [
+              "w-full",
+              "mt-*",
+              "mb-*",
+              "ml-*",
+              "mr-*",
+              "mx-*",
+              "my-*",
+              "gap-*"
+            ]
           },
           {
             "pattern": "^CardTitle$",
-            "allow": ["layout", "typography"],
-            "deny": ["font-*", "rounded-*"]
+            "allow": [
+              "layout",
+              "typography"
+            ],
+            "deny": [
+              "font-*",
+              "rounded-*"
+            ]
           },
           {
             "pattern": "^CardContent$",
-            "allow": ["layout", "spacing"]
+            "allow": [
+              "layout",
+              "spacing"
+            ]
           },
           {
             "pattern": "^Badge$",
-            "allow": ["layout"]
+            "allow": [
+              "layout"
+            ]
           },
           {
             "pattern": "^Label$",
-            "allow": ["layout"]
+            "allow": [
+              "layout"
+            ]
           }
         ],
         "message": {
           "spacing": "Use a {{component}} size ({{sizes}}) instead of padding classes.",
-          "color": "Use theme tokens from registry/cockpit/globals.css — not raw palette colors.",
+          "color": "Use theme tokens from registry/cockpit/globals.css \u2014 not raw palette colors.",
           "shape": "Cockpit forbids rounded corners. Keep --radius at 0."
         }
       }
@@ -55,7 +84,11 @@
   },
   "overrides": [
     {
-      "files": ["registry/cockpit/ui/**", "registry/cockpit/blocks/**", "registry/cockpit/particles/**"],
+      "files": [
+        "registry/cockpit/ui/**",
+        "registry/cockpit/blocks/**",
+        "registry/cockpit/particles/**"
+      ],
       "rules": {
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",
@@ -63,7 +96,10 @@
       }
     },
     {
-      "files": ["templates/**/src/components/ui/**", "templates/**/src/components/viz-panel.tsx"],
+      "files": [
+        "templates/**/src/components/ui/**",
+        "templates/**/src/components/viz-panel.tsx"
+      ],
       "rules": {
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",
@@ -71,10 +107,28 @@
       }
     },
     {
-      "files": ["templates/**/gallery/**"],
+      "files": [
+        "templates/**/gallery/**",
+        "templates/utopia-web/src/app/**"
+      ],
       "rules": {
         "shadcn/no-inline-styles": "off",
         "shadcn/no-restyle": "off"
+      }
+    },
+    {
+      "files": [
+        "registry/utopia/ui/**",
+        "registry/utopia/blocks/**",
+        "registry/utopia/particles/**",
+        "registry/normie/ui/**",
+        "registry/normie/blocks/**",
+        "registry/normie/particles/**"
+      ],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/no-inline-styles": "off"
       }
     }
   ]

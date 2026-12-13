@@ -6,7 +6,7 @@ Guidelines for AI agents working in this repository.
 
 Opinionated **UI systems** for web apps: each system = **design (`DESIGN.md`) + shadcn component registry + finished Next.js template**. Not a token dump, not a coss ui derivative. Stack is **shadcn/ui** (registry schema, CSS variables, Tailwind, `@shadcn/lint`).
 
-Read [`SYSTEMS.md`](SYSTEMS.md) first. Primary system today: **Cockpit**.
+Read [`SYSTEMS.md`](SYSTEMS.md) first. Systems: **Cockpit** (primary/complete), **Utopia** (scaffold), **Normie** (scaffold). Match aesthetics to the system you are editing — do not mix Cockpit neon HUD into Utopia/Normie.
 
 ## Source of truth (Cockpit)
 
@@ -26,6 +26,12 @@ Read [`SYSTEMS.md`](SYSTEMS.md) first. Primary system today: **Cockpit**.
 - Expand the registry toward a complete app surface (forms, overlays, data viz, nav) — not toward another library’s catalog for its own sake.
 - Set `data-slot` on root elements.
 - Own spacing inside atoms via `size` / `variant`; consumers should use layout (`gap`, `mt-*`, `w-full`) instead of restyling padding.
+
+## Utopia & Normie (scaffolds)
+
+- Utopia: `systems/utopia/DESIGN.md`, `registry/utopia/`, `templates/utopia-web` — Tufte paper/serif/margin notes; gray-first charts.
+- Normie: `systems/normie/DESIGN.md`, `registry/normie/`, `templates/normie-web` — Geist Mono, Vercel neutrals, radius 0.
+- Grow each registry in place; keep `/gallery` honest as atoms land.
 
 ## Lint
 

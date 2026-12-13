@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme",
+  "type": "registry:theme",
+  "title": "Normie Theme",
+  "description": "Geist Mono + Vercel neutrals, radius 0 \u2014 shadcn CSS variables.",
+  "cssVars": {
+    "theme": {
+      "font-sans": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "font-mono": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "radius": "0"
+    }
+  },
+  "files": [
+    {
+      "path": "registry/normie/globals.css",
+      "type": "registry:style",
+      "target": "app/globals.css",
+      "content": "/* Normie shadcn theme \u2014 Geist/Vercel colors, Geist Mono, radius 0 */\n/* Source of truth: systems/normie/DESIGN.md + systems/normie/tokens.json */\n\n@import \"tailwindcss\";\n\n@source \"./**/*.{ts,tsx}\";\n@source \"../../templates/normie-web/**/*.{ts,tsx}\";\n\n@custom-variant dark (&:is(.dark *));\n\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-destructive: var(--destructive);\n  --color-border: var(--border);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --radius-sm: 0;\n  --radius-md: 0;\n  --radius-lg: 0;\n  --radius-xl: 0;\n  --font-sans: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace;\n  --font-mono: \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n\n:root {\n  --radius: 0;\n  --background: #fafafa;\n  --foreground: #171717;\n  --card: #ffffff;\n  --card-foreground: #171717;\n  --popover: #ffffff;\n  --popover-foreground: #171717;\n  --primary: #171717;\n  --primary-foreground: #ffffff;\n  --secondary: #f2f2f2;\n  --secondary-foreground: #171717;\n  --muted: #f2f2f2;\n  --muted-foreground: #666666;\n  --accent: #ebebeb;\n  --accent-foreground: #171717;\n  --destructive: #dc2626;\n  --border: #ebebeb;\n  --input: #e0e0e0;\n  --ring: #006bff;\n  --chart-1: #171717;\n  --chart-2: #666666;\n  --chart-3: #006bff;\n  --chart-4: #47a8ff;\n  --chart-5: #a1a1a1;\n}\n\n.dark {\n  --background: #0a0a0a;\n  --foreground: #ededed;\n  --card: #111111;\n  --card-foreground: #ededed;\n  --popover: #1a1a1a;\n  --popover-foreground: #ededed;\n  --primary: #ededed;\n  --primary-foreground: #0a0a0a;\n  --secondary: #1f1f1f;\n  --secondary-foreground: #ededed;\n  --muted: #1a1a1a;\n  --muted-foreground: #a1a1a1;\n  --accent: #232323;\n  --accent-foreground: #ededed;\n  --destructive: #ef4444;\n  --border: #2e2e2e;\n  --input: #3d3d3d;\n  --ring: #47a8ff;\n  --chart-1: #ededed;\n  --chart-2: #a1a1a1;\n  --chart-3: #47a8ff;\n  --chart-4: #006bff;\n  --chart-5: #666666;\n}\n\n@layer base {\n  *,\n  *::before,\n  *::after {\n    border-radius: 0 !important;\n    border-color: var(--border);\n  }\n\n  html,\n  body {\n    margin: 0;\n    min-height: 100%;\n    background: var(--background);\n    color: var(--foreground);\n    font-family: var(--font-sans);\n    font-size: 14px;\n    line-height: 1.5;\n    letter-spacing: -0.01em;\n    -webkit-font-smoothing: antialiased;\n  }\n\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n"
+    }
+  ]
+}

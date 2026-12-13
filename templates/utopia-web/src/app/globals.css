@@ -1,0 +1,134 @@
+/* Utopia shadcn theme — Tufte paper, serif body, radius 0 */
+/* Source of truth: systems/utopia/DESIGN.md + systems/utopia/tokens.json */
+
+@import "tailwindcss";
+
+@source "../**/*.{ts,tsx}";
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --font-sans: "Gill Sans", "Gill Sans MT", Calibri, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "ET Book", Palatino, "Palatino Linotype",
+    "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --radius: 0;
+  --background: #fffff8;
+  --foreground: #111111;
+  --card: #fffff8;
+  --card-foreground: #111111;
+  --popover: #fffff8;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #fffff8;
+  --secondary: #fffff8;
+  --secondary-foreground: #111111;
+  --muted: #fffff8;
+  --muted-foreground: #666666;
+  --accent: #111111;
+  --accent-foreground: #fffff8;
+  --destructive: #e41a1c;
+  --border: #cccccc;
+  --input: #cccccc;
+  --ring: #111111;
+  --chart-1: #666666;
+  --chart-2: #4e79a7;
+  --chart-3: #f28e2b;
+  --chart-4: #e41a1c;
+  --chart-5: #76b7b2;
+}
+
+.dark {
+  --background: #151515;
+  --foreground: #dddddd;
+  --card: #151515;
+  --card-foreground: #dddddd;
+  --popover: #151515;
+  --popover-foreground: #dddddd;
+  --primary: #dddddd;
+  --primary-foreground: #151515;
+  --secondary: #151515;
+  --secondary-foreground: #dddddd;
+  --muted: #151515;
+  --muted-foreground: #999999;
+  --accent: #dddddd;
+  --accent-foreground: #151515;
+  --destructive: #fc8d62;
+  --border: #444444;
+  --input: #444444;
+  --ring: #dddddd;
+  --chart-1: #999999;
+  --chart-2: #4e79a7;
+  --chart-3: #f28e2b;
+  --chart-4: #fc8d62;
+  --chart-5: #76b7b2;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  h2,
+  h3 {
+    font-style: italic;
+  }
+}
