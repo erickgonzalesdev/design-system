@@ -27,6 +27,7 @@ function rewriteImports(source) {
     .replaceAll("@/registry/cockpit/lib/utils", "@/lib/utils")
     .replaceAll("@/registry/cockpit/lib/control", "@/lib/control")
     .replaceAll("@/registry/cockpit/lib/math", "@/lib/math")
+    .replaceAll("@/registry/cockpit/lib/glyphs", "@/lib/glyphs")
     .replaceAll("@/registry/cockpit/ui/", "@/components/ui/")
     .replaceAll("@/registry/cockpit/blocks/", "@/components/");
 }

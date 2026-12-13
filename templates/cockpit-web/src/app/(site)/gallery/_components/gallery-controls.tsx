@@ -21,6 +21,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Icon } from "@/components/ui/icon";
+import { cockpitGlyphs } from "@/lib/glyphs";
 import {
   Collapsible,
   CollapsibleContent,
@@ -185,6 +187,27 @@ export function GalleryControls() {
               <Badge variant="success">Lock</Badge>
               <Badge variant="warning">Warn</Badge>
               <Badge variant="destructive">Fault</Badge>
+            </div>
+          </AtomSlot>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h3 className={hciLabelClass}>Icons · Terminus glyphs</h3>
+          <AtomSlot name="icon">
+            <div className="flex flex-col gap-2">
+              <p className={hciCaptionClass}>
+                Sparingly — Terminus Unicode only, never Lucide/SVG pictograms
+              </p>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-sm text-foreground">
+                {(
+                  Object.keys(cockpitGlyphs) as Array<keyof typeof cockpitGlyphs>
+                ).map((name) => (
+                  <span key={name} className="inline-flex items-center gap-1">
+                    <Icon name={name} />
+                    <span className="text-muted-foreground">{name}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </AtomSlot>
         </div>
