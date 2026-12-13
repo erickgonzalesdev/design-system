@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { DemoFontProvider } from "@/components/demo-font-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} dark`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <DemoFontProvider />
         {children}
       </body>
     </html>
