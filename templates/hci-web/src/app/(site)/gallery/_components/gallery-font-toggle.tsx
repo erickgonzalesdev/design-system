@@ -4,46 +4,31 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/chrome/instrument";
 import { hciLabelClass } from "@/lib/control";
-import "./gallery-fonts.css";
-
-const STORAGE_KEY = "hci-gallery-mono-font";
-
-export const monoFontOptions = [
-  { id: "geist", label: "Geist Mono", sample: "Geist Mono · default" },
-  { id: "iosevka", label: "Iosevka", sample: "Iosevka · geometric" },
-  { id: "jetbrains", label: "JetBrains Mono", sample: "JetBrains Mono · coding" },
-  { id: "terminus", label: "Terminus", sample: "Terminus · bitmap-ish" },
-] as const;
-
-export type MonoFontId = (typeof monoFontOptions)[number]["id"];
-
-function applyMonoFont(id: MonoFontId) {
-  const root = document.documentElement;
-  if (id === "geist") {
-    root.removeAttribute("data-mono-font");
-  } else {
-    root.setAttribute("data-mono-font", id);
-  }
-}
+import {
+  DEMO_FONT_STORAGE_KEY,
+  applyDemoFont,
+  demoFontOptions,
+  isDemoFontId,
+  type DemoFontId,
+} from "@/components/demo-font-provider";
 
 export function GalleryFontToggle() {
-  const [active, setActive] = useState<MonoFontId>("geist");
+  const [active, setActive] = useState<DemoFontId>("geist");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY) as MonoFontId | null;
-    const next =
-      saved && monoFontOptions.some((o) => o.id === saved) ? saved : "geist";
+    const saved = window.localStorage.getItem(DEMO_FONT_STORAGE_KEY);
+    const next = isDemoFontId(saved) ? saved : "geist";
     setActive(next);
-    applyMonoFont(next);
+    applyDemoFont(next);
   }, []);
 
-  function select(id: MonoFontId) {
+  function select(id: DemoFontId) {
     setActive(id);
-    applyMonoFont(id);
-    window.localStorage.setItem(STORAGE_KEY, id);
+    applyDemoFont(id);
+    window.localStorage.setItem(DEMO_FONT_STORAGE_KEY, id);
   }
 
-  const sample = monoFontOptions.find((o) => o.id === active)?.sample ?? "";
+  const sample = demoFontOptions.find((o) => o.id === active)?.sample ?? "";
 
   return (
     <section
@@ -53,19 +38,19 @@ export function GalleryFontToggle() {
       <div className="flex flex-col gap-2">
         <Eyebrow>Type</Eyebrow>
         <h2 className="text-2xl font-normal tracking-tight text-foreground md:text-3xl">
-          Mono preview
+          Font preview
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-          Toggle the instrument mono stack site-wide while you decide. Default
-          stays Geist Mono; Iosevka, JetBrains Mono, and Terminus are gallery
-          previews only.
+          Swaps the entire demo UI — headlines, body, labels, buttons, tables,
+          charts — to the face you pick. Choice sticks across routes until you
+          reset to Geist.
         </p>
       </div>
 
       <div className="flex flex-col gap-3">
-        <h3 className={hciLabelClass}>Font · mono</h3>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Mono font">
-          {monoFontOptions.map((opt) => (
+        <h3 className={hciLabelClass}>Font · demo</h3>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Demo font">
+          {demoFontOptions.map((opt) => (
             <Button
               key={opt.id}
               size="sm"
@@ -76,11 +61,12 @@ export function GalleryFontToggle() {
             </Button>
           ))}
         </div>
-        <p className="font-mono text-sm tracking-button text-foreground">
-          {sample} · ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
+        <p className="text-base tracking-tight text-foreground">{sample}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          The quick brown fox jumps over the lazy dog · 0123456789
         </p>
         <p className="font-mono text-xs uppercase tracking-label text-muted-foreground">
-          Labels · buttons · tables · chart captions all follow --font-mono
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ · labels · buttons · captions
         </p>
       </div>
     </section>

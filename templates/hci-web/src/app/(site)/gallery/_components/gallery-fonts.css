@@ -1,4 +1,4 @@
-/* Preview monos for /gallery font toggle — not the production default stack. */
+/* Demo font faces for the gallery type toggle. */
 @import "@fontsource/iosevka/400.css";
 @import "@fontsource/iosevka/500.css";
 @import "@fontsource/jetbrains-mono/400.css";
@@ -20,14 +20,39 @@
   font-display: swap;
 }
 
-html[data-mono-font="iosevka"] {
+/* Drive the whole demo UI — sans + mono + body — from one selection. */
+html[data-demo-font="iosevka"] {
+  --font-sans: "Iosevka", ui-monospace, monospace;
   --font-mono: "Iosevka", ui-monospace, monospace;
 }
 
-html[data-mono-font="jetbrains"] {
+html[data-demo-font="jetbrains"] {
+  --font-sans: "JetBrains Mono", ui-monospace, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html[data-mono-font="terminus"] {
+html[data-demo-font="terminus"] {
+  --font-sans: "Terminus", ui-monospace, monospace;
   --font-mono: "Terminus", ui-monospace, monospace;
+}
+
+html[data-demo-font="iosevka"],
+html[data-demo-font="iosevka"] body,
+html[data-demo-font="iosevka"] .font-sans,
+html[data-demo-font="iosevka"] .font-mono {
+  font-family: "Iosevka", ui-monospace, monospace;
+}
+
+html[data-demo-font="jetbrains"],
+html[data-demo-font="jetbrains"] body,
+html[data-demo-font="jetbrains"] .font-sans,
+html[data-demo-font="jetbrains"] .font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-demo-font="terminus"],
+html[data-demo-font="terminus"] body,
+html[data-demo-font="terminus"] .font-sans,
+html[data-demo-font="terminus"] .font-mono {
+  font-family: "Terminus", ui-monospace, monospace;
 }
