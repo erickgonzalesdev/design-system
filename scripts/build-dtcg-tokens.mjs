@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Emit DTCG 2025.10 token files from the current system values.
- * Values are copied from systems/<id>/tokens.json, DESIGN.md, and globals.css.
- * Re-run after those sources change; do not hand-edit generated JSON.
+ * One-time migration snapshot. DTCG files under tokens/ are now canonical.
+ * Do not re-run this after hand-editing tokens/.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

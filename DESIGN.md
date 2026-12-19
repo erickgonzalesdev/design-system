@@ -1,11 +1,9 @@
 # DESIGN.md
 
-This repository contains three **finished UI systems**:
+Design rules now live in DSDS. Token values live in DTCG.
 
-| System | Design file |
-| --- | --- |
-| **Cockpit** (primary) | [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) |
-| **Utopia** | [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) |
-| **Normie** | [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) |
-
-→ [`SYSTEMS.md`](SYSTEMS.md) — product model and layout.
+| System | Rules | Tokens |
+| --- | --- | --- |
+| Cockpit | [`dsds/cockpit.dsds.yaml`](dsds/cockpit.dsds.yaml) | [`tokens/cockpit/`](tokens/cockpit/) |
+| Utopia | [`dsds/utopia.dsds.yaml`](dsds/utopia.dsds.yaml) | [`tokens/utopia/`](tokens/utopia/) |
+| Normie | [`dsds/normie.dsds.yaml`](dsds/normie.dsds.yaml) | [`tokens/normie/`](tokens/normie/) |

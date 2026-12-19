@@ -57,6 +57,8 @@ entries:
         rel: file
       - href: ./utopia/theme-dark.dsds.yaml
         rel: file
+      - href: ./utopia/narrative.dsds.yaml
+        rel: file
       - href: ./utopia/button.dsds.yaml
         rel: file
       - href: ./utopia/input.dsds.yaml
@@ -75,6 +77,8 @@ refs:
   - href: ./utopia/theme-light.dsds.yaml
     rel: file
   - href: ./utopia/theme-dark.dsds.yaml
+    rel: file
+  - href: ./utopia/narrative.dsds.yaml
     rel: file
   - href: ./utopia/button.dsds.yaml
     rel: file

@@ -4,55 +4,54 @@ Guidelines for AI agents working in this repository.
 
 ## What this repo is
 
-Opinionated **UI systems** for web apps: each system = **design (`DESIGN.md`) + shadcn component registry + finished Next.js template**. Not a token dump, not a coss ui derivative. Stack is **shadcn/ui** (registry schema, CSS variables, Tailwind, `@shadcn/lint`).
+Three UI systems for web apps. Each system is **DSDS rules + DTCG tokens + shadcn registry + Next.js template**. Not a coss ui derivative.
 
-Read [`SYSTEMS.md`](SYSTEMS.md) first. Structured usage docs are DSDS under [`dsds/`](dsds/README.md); token values for docs are DTCG under [`tokens/`](tokens/README.md). Do not restyle a system while editing those files. Systems: **Cockpit** (primary/complete), **Utopia** (scaffold), **Normie** (scaffold). Match aesthetics to the system you are editing — do not mix Cockpit neon HUD into Utopia/Normie.
+Read [`SYSTEMS.md`](SYSTEMS.md) first. Systems: **Cockpit**, **Utopia**, **Normie**. Match aesthetics to the system you are editing. Do not mix them.
 
-## Source of truth (Cockpit)
+## Source of truth
 
-1. Read [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) before changing Cockpit UI.
-2. Prefer the **shadcn registry** path: `registry/cockpit/ui`, `registry/cockpit/blocks`, `registry/cockpit/particles`.
-3. Cockpit aesthetics: pure black `#000`, `--radius: 0`, **Terminus** for UI type. Minimal and text-centric — prefer type/whitespace over borders, icon rows, boxed tags, and accent swatches. When an icon is necessary, use **Terminus Unicode** (`Icon` / `cockpitGlyphs`) — not Lucide, Phosphor, or SVG pictograms. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. No rounded corners. Chart marks are **squares**, never circles. **Thick filled marks** (bars, meters, heat cells, plot/legend/timeline squares) use **dim fill (~40%) + full-chroma outline** — never solid neon slabs.
+| Concern | Path |
+| --- | --- |
+| Usage rules, guidelines, relationships | `dsds/<system>.dsds.yaml` and `dsds/<system>/` |
+| Token values | `tokens/<system>/` (DTCG 2025.10) |
+| Component implementation | `registry/<system>/` |
+| Finished app | `templates/<system>-web/` (Cockpit is `templates/cockpit-web`) |
 
-## Registry practices (shadcn)
+1. Read the system's DSDS narrative and component entries before changing UI.
+2. Change token values in `tokens/<system>/`, then keep `registry/<system>/globals.css` CSS variables in sync.
+3. Prefer the shadcn registry path. Do not invent a parallel component tree.
 
-- UI atoms live in `registry/cockpit/ui/{name}.tsx` (forms, feedback, overlays, and visualization: `chart`, `sparkline`, `meter`, `bar-chart`, `line-chart`, `timeline`, `heat-strip`).
-- Interactive atoms that need a11y (checkbox, switch, tabs, dialog, tooltip, …) use accessible primitives (currently `@base-ui/react`) styled for Cockpit — radius 0, mono labels, no pills. Prefer patterns that stay compatible with the shadcn registry model.
-- Composed demos / blocks live in `registry/cockpit/blocks/` (`demo-strip`, `viz-panel`).
-- Small pattern examples (**particles**) live in `registry/cockpit/particles/p-{component}-{N}.tsx` and default-export `Particle`.
-- Import UI as `@/registry/cockpit/ui/{name}` — never invent a parallel component tree.
-- Chart series use `--chart-1` … `--chart-5` / data tokens only — no raw palette strokes.
-- Thick filled geometry uses `chartThickBandProps` (SVG) or `chartThickMarkClass` (HTML); thin polylines stay solid stroke.
-- Expand the registry toward a complete app surface (forms, overlays, data viz, nav) — not toward another library’s catalog for its own sake.
+## Cockpit
+
+Pure black `#000`, `--radius: 0`, Terminus. When an icon is necessary, use Terminus Unicode (`Icon` / `cockpitGlyphs`) — not Lucide, Phosphor, or SVG pictograms. Primary CTA is white `#FFFFFF`. Saturated hues are for data/status, not wayfinding. No gray fills. No decorative gradients. Chart marks are squares. Thick filled marks use dim fill (~40%) + full-chroma outline.
+
+## Registry practices
+
+- UI atoms live in `registry/cockpit/ui/{name}.tsx`.
+- Interactive atoms use accessible primitives styled for the system.
+- Blocks live in `registry/cockpit/blocks/`. Particles live in `registry/cockpit/particles/`.
+- Import UI as `@/registry/cockpit/ui/{name}`.
+- Chart series use `--chart-1` … `--chart-5` only.
 - Set `data-slot` on root elements.
-- Own spacing inside atoms via `size` / `variant`; consumers should use layout (`gap`, `mt-*`, `w-full`) instead of restyling padding.
 
-## Utopia & Normie (scaffolds)
+## Utopia and Normie
 
-- Utopia: `systems/utopia/DESIGN.md`, `registry/utopia/`, `templates/utopia-web` — Tufte paper/serif/margin notes; gray-first charts.
-- Normie: `systems/normie/DESIGN.md`, `registry/normie/`, `templates/normie-web` — shadcn preset `buFzo9A` (Lyra, Neutral, Geist, radius 0, Phosphor).
-- Grow each registry in place; keep `/gallery` honest as atoms land.
+- Utopia: `dsds/utopia.dsds.yaml`, `tokens/utopia/`, `registry/utopia/`, `templates/utopia-web` — cream paper, serif, margin notes, gray-first charts.
+- Normie: `dsds/normie.dsds.yaml`, `tokens/normie/`, `registry/normie/`, `templates/normie-web` — preset `buFzo9A` (Lyra, Neutral, Geist, radius 0, Phosphor).
 
 ## Lint
 
-After UI changes, run:
-
 ```bash
 npm run lint
+npm run docs:validate
 ```
-
-Fix every `@shadcn/lint` error. Rules encode this system (theme colors only, no arbitrary values outside the registry, limited restyles on atoms).
-
-See [`.oxlintrc.json`](.oxlintrc.json) and [shadcn-ui/lint](https://github.com/shadcn-ui/lint).
 
 ## Template / live demo
 
-[`templates/cockpit-web`](templates/cockpit-web) is the **deployed demo**. Cockpit lives at `/`; Utopia and Normie are **embedded** at `/utopia` and `/normie` with scoped `.hci-*` theme wrappers (do not merge their CSS into Cockpit `:root`). The **System** switcher hard-navigates between them. Host on **Cloudflare** via OpenNext (`npm run pages:build` / `pages:deploy`). Keep Cockpit `src/components/ui` in sync when registry atoms change.
-
-**Gallery completeness (required):** `/gallery` must demonstrate every Cockpit registry UI atom and every block. When you add or rename an atom/block under `registry/cockpit/ui` or `registry/cockpit/blocks`, update `templates/cockpit-web/src/app/(site)/gallery/_components/gallery-inventory.ts` and ship a live demo of it in the gallery in the same change.
+[`templates/cockpit-web`](templates/cockpit-web) is the deployed demo. Cockpit is `/`; Utopia and Normie are embedded at `/utopia` and `/normie`. `/gallery` must demonstrate every Cockpit registry UI atom and every block.
 
 ## Do / don't
 
-**Do:** edit `systems/cockpit/DESIGN.md` / `systems/cockpit/tokens.json` / `registry/cockpit/**`, extend registry atoms, add particles, run `npm run registry` (builds `public/r` **and** syncs the Cockpit template via `scripts/sync-template-ui.mjs`). Do not hand-edit `templates/cockpit-web/src/components/ui` — edit the registry and sync.
+**Do:** edit `dsds/`, `tokens/`, and `registry/`; run `npm run registry` after registry changes; run `npm run docs:build` after doc changes.
 
-**Don't:** treat this as a coss ui port; add gray panel fills, `rounded-*`, raw Tailwind palette colors (`bg-pink-500`), circular chart marks, solid neon thick fills, a second brand accent, or invent a second unfinished system folder without a DESIGN.md + registry + template.
+**Don't:** add gray fills, rounded corners, raw Tailwind palette colors, circular chart marks, or solid neon thick fills to Cockpit; mix system aesthetics; treat the old `systems/*/DESIGN.md` or `tokens.json` files as current — those paths are retired.

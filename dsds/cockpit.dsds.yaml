@@ -55,6 +55,8 @@ entries:
         rel: file
       - href: ./cockpit/theme-dark.dsds.yaml
         rel: file
+      - href: ./cockpit/narrative.dsds.yaml
+        rel: file
       - href: ./cockpit/button.dsds.yaml
         rel: file
       - href: ./cockpit/input.dsds.yaml
@@ -71,6 +73,8 @@ refs:
   - href: ./cockpit/spacing.dsds.yaml
     rel: file
   - href: ./cockpit/theme-dark.dsds.yaml
+    rel: file
+  - href: ./cockpit/narrative.dsds.yaml
     rel: file
   - href: ./cockpit/button.dsds.yaml
     rel: file

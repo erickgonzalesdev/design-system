@@ -6,4 +6,4 @@ Finished (scaffold) Next.js app for the **Utopia** UI system.
 npm run --workspace @hci/utopia-web dev   # http://localhost:3001
 ```
 
-Design: [`../../systems/utopia/DESIGN.md`](../../systems/utopia/DESIGN.md)
+Design: [`../../dsds/utopia.dsds.yaml`](../../dsds/utopia.dsds.yaml)

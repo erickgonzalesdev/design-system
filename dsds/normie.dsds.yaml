@@ -57,6 +57,8 @@ entries:
         rel: file
       - href: ./normie/theme-dark.dsds.yaml
         rel: file
+      - href: ./normie/narrative.dsds.yaml
+        rel: file
       - href: ./normie/button.dsds.yaml
         rel: file
       - href: ./normie/input.dsds.yaml
@@ -75,6 +77,8 @@ refs:
   - href: ./normie/theme-light.dsds.yaml
     rel: file
   - href: ./normie/theme-dark.dsds.yaml
+    rel: file
+  - href: ./normie/narrative.dsds.yaml
     rel: file
   - href: ./normie/button.dsds.yaml
     rel: file

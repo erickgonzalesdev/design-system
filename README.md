@@ -1,25 +1,32 @@
 # HCI UI Systems
 
-Structured docs: **DTCG** token values in [`tokens/`](tokens/README.md), **DSDS** rules and relationships in [`dsds/`](dsds/README.md). The reusable site generator is [`packages/dsds-site`](packages/dsds-site/README.md). The live shadcn templates and registries are unchanged.
+Three finished UI systems for web apps. Each one is a design language, a shadcn registry, and a Next.js template.
 
-Opinionated, **ready-to-use UI systems** for web apps — each one is a **design language + [shadcn/ui](https://ui.shadcn.com) component library + finished Next.js template**. Not a loose token kit. Not a [coss ui](https://coss.com/ui) port.
+| Layer | Where | Format |
+| --- | --- | --- |
+| Token values | [`tokens/`](tokens/README.md) | DTCG 2025.10 JSON |
+| Usage rules, components, relationships | [`dsds/`](dsds/README.md) | DSDS 0.25.1 YAML |
+| Components | [`registry/`](registry/) | shadcn registry |
+| Apps | [`templates/`](templates/) | Next.js |
 
-See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model.
+DTCG holds the values. DSDS holds how, when, and why. The registries and templates implement those systems. Do not mix Cockpit, Utopia, and Normie aesthetics.
 
-| System | Role |
-| --- | --- |
-| **Cockpit** | Dense HUD / instrument (most complete) |
-| **Utopia** | Tufte + scholastic calm (scaffold) |
-| **Normie** | shadcn `buFzo9A` Lyra/Neutral/Geist (scaffold) |
+| System | Role | Docs | Tokens |
+| --- | --- | --- | --- |
+| **Cockpit** | Dense HUD / instrument | [`dsds/cockpit.dsds.yaml`](dsds/cockpit.dsds.yaml) | [`tokens/cockpit/`](tokens/cockpit/) |
+| **Utopia** | Tufte / scholastic | [`dsds/utopia.dsds.yaml`](dsds/utopia.dsds.yaml) | [`tokens/utopia/`](tokens/utopia/) |
+| **Normie** | shadcn `buFzo9A` | [`dsds/normie.dsds.yaml`](dsds/normie.dsds.yaml) | [`tokens/normie/`](tokens/normie/) |
 
-## Cockpit (active)
+See [`SYSTEMS.md`](SYSTEMS.md) for the product map.
 
-Dense HUD / instrument UI: pure black, radius `0`, Terminus, white primary CTAs, saturated hues for data/status only. No gray fills. No decorative gradients.
+## Cockpit
+
+Pure black, radius `0`, Terminus, white primary actions. Saturated hues are for data and status only.
 
 | Layer | Path |
 | --- | --- |
-| Design | [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) |
-| Tokens | [`systems/cockpit/tokens.json`](systems/cockpit/tokens.json) |
+| Rules | [`dsds/cockpit.dsds.yaml`](dsds/cockpit.dsds.yaml) |
+| Tokens | [`tokens/cockpit/semantic.tokens.json`](tokens/cockpit/semantic.tokens.json) |
 | Registry | [`registry/cockpit`](registry/cockpit) |
 | Template | [`templates/cockpit-web`](templates/cockpit-web) |
 
@@ -27,40 +34,30 @@ Dense HUD / instrument UI: pure black, radius `0`, Terminus, white primary CTAs,
   <img src="media/web-gallery.png" alt="Cockpit live gallery" width="100%" />
 </p>
 
-### Quick start (Cockpit)
-
 ```bash
 npm install
-npm run registry   # build public/r/*.json + sync template UI
-npm run lint       # @shadcn/lint via oxlint
-npm run template   # Next.js → http://localhost:3000
-npm run pages      # Cloudflare preview (OpenNext)
+npm run registry
+npm run lint
+npm run template          # http://localhost:3000
+npm run template:utopia   # http://localhost:3001
+npm run template:normie   # http://localhost:3002
 ```
 
-### Live template
+The deployed demo is [`templates/cockpit-web`](templates/cockpit-web): Cockpit at `/`, Utopia at `/utopia`, Normie at `/normie`. Cloudflare settings: [`CLOUDFLARE.md`](CLOUDFLARE.md).
 
-[`templates/cockpit-web`](templates/cockpit-web) **is** the finished Cockpit app: `/gallery`, marketing, auth, workspace, console — plus `/r/*.json` for the installable registry.
+## Documentation site
 
 ```bash
-npm run template                 # next dev
-npm run pages:build              # OpenNext Cloudflare build
-npm run pages:deploy             # wrangler deploy
+npm install --prefix packages/dsds-site
+npm run docs:validate
+npm run docs:build
 ```
 
-Cloudflare settings: [`CLOUDFLARE.md`](CLOUDFLARE.md). Root directory should be `/` or `templates/cockpit-web` as documented there.
+Open `packages/dsds-site/dist/index.html`. The generator reads any repo with `/dsds` and `/tokens`.
 
-### Use with shadcn
+To change a value, edit the DTCG file under `tokens/`. To change a rule, edit the DSDS YAML under `dsds/`. Then rebuild the docs site.
 
-1. Put [`systems/cockpit/DESIGN.md`](systems/cockpit/DESIGN.md) in agent context.
-2. Point a registry namespace at the hosted `/r/{name}.json` (after deploy):
-
-```json
-{
-  "registries": {
-    "@cockpit": "https://your-host/r/{name}.json"
-  }
-}
-```
+## Use with shadcn
 
 ```bash
 npx shadcn@latest add @cockpit/theme
@@ -71,39 +68,10 @@ npx shadcn@latest add @cockpit/button @cockpit/tabs @cockpit/viz-panel
 
 | Path | Purpose |
 | --- | --- |
-| [`SYSTEMS.md`](SYSTEMS.md) | Multi-system product map |
-| [`DESIGN.md`](DESIGN.md) | Pointer to the primary system design file |
+| [`tokens/`](tokens/README.md) | DTCG token values |
+| [`dsds/`](dsds/README.md) | DSDS documentation |
+| [`packages/dsds-site`](packages/dsds-site/README.md) | Docs site generator |
+| [`registry/`](registry/) | shadcn components |
+| [`templates/`](templates/) | Finished Next.js apps |
+| [`SYSTEMS.md`](SYSTEMS.md) | Product map |
 | [`AGENTS.md`](AGENTS.md) | Agent guidelines |
-| `systems/cockpit/` | Cockpit design + tokens |
-| `registry/cockpit/` | Cockpit shadcn theme, atoms, blocks, particles |
-| `registry.json` / `public/r/` | Built installable registry |
-| `templates/cockpit-web/` | Finished Cockpit Next.js app |
-| `media/` | Screenshots |
-
-## Utopia & Normie (scaffolds)
-
-```bash
-npm run template:utopia   # http://localhost:3001
-npm run template:normie   # http://localhost:3002
-```
-
-- Utopia: [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) · [`templates/utopia-web`](templates/utopia-web)
-- Normie: [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) · [`templates/normie-web`](templates/normie-web)
-
-## Documentation site
-
-```bash
-npm install --prefix packages/dsds-site
-npm run docs:validate
-npm run docs:build
-```
-
-Open `packages/dsds-site/dist/index.html`. Point the same generator at another DSDS repo with `--src`.
-
-## Lint
-
-```bash
-npm run lint
-```
-
-Enforced with [@shadcn/lint](https://github.com/shadcn-ui/lint) via oxlint.

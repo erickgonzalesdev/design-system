@@ -1,5 +1,5 @@
 /* Cockpit shadcn theme — pure black, radius 0, Terminus */
-/* Source of truth: systems/cockpit/DESIGN.md + systems/cockpit/tokens.json */
+/* Source of truth: dsds/cockpit.dsds.yaml + tokens/cockpit/ */
 
 @import "tailwindcss";
 

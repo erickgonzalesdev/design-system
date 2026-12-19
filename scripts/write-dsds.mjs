@@ -457,7 +457,7 @@ function tokenEntry(id, name, description, tokenType, source, guidelines, combos
 for (const [id, sys] of Object.entries(systems)) {
   const tokenBase = `../../tokens/${id}`;
   const componentFiles = sys.components.map((c) => `./${id}/${c.id}.dsds.yaml`);
-  const foundationFiles = ["color", "typography", "spacing"].map((f) => `./${id}/${f}.dsds.yaml`);
+  const foundationFiles = ["color", "typography", "spacing", "narrative"].map((f) => `./${id}/${f}.dsds.yaml`);
   const themeFiles = sys.themes.map((theme) => `./${id}/theme-${theme}.dsds.yaml`);
 
   writeDoc(`dsds/${id}.dsds.yaml`, {

@@ -1,21 +1,15 @@
 # Tokens (DTCG 2025.10)
 
-Token **values** live here in the W3C Design Tokens Community Group format.
+These files are the token values for Cockpit, Utopia, and Normie.
 
 | File | Role |
 | --- | --- |
-| `<system>/primitives.tokens.json` | Raw values: color, dimension, font family, weight, shadow |
-| `<system>/semantic.tokens.json` | Semantic aliases such as `color.primary`, `space.md`, typography composites |
+| `<system>/primitives.tokens.json` | Raw color, dimension, font, weight, and shadow values |
+| `<system>/semantic.tokens.json` | Semantic aliases such as `color.primary` and `space.md` |
 | `<system>/themes/*.tokens.json` | Theme overrides |
 
-DSDS token and theme entries point at these files. They do not copy the values.
+DSDS token and theme entries point here. They do not copy the values.
 
-`systems/<id>/tokens.json` remains the legacy snapshot used by the existing shadcn pipeline. The DTCG files are the structured source for documentation and the DSDS site generator. Both are generated from the same current values; do not restyle a system by editing only one side.
+The shadcn themes in `registry/*/globals.css` still publish the same values as CSS variables. When a value changes, update the DTCG file and the matching CSS variable together. Do not restyle a system while editing tokens.
 
-Regenerate:
-
-```bash
-node scripts/build-dtcg-tokens.mjs
-```
-
-Letter-spacing in Cockpit is authored in `em`. DTCG dimension units are `px` and `rem`, so typography composites store the px equivalent at that style’s size and keep the original CSS value in `$extensions.org.hci.letterSpacingCss`.
+`scripts/build-dtcg-tokens.mjs` is the migration snapshot that produced these files. After this cutover, edit the JSON directly.

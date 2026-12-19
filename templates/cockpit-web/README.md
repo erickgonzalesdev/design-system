@@ -2,7 +2,7 @@
 
 Next.js + Supabase starter that **is** the HCI design-system demo — public site, `/gallery` visual lab, auth, signed-in product surfaces, optional instrument console — deployable to **Cloudflare** (OpenNext) or Vercel.
 
-Finished **Cockpit** app template (shadcn registry + Next.js). Design: [`../../systems/cockpit/DESIGN.md`](../../systems/cockpit/DESIGN.md). Product model: [`../../SYSTEMS.md`](../../SYSTEMS.md).
+Finished **Cockpit** app template (shadcn registry + Next.js). Design: [`../../dsds/cockpit.dsds.yaml`](../../dsds/cockpit.dsds.yaml). Product model: [`../../SYSTEMS.md`](../../SYSTEMS.md).
 
 <p align="center">
   <img src="../../media/web-landing.png" alt="HCI Web marketing landing" width="100%" />
