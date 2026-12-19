@@ -5,7 +5,7 @@ entries:
   - id: normie-system
     kind: system
     name: Normie
-    description: "Default product UI on shadcn preset buFzo9A: Lyra, Neutral, Geist, radius 0, Phosphor, plus an additive Geist craft layer."
+    description: "Default product UI on preset buFzo9A: Lyra, Neutral, Geist, radius 0, Phosphor, plus an additive Geist craft layer."
     metadata:
       version: 0.1.0
       platforms:

@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Margin note
     description: "A sidenote in the margin column. First-class layout, not a tooltip."
-    source: ../../registry/utopia/ui/margin-note.tsx
     uses:
       - to: color.mute
       - to: font.serif
@@ -36,8 +35,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Margin note in the live gallery
-            description: See the Utopia gallery for the current Margin note treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/utopia/ui/margin-note.tsx
-              rel: source
+          - title: Margin note
+            description: Documented usage for this component.

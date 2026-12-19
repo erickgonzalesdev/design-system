@@ -15,7 +15,7 @@ entries:
             body: |
               # Utopia
               
-              Utopia is a finished **UI system** (design + shadcn components + app template) for apps that should feel like a quiet academic instrument — clear prose, honest charts, and chrome that stays out of the way. It is influenced by [Edward Tufte’s handout style](https://edwardtufte.github.io/tufte-css/) and Tufte-minded data viz practice ([tufte-data-viz](https://github.com/caylent/tufte-data-viz)), plus a light utopian-scholastic mood: calm, literate, never costume-y.
+              Utopia is a design system for apps that should feel like a quiet academic instrument — clear prose, honest charts, and chrome that stays out of the way. It is influenced by [Edward Tufte’s handout style](https://edwardtufte.github.io/tufte-css/) and Tufte-minded data viz practice ([tufte-data-viz](https://github.com/caylent/tufte-data-viz)), plus a light utopian-scholastic mood: calm, literate, never costume-y.
               
               **Not** parchment LARP, not “dark academia” moodboard, not decorative drop caps. Prefer restraint.
               
@@ -95,9 +95,9 @@ entries:
               6. Background `#fffff8` / `#151515`  
               7. Serif on chart titles and labels  
               
-              ## Components (shadcn)
-              
-              Implement through shadcn CSS variables and registry atoms under `registry/utopia/`. Interactive atoms use accessible primitives compatible with the shadcn model. Style for paper, serif body, sharp corners — not Cockpit’s pure-black HUD.
+              ## Components
+
+              Style components for paper, serif body, and sharp corners. Do not borrow Cockpit’s pure-black HUD.
               
               ## Do / don’t
               

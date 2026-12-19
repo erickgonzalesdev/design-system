@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Badge
     description: "A compact label for status or metadata. Sharp, quiet, and not a marketing pill."
-    source: ../../registry/normie/ui/badge.tsx
     uses:
       - to: color.border
       - to: font.sans
@@ -35,8 +34,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Badge in the live gallery
-            description: See the Normie gallery for the current Badge treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/normie/ui/badge.tsx
-              rel: source
+          - title: Badge
+            description: Documented usage for this component.

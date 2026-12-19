@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Chart
     description: Instrument visualization frame and series helpers on the pure-black canvas.
-    source: ../../registry/cockpit/ui/chart.tsx
     uses:
       - to: color.data.1
       - to: color.border
@@ -44,11 +43,8 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Chart in the live gallery
-            description: See the Cockpit gallery for the current Chart treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/cockpit/ui/chart.tsx
-              rel: source
+          - title: Chart
+            description: Documented usage for this component.
     combos:
       - subject: "{color.data.1}"
         level: must-not

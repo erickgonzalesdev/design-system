@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Card
     description: A quiet grouping on paper. Whitespace does more work than a box.
-    source: ../../registry/utopia/ui/card.tsx
     uses:
       - to: color.canvas
       - to: color.border
@@ -34,8 +33,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Card in the live gallery
-            description: See the Utopia gallery for the current Card treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/utopia/ui/card.tsx
-              rel: source
+          - title: Card
+            description: Documented usage for this component.

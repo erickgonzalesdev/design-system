@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Input
     description: A Neutral field with a hairline border and sharp corners.
-    source: ../../registry/normie/ui/input.tsx
     uses:
       - to: color.canvas
       - to: color.border
@@ -35,8 +34,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Input in the live gallery
-            description: See the Normie gallery for the current Input treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/normie/ui/input.tsx
-              rel: source
+          - title: Input
+            description: Documented usage for this component.

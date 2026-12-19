@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Button
     description: A sharp control that triggers an action. Labels are uppercase Terminus.
-    source: ../../registry/cockpit/ui/button.tsx
     uses:
       - to: color.primary
       - to: typography.button
@@ -50,11 +49,8 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Button in the live gallery
-            description: See the Cockpit gallery for the current Button treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/cockpit/ui/button.tsx
-              rel: source
+          - title: Button
+            description: Documented usage for this component.
     traits:
       - id: variant
         name: Variant

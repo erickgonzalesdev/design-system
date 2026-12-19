@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Input
     description: "A dense single-line field with a black fill, mono type, and a hairline border."
-    source: ../../registry/cockpit/ui/input.tsx
     uses:
       - to: color.canvas
       - to: color.border
@@ -39,8 +38,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Input in the live gallery
-            description: See the Cockpit gallery for the current Input treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/cockpit/ui/input.tsx
-              rel: source
+          - title: Input
+            description: Documented usage for this component.

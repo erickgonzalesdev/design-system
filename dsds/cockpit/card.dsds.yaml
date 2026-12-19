@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Card
     description: A content group on the black canvas. Prefer spacing over a default border cage.
-    source: ../../registry/cockpit/ui/card.tsx
     uses:
       - to: color.canvas
       - to: color.ink
@@ -35,8 +34,5 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Card in the live gallery
-            description: See the Cockpit gallery for the current Card treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/cockpit/ui/card.tsx
-              rel: source
+          - title: Card
+            description: Documented usage for this component.

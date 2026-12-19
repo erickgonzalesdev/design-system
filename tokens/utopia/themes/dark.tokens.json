@@ -1,5 +1,5 @@
 {
-  "$description": "Utopia dark theme overrides from registry/utopia/globals.css.",
+  "$description": "Utopia dark theme overrides.",
   "color": {
     "canvas": {
       "$type": "color",

@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Button
     description: A Lyra button. Primary is near-black in light theme and near-white in dark theme.
-    source: ../../registry/normie/ui/button.tsx
     uses:
       - to: color.primary
       - to: color.onPrimary
@@ -43,11 +42,8 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Button in the live gallery
-            description: See the Normie gallery for the current Button treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/normie/ui/button.tsx
-              rel: source
+          - title: Button
+            description: Documented usage for this component.
     traits:
       - id: variant
         name: Variant

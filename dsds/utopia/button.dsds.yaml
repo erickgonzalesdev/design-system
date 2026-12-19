@@ -6,7 +6,6 @@ entries:
     kind: component
     name: Button
     description: A quiet action. Primary is an ink fill; other actions are outline or underlined text.
-    source: ../../registry/utopia/ui/button.tsx
     uses:
       - to: color.primary
       - to: color.canvas
@@ -40,11 +39,8 @@ entries:
         for: human
         title: Examples
         items:
-          - title: Button in the live gallery
-            description: See the Utopia gallery for the current Button treatment. The gallery keeps the system aesthetic; this document does not restyle it.
-            ref:
-              href: ../../registry/utopia/ui/button.tsx
-              rel: source
+          - title: Button
+            description: Documented usage for this component.
     traits:
       - id: variant
         name: Variant

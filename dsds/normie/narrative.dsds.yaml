@@ -30,7 +30,7 @@ entries:
               | Icons | **Phosphor** |
               | Menu | Default / Bold |
               
-              Source: [ui.shadcn.com/create?preset=buFzo9A](https://ui.shadcn.com/create?preset=buFzo9A). Re-apply with `npx shadcn@latest init --preset buFzo9A` (or `apply`) when expanding the registry.
+              Preset identity: Lyra, Neutral, Geist, radius 0, Phosphor.
               
               **Conflicts:** if a Vercel/Geist marketing pattern disagrees with the table above (soft radius, 100px pills, mesh as UI chrome, brand-blue primary), **the preset wins**.
               
@@ -69,7 +69,7 @@ entries:
               
               Sentence-case headlines. Mono for the technical layer only — never body paragraphs in mono.
               
-              ## Color (shadcn Neutral / buFzo9A)
+              ## Color (Neutral / buFzo9A)
               
               CSS theme variables use **oklch** from the preset. Do not replace them with hex marketing tokens.
               
@@ -145,7 +145,7 @@ entries:
               | `5xl` | 96 |
               | `section` | 192 |
               
-              Exposed as `--normie-space-*` in globals (Tailwind-friendly) without changing shadcn theme keys.
+              Spacing follows the 4px grid.
               
               ## Layout & composition
               
@@ -153,9 +153,9 @@ entries:
               - Lyra density (compact controls, `text-xs` buttons)
               - Sharp separators; quiet borders — elevation optional for overlays only
               
-              ## Components (shadcn)
-              
-              Lyra-shaped atoms under `registry/normie/` with Normie Neutral tokens. Prefer stock variants (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`). Icons from **Phosphor** when adding chrome.
+              ## Components
+
+              Prefer the stock variants `default`, `secondary`, `outline`, `ghost`, `destructive`, and `link`. Use Phosphor only when an icon is needed.
               
               ## Do / don’t
               

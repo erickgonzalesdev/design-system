@@ -1,5 +1,5 @@
 {
-  "$description": "Normie dark theme from registry/normie/globals.css.",
+  "$description": "Normie dark theme overrides.",
   "color": {
     "canvas": {
       "$type": "color",
