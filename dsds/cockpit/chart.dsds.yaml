@@ -1,0 +1,58 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Cockpit
+entries:
+  - id: chart
+    kind: component
+    name: Chart
+    description: Instrument visualization frame and series helpers on the pure-black canvas.
+    source: ../../registry/cockpit/ui/chart.tsx
+    uses:
+      - to: color.data.1
+      - to: color.border
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: "Use for instrument readouts: series, meters, bars, and heat."
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must
+            statement: "Draw marks as squares, never circles."
+            checks:
+              - kind: manual
+                note: Inspect mark geometry.
+          - level: must
+            statement: Give every thick filled mark a dim series fill near 40% and a full-chroma outline.
+            checks:
+              - kind: manual
+                note: "Check bars, meters, heat cells, and legend squares."
+          - level: must-not
+            statement: Paint a thick mark as a solid neon slab.
+            checks:
+              - kind: manual
+                note: Look for solid fills without an outline.
+          - level: should
+            statement: Keep series strokes near 0.85px.
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Chart in the live gallery
+            description: See the Cockpit gallery for the current Chart treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/cockpit/ui/chart.tsx
+              rel: source
+    combos:
+      - subject: "{color.data.1}"
+        level: must-not
+        items:
+          - button
+          - color.primary
+        note: "Series color stays in charts and status, not chrome."

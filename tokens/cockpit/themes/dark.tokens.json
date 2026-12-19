@@ -1,0 +1,93 @@
+{
+  "$description": "Cockpit theme overrides. Cockpit ships dark only.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.black}",
+      "$description": "Page, cards, panels, popovers."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Primary text."
+    },
+    "body": {
+      "$type": "color",
+      "$value": "{color.bodyInk}",
+      "$description": "Secondary copy."
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.bodyInk}",
+      "$description": "Labels and placeholders."
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.white}",
+      "$description": "Quiet white CTA."
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.black}",
+      "$description": "Ink on the primary fill."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.borderBase}"
+    },
+    "borderSubtle": {
+      "$type": "color",
+      "$value": "{color.borderSubtleBase}"
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": "{color.borderStrongBase}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.successBase}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.warningBase}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.errorBase}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.bodyInk}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.data3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.data5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.data6}"
+      }
+    }
+  }
+}

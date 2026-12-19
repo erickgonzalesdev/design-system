@@ -1,0 +1,175 @@
+{
+  "$description": "Utopia semantic tokens for the light paper theme.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.paper}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.muteBase}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.paper}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.rule}"
+    },
+    "borderSubtle": {
+      "$type": "color",
+      "$value": "{color.ruleSubtle}"
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": "{color.ruleStrong}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.highlightBase}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.highlightBase}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.data3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data4}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.dataDefault}"
+      }
+    }
+  },
+  "font": {
+    "serif": {
+      "$type": "fontFamily",
+      "$value": "{typeface.serif}"
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "{typeface.sans}"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "{typeface.mono}"
+    }
+  },
+  "space": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "{spaceScale.xs}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{spaceScale.sm}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{spaceScale.md}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{spaceScale.lg}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{spaceScale.xl}"
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{corner.none}"
+    }
+  },
+  "shadow": {
+    "none": {
+      "$type": "shadow",
+      "$value": "{elevation.none}"
+    }
+  },
+  "typography": {
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.serif}",
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.45
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.serif}",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.15
+      }
+    },
+    "chrome": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      },
+      "$description": "Small UI chrome. Tailwind tracking-wide.",
+      "$extensions": {
+        "org.hci": {
+          "letterSpacingCss": "0.025em"
+        }
+      }
+    }
+  }
+}

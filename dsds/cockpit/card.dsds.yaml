@@ -1,0 +1,42 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Cockpit
+entries:
+  - id: card
+    kind: component
+    name: Card
+    description: A content group on the black canvas. Prefer spacing over a default border cage.
+    source: ../../registry/cockpit/ui/card.tsx
+    uses:
+      - to: color.canvas
+      - to: color.ink
+      - to: space.lg
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: "Use when a group needs a shared heading or actions, not as decoration around every block."
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must-not
+            statement: "Add a gray panel fill, drop shadow, or rounded corner."
+            checks:
+              - kind: manual
+                note: "Check fill, shadow, and radius."
+          - level: should
+            statement: Use a hairline only when the control truly needs an edge.
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Card in the live gallery
+            description: See the Cockpit gallery for the current Card treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/cockpit/ui/card.tsx
+              rel: source

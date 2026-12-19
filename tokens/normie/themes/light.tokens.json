@@ -1,0 +1,76 @@
+{
+  "$description": "Normie light theme.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.white}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.muteBase}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.inkSoft}"
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.inverse}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.borderBase}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.ring}"
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "{color.destructiveBase}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.linkBase}",
+      "$description": "Meaning color. Never primary chrome."
+    },
+    "linkDeep": {
+      "$type": "color",
+      "$value": "{color.linkDeepBase}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.warningBase}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.errorBase}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.chart1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.chart2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.chart3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.chart4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.chart5}"
+      }
+    }
+  }
+}

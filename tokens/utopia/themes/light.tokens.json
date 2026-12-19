@@ -1,0 +1,71 @@
+{
+  "$description": "Utopia light theme. Same roles as semantic tokens.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.paper}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.muteBase}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.paper}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.rule}"
+    },
+    "borderSubtle": {
+      "$type": "color",
+      "$value": "{color.ruleSubtle}"
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": "{color.ruleStrong}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.inkBase}"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.highlightBase}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.highlightBase}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.data3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data4}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.dataDefault}"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ Guidelines for AI agents working in this repository.
 
 Opinionated **UI systems** for web apps: each system = **design (`DESIGN.md`) + shadcn component registry + finished Next.js template**. Not a token dump, not a coss ui derivative. Stack is **shadcn/ui** (registry schema, CSS variables, Tailwind, `@shadcn/lint`).
 
-Read [`SYSTEMS.md`](SYSTEMS.md) first. Systems: **Cockpit** (primary/complete), **Utopia** (scaffold), **Normie** (scaffold). Match aesthetics to the system you are editing — do not mix Cockpit neon HUD into Utopia/Normie.
+Read [`SYSTEMS.md`](SYSTEMS.md) first. Structured usage docs are DSDS under [`dsds/`](dsds/README.md); token values for docs are DTCG under [`tokens/`](tokens/README.md). Do not restyle a system while editing those files. Systems: **Cockpit** (primary/complete), **Utopia** (scaffold), **Normie** (scaffold). Match aesthetics to the system you are editing — do not mix Cockpit neon HUD into Utopia/Normie.
 
 ## Source of truth (Cockpit)
 

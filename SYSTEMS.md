@@ -48,7 +48,7 @@ Standalone Utopia/Normie apps keep the same switcher, linking to sibling ports (
 
 ## Adding / expanding a system
 
-1. Keep `systems/<id>/DESIGN.md` + `tokens.json` authoritative.
+1. Keep `systems/<id>/DESIGN.md` as the long-form narrative. Keep DTCG values in `tokens/<id>/` and DSDS rules in `dsds/<id>.dsds.yaml`. `tokens.json` remains the legacy shadcn snapshot.
 2. Grow `registry/<id>/` (globals, `ui/`, `blocks/`, `particles/`, `lib/`).
 3. Keep `templates/<id>-web/` in sync; `/gallery` must demonstrate new atoms.
 4. Update this table when status moves from Scaffold → Active.

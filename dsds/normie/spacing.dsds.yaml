@@ -1,0 +1,62 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Normie
+entries:
+  - id: normie-spacing
+    kind: entry
+    name: Spacing
+    description: Spacing scale for Normie.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Spacing rules
+        items:
+          - level: should
+            statement: Use the 4px spacing steps from space tokens.
+          - level: should
+            statement: Prefer hairline borders over heavy shadows on default cards.
+    refs:
+      - href: ../../tokens/normie/semantic.tokens.json
+        rel: source
+  - id: space.md
+    kind: token
+    name: Space md
+    description: Default medium gap.
+    tokenType: dimension
+    source: "../../tokens/normie/semantic.tokens.json#/space/md"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: should
+            statement: Use space.md for ordinary gaps between related controls.
+  - id: radius.none
+    kind: token
+    name: Radius none
+    description: Corner radius. Every system in this repo uses 0.
+    tokenType: dimension
+    source: "../../tokens/normie/semantic.tokens.json#/radius/none"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: Keep corners at 0.
+            checks:
+              - kind: manual
+                note: Check border-radius.
+  - id: shadow.none
+    kind: token
+    name: Shadow none
+    description: Default elevation. These systems do not use drop shadows for ordinary surfaces.
+    tokenType: shadow
+    source: "../../tokens/normie/semantic.tokens.json#/shadow/none"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: should-not
+            statement: Add a drop shadow to separate ordinary surfaces.

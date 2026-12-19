@@ -1,0 +1,42 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Normie
+entries:
+  - id: badge
+    kind: component
+    name: Badge
+    description: "A compact label for status or metadata. Sharp, quiet, and not a marketing pill."
+    source: ../../registry/normie/ui/badge.tsx
+    uses:
+      - to: color.border
+      - to: font.sans
+      - to: radius.none
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: Use for short status such as a preset name or a count.
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must-not
+            statement: Use a 100px pill radius.
+            checks:
+              - kind: manual
+                note: Check badge radius.
+          - level: should
+            statement: Keep badge color neutral unless the badge itself is a status.
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Badge in the live gallery
+            description: See the Normie gallery for the current Badge treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/normie/ui/badge.tsx
+              rel: source

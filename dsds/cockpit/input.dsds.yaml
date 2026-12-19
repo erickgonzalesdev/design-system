@@ -1,0 +1,46 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Cockpit
+entries:
+  - id: input
+    kind: component
+    name: Input
+    description: "A dense single-line field with a black fill, mono type, and a hairline border."
+    source: ../../registry/cockpit/ui/input.tsx
+    uses:
+      - to: color.canvas
+      - to: color.border
+      - to: color.focus
+      - to: typography.code
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: "Use for short values in forms, filters, and inspectors."
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must
+            statement: Keep the field fill pure black and the focus ring white.
+            checks:
+              - kind: manual
+                note: Focus the field and check the ring.
+          - level: must-not
+            statement: Round the field or add a gray fill.
+            checks:
+              - kind: manual
+                note: Check radius and background.
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Input in the live gallery
+            description: See the Cockpit gallery for the current Input treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/cockpit/ui/input.tsx
+              rel: source

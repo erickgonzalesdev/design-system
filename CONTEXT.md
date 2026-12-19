@@ -22,7 +22,9 @@ Ship **ready-to-use UI systems** for web apps: design rules + shadcn components 
 | --- | --- |
 | `SYSTEMS.md` | Multi-system product map |
 | `systems/cockpit/DESIGN.md` | Cockpit AI-readable design |
-| `systems/cockpit/tokens.json` | Cockpit token values |
+| `systems/cockpit/tokens.json` | Cockpit token values (legacy shadcn snapshot) |
+| `tokens/` | DTCG 2025.10 values for docs and the site generator |
+| `dsds/` | DSDS usage rules, component docs, and relationships |
 | `registry/cockpit/` | shadcn theme, UI atoms, blocks, particles |
 | `registry.json` / `public/r` | Installable registry catalog |
 | `templates/cockpit-web` | Finished Next.js Cockpit app + `/gallery` |

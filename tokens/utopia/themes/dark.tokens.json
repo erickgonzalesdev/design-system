@@ -1,0 +1,79 @@
+{
+  "$description": "Utopia dark theme overrides from registry/utopia/globals.css.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.canvasDark}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.inkDark}"
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.muteDark}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.inkDark}"
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.canvasDark}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.ruleDark}"
+    },
+    "borderSubtle": {
+      "$type": "color",
+      "$value": "{color.ruleDark}"
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": "{color.ruleDark}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.inkDark}"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.highlightDark}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.highlightDark}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.data1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.data2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.highlightDark}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.data4}"
+      },
+      "default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "hex": "#999999"
+        }
+      }
+    }
+  }
+}

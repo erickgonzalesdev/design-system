@@ -15,3 +15,6 @@ templates/**/out/
 templates/**/.open-next/
 templates/**/*.tsbuildinfo
 .wrangler/
+packages/dsds-site/node_modules/
+packages/dsds-site/dist/
+

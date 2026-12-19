@@ -1,0 +1,74 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Utopia
+entries:
+  - id: button
+    kind: component
+    name: Button
+    description: A quiet action. Primary is an ink fill; other actions are outline or underlined text.
+    source: ../../registry/utopia/ui/button.tsx
+    uses:
+      - to: color.primary
+      - to: color.canvas
+      - to: radius.none
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: Use a button for an action on the current page.
+          - level: should-not
+            statement: Use a neon or marketing call to action.
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must
+            statement: Keep corners sharp.
+            checks:
+              - kind: manual
+                note: Check border-radius.
+          - level: must-not
+            statement: Use pure white or pure black as the canvas behind the control.
+            checks:
+              - kind: manual
+                note: "Confirm the surrounding canvas is cream or #151515."
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Button in the live gallery
+            description: See the Utopia gallery for the current Button treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/utopia/ui/button.tsx
+              rel: source
+    traits:
+      - id: variant
+        name: Variant
+        traitType: variant
+        kind: enum
+        description: Visual role of the control.
+        values:
+          - id: default
+            description: Ink fill with paper-colored label.
+          - id: outline
+            description: Hairline border on paper.
+          - id: ghost
+            description: Text action that underlines on hover.
+          - id: destructive
+            description: "Highlight fill, used sparingly."
+      - id: size
+        name: Size
+        traitType: variant
+        kind: enum
+        description: Control size.
+        values:
+          - id: sm
+            description: Compact.
+          - id: default
+            description: Default control height.
+          - id: lg
+            description: Slightly taller.

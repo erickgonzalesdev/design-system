@@ -1,5 +1,7 @@
 # HCI UI Systems
 
+Structured docs: **DTCG** token values in [`tokens/`](tokens/README.md), **DSDS** rules and relationships in [`dsds/`](dsds/README.md). The reusable site generator is [`packages/dsds-site`](packages/dsds-site/README.md). The live shadcn templates and registries are unchanged.
+
 Opinionated, **ready-to-use UI systems** for web apps — each one is a **design language + [shadcn/ui](https://ui.shadcn.com) component library + finished Next.js template**. Not a loose token kit. Not a [coss ui](https://coss.com/ui) port.
 
 See [`SYSTEMS.md`](SYSTEMS.md) for the multi-system model.
@@ -87,6 +89,16 @@ npm run template:normie   # http://localhost:3002
 
 - Utopia: [`systems/utopia/DESIGN.md`](systems/utopia/DESIGN.md) · [`templates/utopia-web`](templates/utopia-web)
 - Normie: [`systems/normie/DESIGN.md`](systems/normie/DESIGN.md) · [`templates/normie-web`](templates/normie-web)
+
+## Documentation site
+
+```bash
+npm install --prefix packages/dsds-site
+npm run docs:validate
+npm run docs:build
+```
+
+Open `packages/dsds-site/dist/index.html`. Point the same generator at another DSDS repo with `--src`.
 
 ## Lint
 

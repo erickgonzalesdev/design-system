@@ -1,0 +1,28 @@
+{
+  "format": "DTCG 2025.10",
+  "systems": [
+    {
+      "id": "cockpit",
+      "defaultTheme": "dark",
+      "themes": [
+        "dark"
+      ]
+    },
+    {
+      "id": "utopia",
+      "defaultTheme": "light",
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "id": "normie",
+      "defaultTheme": "light",
+      "themes": [
+        "light",
+        "dark"
+      ]
+    }
+  ]
+}

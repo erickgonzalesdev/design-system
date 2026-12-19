@@ -16,7 +16,11 @@
     "build": "npm run registry && npm run --workspace @hci/cockpit-web build:cf",
     "typecheck": "npm run --workspace @hci/cockpit-web typecheck && npm run --workspace @hci/utopia-web typecheck && npm run --workspace @hci/normie-web typecheck",
     "template:utopia": "npm run --workspace @hci/utopia-web dev",
-    "template:normie": "npm run --workspace @hci/normie-web dev"
+    "template:normie": "npm run --workspace @hci/normie-web dev",
+    "tokens:dtcg": "node scripts/build-dtcg-tokens.mjs",
+    "docs:dsds": "node scripts/write-dsds.mjs",
+    "docs:validate": "npm run validate --prefix packages/dsds-site -- --src ../..",
+    "docs:build": "npm run build --prefix packages/dsds-site -- --src ../.. --out ./dist"
   },
   "workspaces": [
     "templates/*"

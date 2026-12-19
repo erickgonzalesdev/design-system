@@ -1,0 +1,44 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Normie
+entries:
+  - id: normie-typography
+    kind: entry
+    name: Typography
+    description: Geist for UI and headings. Geist Mono only for code and technical eyebrows.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Type rules
+        items:
+          - level: must
+            statement: Use Geist for UI and headings. Use Geist Mono only for code and technical eyebrows.
+            checks:
+              - kind: manual
+                note: Check font-family on body and eyebrows.
+          - level: must-not
+            statement: Use a weight above 600.
+            checks:
+              - kind: manual
+                note: Scan font-weight.
+          - level: should
+            statement: Keep negative tracking on display sizes.
+    refs:
+      - href: ../../tokens/normie/semantic.tokens.json
+        rel: source
+  - id: font.sans
+    kind: token
+    name: Sans
+    description: UI sans family. The stack is in the DTCG file.
+    tokenType: fontFamily
+    source: "../../tokens/normie/semantic.tokens.json#/font/sans"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: Use Geist for UI and headings. Use Geist Mono only for code and technical eyebrows.
+            checks:
+              - kind: manual
+                note: Check font-family on body and eyebrows.

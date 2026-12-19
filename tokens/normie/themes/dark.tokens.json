@@ -1,0 +1,75 @@
+{
+  "$description": "Normie dark theme from registry/normie/globals.css.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.darkCanvas}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.inverse}"
+    },
+    "mute": {
+      "$type": "color",
+      "$value": "{color.ring}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.darkPrimary}"
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.inkSoft}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.darkBorder}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.mute}"
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "{color.darkDestructive}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.linkBase}"
+    },
+    "linkDeep": {
+      "$type": "color",
+      "$value": "{color.linkDeepBase}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.warningBase}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.errorBase}"
+    },
+    "data": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.chart1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.chart2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.chart3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.chart4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.chart5}"
+      }
+    }
+  }
+}

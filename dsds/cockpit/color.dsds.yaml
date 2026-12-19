@@ -1,0 +1,83 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Cockpit
+entries:
+  - id: cockpit-color
+    kind: entry
+    name: Color
+    description: Color roles for Cockpit. Values live in the DTCG files; this entry holds the usage rules.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Color rules
+        items:
+          - level: must
+            statement: "Use #000000 for page, card, panel, and popover surfaces."
+            checks:
+              - kind: manual
+                note: Sample computed backgrounds.
+          - level: must-not
+            statement: Use gray fills or gradient backgrounds.
+            checks:
+              - kind: manual
+                note: Scan surfaces for non-black fills.
+          - level: must
+            statement: "Keep data hues on charts and status, not on navigation."
+            checks:
+              - kind: manual
+                note: Review chrome for series colors.
+      - kind: definitions
+        for: all
+        title: Roles
+        context: terms
+        items:
+          - term: canvas
+            definition: The page surface.
+          - term: ink
+            definition: Primary text on the canvas.
+          - term: primary
+            definition: The main action color.
+    refs:
+      - href: ../../tokens/cockpit/semantic.tokens.json
+        rel: source
+      - href: ../../tokens/cockpit/primitives.tokens.json
+        rel: source
+  - id: color.primary
+    kind: token
+    name: Primary
+    description: Main action color. The value is in the semantic DTCG file.
+    tokenType: color
+    source: "../../tokens/cockpit/semantic.tokens.json#/color/primary"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: "Use primary for the main action, not for decoration."
+            checks:
+              - kind: manual
+                note: Find primary fills outside actions.
+    combos:
+      - subject: "{color.primary}"
+        level: must-not
+        items:
+          - "{color.data.1}"
+          - "{color.data.5}"
+        note: Primary chrome stays white.
+  - id: color.canvas
+    kind: token
+    name: Canvas
+    description: Page surface color.
+    tokenType: color
+    source: "../../tokens/cockpit/semantic.tokens.json#/color/canvas"
+    sections:
+      - kind: guidelines
+        for: all
+        title: How to use
+        items:
+          - level: must
+            statement: "Use #000000 for page, card, panel, and popover surfaces."
+            checks:
+              - kind: manual
+                note: Sample computed backgrounds.

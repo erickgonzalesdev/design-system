@@ -1,0 +1,42 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Normie
+entries:
+  - id: input
+    kind: component
+    name: Input
+    description: A Neutral field with a hairline border and sharp corners.
+    source: ../../registry/normie/ui/input.tsx
+    uses:
+      - to: color.canvas
+      - to: color.border
+      - to: color.ink
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: "Use in settings, auth, and ordinary product forms."
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must
+            statement: Keep the field on the preset Neutral tokens and radius 0.
+            checks:
+              - kind: manual
+                note: Inspect the field.
+          - level: should
+            statement: "Show errors with the error meaning color, not by recoloring the whole form."
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Input in the live gallery
+            description: See the Normie gallery for the current Input treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/normie/ui/input.tsx
+              rel: source

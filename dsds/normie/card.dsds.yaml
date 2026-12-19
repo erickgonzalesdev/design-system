@@ -1,0 +1,42 @@
+$schema: "https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml"
+schemaVersion: 0.25.1
+name: Normie
+entries:
+  - id: card
+    kind: component
+    name: Card
+    description: A flat Lyra surface with a hairline border. Default cards stay unelevated.
+    source: ../../registry/normie/ui/card.tsx
+    uses:
+      - to: color.canvas
+      - to: color.border
+      - to: space.md
+    sections:
+      - kind: guidelines
+        for: all
+        framing: when-to-use
+        title: When to use
+        items:
+          - level: should
+            statement: "Use for settings groups, summaries, and dashboard panels."
+      - kind: guidelines
+        for: all
+        framing: how-to-use
+        title: How to use
+        items:
+          - level: must
+            statement: Keep the card sharp and on Neutral surfaces.
+            checks:
+              - kind: manual
+                note: Check radius and background.
+          - level: should-not
+            statement: Add a stacked shadow to a default card. Reserve elevation for overlays.
+      - kind: examples
+        for: human
+        title: Examples
+        items:
+          - title: Card in the live gallery
+            description: See the Normie gallery for the current Card treatment. The gallery keeps the system aesthetic; this document does not restyle it.
+            ref:
+              href: ../../registry/normie/ui/card.tsx
+              rel: source
